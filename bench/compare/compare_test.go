@@ -48,8 +48,8 @@ func safe(f func(map[string]any) string, c map[string]any) (out string) {
 }
 
 func want(p Part, c map[string]any) string {
-	if len(p.Want) == 1 && p.Want[0] == "matches" {
-		return encode(c["matches"])
+	if len(p.Want) == 1 && (p.Want[0] == "matches" || p.Want[0] == "codes") {
+		return encode(c[p.Want[0]])
 	}
 	m := map[string]any{}
 	for _, k := range p.Want {
@@ -67,7 +67,7 @@ func TestCorrectness(t *testing.T) {
 			var wrong []string
 			for _, k := range cases {
 				if safe(c.Run, k) != want(p, k) {
-					wrong = append(wrong, fmt.Sprintf("%s %q %q%v", param(k, "metric", ""), str(k["a"]), str(k["b"]), str(k["query"])))
+					wrong = append(wrong, fmt.Sprintf("%s%s %q %q%v%v", param(k, "metric", ""), param(k, "algorithm", ""), str(k["a"]), str(k["b"]), str(k["query"]), str(k["value"])))
 				}
 			}
 			t.Logf("CASES\t%s\t%s\t%d/%d\twrong %q", p.Name, c.Name, len(cases)-len(wrong), len(cases), wrong)

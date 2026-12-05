@@ -22,6 +22,19 @@ func (UnimplementedHandler) CompareStrings(ctx context.Context, req *CompareRequ
 	return r, ht.ErrNotImplemented
 }
 
+// EncodePhonetic implements encodePhonetic operation.
+//
+// Two values sound alike when they share a code. The algorithms are defined on the Latin alphabet:
+// names in other scripts are transliterated first (lexical's toPinyin or romanize). Except for
+// daitch_mokotoff, each value is first written in upper case with diacritics removed (NFD), Æ Œ Ø
+// Ł Đ Þ written AE OE O L D TH; other letters are dropped and every other character separates
+// words. A value without letters has no codes.
+//
+// POST /phonetic/encode
+func (UnimplementedHandler) EncodePhonetic(ctx context.Context, req *PhoneticRequest) (r *EncodePhoneticOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // MatchStrings implements matchStrings operation.
 //
 // Scores every choice against each query with the metric's similarity and returns those at or above

@@ -102,6 +102,20 @@ func (s *CompareStringsOK) SetResults(val []CompareResult) {
 	s.Results = val
 }
 
+type EncodePhoneticOK struct {
+	Results []PhoneticResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *EncodePhoneticOK) GetResults() []PhoneticResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *EncodePhoneticOK) SetResults(val []PhoneticResult) {
+	s.Results = val
+}
+
 // Ref: #/components/schemas/Match
 type Match struct {
 	// Position of the choice in choices.
@@ -657,6 +671,150 @@ func (s *Pair) SetA(val string) {
 // SetB sets the value of B.
 func (s *Pair) SetB(val string) {
 	s.B = val
+}
+
+// As Apache Commons Codec 1.23.0 encodes with its default settings. soundex: American Soundex (the
+// National Archives' rules: H and W do not separate equal codes), 4 characters. refined_soundex:
+// Refined Soundex, no length limit. metaphone: Philips (1990), at most 4 characters. double_metaphone:
+// Philips (2000), the primary and, when it differs, the alternate code, at most 4 characters each; Ç
+// is kept for its own rule. Where Commons Codec adds a space to the alternate code (a J at the end),
+// nothing is added, as in Philips's original. nysiis: New York State Identification and Intelligence
+// System (Taft 1970), at most 6 characters. match_rating: Match Rating Approach (Western Airlines
+// 1977), at most 6 characters. cologne: Kölner Phonetik (Postel 1969), for German names. caverphone2:
+// Caverphone 2.0 (Hood 2004), 10 characters. daitch_mokotoff: Daitch–Mokotoff Soundex, for Slavic
+// and Yiddish names, 6 digits; every code of the branches its rules allow. It reads the letters
+// itself: Commons Codec's folding of diacritics, and its own rules for ą ę ţ ț.
+// Ref: #/components/schemas/PhoneticAlgorithm
+type PhoneticAlgorithm string
+
+const (
+	PhoneticAlgorithmSoundex         PhoneticAlgorithm = "soundex"
+	PhoneticAlgorithmRefinedSoundex  PhoneticAlgorithm = "refined_soundex"
+	PhoneticAlgorithmMetaphone       PhoneticAlgorithm = "metaphone"
+	PhoneticAlgorithmDoubleMetaphone PhoneticAlgorithm = "double_metaphone"
+	PhoneticAlgorithmNysiis          PhoneticAlgorithm = "nysiis"
+	PhoneticAlgorithmMatchRating     PhoneticAlgorithm = "match_rating"
+	PhoneticAlgorithmCologne         PhoneticAlgorithm = "cologne"
+	PhoneticAlgorithmCaverphone2     PhoneticAlgorithm = "caverphone2"
+	PhoneticAlgorithmDaitchMokotoff  PhoneticAlgorithm = "daitch_mokotoff"
+)
+
+// AllValues returns all PhoneticAlgorithm values.
+func (PhoneticAlgorithm) AllValues() []PhoneticAlgorithm {
+	return []PhoneticAlgorithm{
+		PhoneticAlgorithmSoundex,
+		PhoneticAlgorithmRefinedSoundex,
+		PhoneticAlgorithmMetaphone,
+		PhoneticAlgorithmDoubleMetaphone,
+		PhoneticAlgorithmNysiis,
+		PhoneticAlgorithmMatchRating,
+		PhoneticAlgorithmCologne,
+		PhoneticAlgorithmCaverphone2,
+		PhoneticAlgorithmDaitchMokotoff,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PhoneticAlgorithm) MarshalText() ([]byte, error) {
+	switch s {
+	case PhoneticAlgorithmSoundex:
+		return []byte(s), nil
+	case PhoneticAlgorithmRefinedSoundex:
+		return []byte(s), nil
+	case PhoneticAlgorithmMetaphone:
+		return []byte(s), nil
+	case PhoneticAlgorithmDoubleMetaphone:
+		return []byte(s), nil
+	case PhoneticAlgorithmNysiis:
+		return []byte(s), nil
+	case PhoneticAlgorithmMatchRating:
+		return []byte(s), nil
+	case PhoneticAlgorithmCologne:
+		return []byte(s), nil
+	case PhoneticAlgorithmCaverphone2:
+		return []byte(s), nil
+	case PhoneticAlgorithmDaitchMokotoff:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PhoneticAlgorithm) UnmarshalText(data []byte) error {
+	switch PhoneticAlgorithm(data) {
+	case PhoneticAlgorithmSoundex:
+		*s = PhoneticAlgorithmSoundex
+		return nil
+	case PhoneticAlgorithmRefinedSoundex:
+		*s = PhoneticAlgorithmRefinedSoundex
+		return nil
+	case PhoneticAlgorithmMetaphone:
+		*s = PhoneticAlgorithmMetaphone
+		return nil
+	case PhoneticAlgorithmDoubleMetaphone:
+		*s = PhoneticAlgorithmDoubleMetaphone
+		return nil
+	case PhoneticAlgorithmNysiis:
+		*s = PhoneticAlgorithmNysiis
+		return nil
+	case PhoneticAlgorithmMatchRating:
+		*s = PhoneticAlgorithmMatchRating
+		return nil
+	case PhoneticAlgorithmCologne:
+		*s = PhoneticAlgorithmCologne
+		return nil
+	case PhoneticAlgorithmCaverphone2:
+		*s = PhoneticAlgorithmCaverphone2
+		return nil
+	case PhoneticAlgorithmDaitchMokotoff:
+		*s = PhoneticAlgorithmDaitchMokotoff
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/PhoneticRequest
+type PhoneticRequest struct {
+	Algorithm PhoneticAlgorithm `json:"algorithm"`
+	Values    []string          `json:"values"`
+}
+
+// GetAlgorithm returns the value of Algorithm.
+func (s *PhoneticRequest) GetAlgorithm() PhoneticAlgorithm {
+	return s.Algorithm
+}
+
+// GetValues returns the value of Values.
+func (s *PhoneticRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetAlgorithm sets the value of Algorithm.
+func (s *PhoneticRequest) SetAlgorithm(val PhoneticAlgorithm) {
+	s.Algorithm = val
+}
+
+// SetValues sets the value of Values.
+func (s *PhoneticRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/PhoneticResult
+type PhoneticResult struct {
+	// The codes, the primary first; empty when the value has no letters the algorithm reads.
+	Codes []string `json:"codes"`
+}
+
+// GetCodes returns the value of Codes.
+func (s *PhoneticResult) GetCodes() []string {
+	return s.Codes
+}
+
+// SetCodes sets the value of Codes.
+func (s *PhoneticResult) SetCodes(val []string) {
+	s.Codes = val
 }
 
 // None: compare the strings as given. default: as RapidFuzz's utils.default_process: lower case

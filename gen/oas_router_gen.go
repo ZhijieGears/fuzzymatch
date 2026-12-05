@@ -11,10 +11,13 @@ import (
 )
 
 var (
+	rn3AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
 	rn1AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn3AllowedHeaders = map[string]string{
+	rn5AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 )
@@ -57,9 +60,9 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			break
 		}
 		switch elem[0] {
-		case '/': // Prefix: "/strings/"
+		case '/': // Prefix: "/"
 
-			if l := len("/strings/"); len(elem) >= l && elem[0:l] == "/strings/" {
+			if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
 				elem = elem[l:]
 			} else {
 				break
@@ -69,9 +72,9 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			switch elem[0] {
-			case 'c': // Prefix: "compare"
+			case 'p': // Prefix: "phonetic/encode"
 
-				if l := len("compare"); len(elem) >= l && elem[0:l] == "compare" {
+				if l := len("phonetic/encode"); len(elem) >= l && elem[0:l] == "phonetic/encode" {
 					elem = elem[l:]
 				} else {
 					break
@@ -81,32 +84,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					// Leaf node.
 					switch r.Method {
 					case "POST":
-						s.handleCompareStringsRequest([0]string{}, elemIsEscaped, w, r)
-					default:
-						s.notAllowed(w, r, notAllowedParams{
-							allowedMethods: "POST",
-							allowedHeaders: rn1AllowedHeaders,
-							acceptPost:     "application/json",
-							acceptPatch:    "",
-						})
-					}
-
-					return
-				}
-
-			case 'm': // Prefix: "match"
-
-				if l := len("match"); len(elem) >= l && elem[0:l] == "match" {
-					elem = elem[l:]
-				} else {
-					break
-				}
-
-				if len(elem) == 0 {
-					// Leaf node.
-					switch r.Method {
-					case "POST":
-						s.handleMatchStringsRequest([0]string{}, elemIsEscaped, w, r)
+						s.handleEncodePhoneticRequest([0]string{}, elemIsEscaped, w, r)
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
@@ -117,6 +95,70 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					}
 
 					return
+				}
+
+			case 's': // Prefix: "strings/"
+
+				if l := len("strings/"); len(elem) >= l && elem[0:l] == "strings/" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'c': // Prefix: "compare"
+
+					if l := len("compare"); len(elem) >= l && elem[0:l] == "compare" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleCompareStringsRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn1AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				case 'm': // Prefix: "match"
+
+					if l := len("match"); len(elem) >= l && elem[0:l] == "match" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleMatchStringsRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn5AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
 				}
 
 			}
@@ -207,9 +249,9 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 			break
 		}
 		switch elem[0] {
-		case '/': // Prefix: "/strings/"
+		case '/': // Prefix: "/"
 
-			if l := len("/strings/"); len(elem) >= l && elem[0:l] == "/strings/" {
+			if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
 				elem = elem[l:]
 			} else {
 				break
@@ -219,9 +261,9 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 				break
 			}
 			switch elem[0] {
-			case 'c': // Prefix: "compare"
+			case 'p': // Prefix: "phonetic/encode"
 
-				if l := len("compare"); len(elem) >= l && elem[0:l] == "compare" {
+				if l := len("phonetic/encode"); len(elem) >= l && elem[0:l] == "phonetic/encode" {
 					elem = elem[l:]
 				} else {
 					break
@@ -231,11 +273,11 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					// Leaf node.
 					switch method {
 					case "POST":
-						r.name = CompareStringsOperation
-						r.summary = "Distance and similarity of pairs of strings by one metric"
-						r.operationID = "compareStrings"
+						r.name = EncodePhoneticOperation
+						r.summary = "Phonetic codes of names, so that names that sound alike get the same code"
+						r.operationID = "encodePhonetic"
 						r.operationGroup = ""
-						r.pathPattern = "/strings/compare"
+						r.pathPattern = "/phonetic/encode"
 						r.args = args
 						r.count = 0
 						return r, true
@@ -244,29 +286,68 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					}
 				}
 
-			case 'm': // Prefix: "match"
+			case 's': // Prefix: "strings/"
 
-				if l := len("match"); len(elem) >= l && elem[0:l] == "match" {
+				if l := len("strings/"); len(elem) >= l && elem[0:l] == "strings/" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					// Leaf node.
-					switch method {
-					case "POST":
-						r.name = MatchStringsOperation
-						r.summary = "The choices most similar to each query"
-						r.operationID = "matchStrings"
-						r.operationGroup = ""
-						r.pathPattern = "/strings/match"
-						r.args = args
-						r.count = 0
-						return r, true
-					default:
-						return
+					break
+				}
+				switch elem[0] {
+				case 'c': // Prefix: "compare"
+
+					if l := len("compare"); len(elem) >= l && elem[0:l] == "compare" {
+						elem = elem[l:]
+					} else {
+						break
 					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = CompareStringsOperation
+							r.summary = "Distance and similarity of pairs of strings by one metric"
+							r.operationID = "compareStrings"
+							r.operationGroup = ""
+							r.pathPattern = "/strings/compare"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 'm': // Prefix: "match"
+
+					if l := len("match"); len(elem) >= l && elem[0:l] == "match" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = MatchStringsOperation
+							r.summary = "The choices most similar to each query"
+							r.operationID = "matchStrings"
+							r.operationGroup = ""
+							r.pathPattern = "/strings/match"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
 				}
 
 			}

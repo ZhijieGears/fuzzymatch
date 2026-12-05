@@ -60,6 +60,33 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/MatchResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /phonetic/encode:
+    post:
+      operationId: encodePhonetic
+      summary: Phonetic codes of names, so that names that sound alike get the same code
+      description: |
+        Two values sound alike when they share a code. The algorithms are defined on the Latin alphabet: names in
+        other scripts are transliterated first (lexical's toPinyin or romanize). Except for daitch_mokotoff, each
+        value is first written in upper case with diacritics removed (NFD), Æ Œ Ø Ł Đ Þ written AE OE O L D TH;
+        other letters are dropped and every other character separates words. A value without letters has no codes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PhoneticRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/PhoneticResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -192,3 +219,40 @@ components:
       properties:
         index: {type: integer, description: Position of the choice in choices, from 0}
         similarity: {type: number, format: double, minimum: 0, maximum: 1}
+    PhoneticAlgorithm:
+      type: string
+      enum: [soundex, refined_soundex, metaphone, double_metaphone, nysiis, match_rating, cologne, caverphone2,
+        daitch_mokotoff]
+      description: |
+        As Apache Commons Codec 1.23.0 encodes with its default settings.
+        soundex: American Soundex (the National Archives' rules: H and W do not separate equal codes), 4 characters.
+        refined_soundex: Refined Soundex, no length limit.
+        metaphone: Philips (1990), at most 4 characters.
+        double_metaphone: Philips (2000), the primary and, when it differs, the alternate code, at most 4 characters
+          each; Ç is kept for its own rule. Where Commons Codec adds a space to the alternate code (a J at the end),
+          nothing is added, as in Philips's original.
+        nysiis: New York State Identification and Intelligence System (Taft 1970), at most 6 characters.
+        match_rating: Match Rating Approach (Western Airlines 1977), at most 6 characters.
+        cologne: Kölner Phonetik (Postel 1969), for German names.
+        caverphone2: Caverphone 2.0 (Hood 2004), 10 characters.
+        daitch_mokotoff: Daitch–Mokotoff Soundex, for Slavic and Yiddish names, 6 digits; every code of the branches
+          its rules allow. It reads the letters itself: Commons Codec's folding of diacritics, and its own rules for
+          ą ę ţ ț.
+    PhoneticRequest:
+      type: object
+      required: [algorithm, values]
+      properties:
+        algorithm: {$ref: '#/components/schemas/PhoneticAlgorithm'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 256}
+    PhoneticResult:
+      type: object
+      required: [codes]
+      properties:
+        codes:
+          type: array
+          items: {type: string}
+          description: The codes, the primary first; empty when the value has no letters the algorithm reads

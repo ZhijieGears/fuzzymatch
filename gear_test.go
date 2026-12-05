@@ -52,6 +52,7 @@ var batch = map[string]struct {
 }{
 	"compareStrings": {"pairs", []string{"a", "b"}},
 	"matchStrings":   {"queries", []string{"query"}},
+	"encodePhonetic": {"values", []string{"value"}},
 }
 
 func item(c map[string]any, keys []string) any {

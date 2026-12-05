@@ -113,6 +113,28 @@ var Parts = []Part{
 	{"一对多的匹配", "match-strings.json", all, []string{"matches"}, []Candidate{
 		{Own, ownMatch, "own"},
 	}},
+	{"Soundex 与 Refined Soundex", "encode-phonetic.json", algorithms("soundex", "refined_soundex"), []string{"codes"}, []Candidate{
+		{Own, ownPhonetic, "own"},
+		{"dotcypress/phonetics", oneCode(dotcypressCode), "dotcypress-phonetics"},
+		{"tilotech/go-phonetics", oneCode(tilotechCode), "tilotech-phonetics"},
+		{"xrash/smetrics", oneCode(smetricsCode), "smetrics"},
+	}},
+	{"Metaphone 与 Double Metaphone", "encode-phonetic.json", algorithms("metaphone", "double_metaphone"), []string{"codes"}, []Candidate{
+		{Own, ownPhonetic, "own"},
+		{"dotcypress/phonetics", oneCode(dotcypressCode), "dotcypress-phonetics"},
+		{"tilotech/go-phonetics", oneCode(tilotechCode), "tilotech-phonetics"},
+	}},
+	{"Kölner Phonetik", "encode-phonetic.json", algorithms("cologne"), []string{"codes"}, []Candidate{
+		{Own, ownPhonetic, "own"},
+		{"tilotech/go-phonetics", oneCode(tilotechCode), "tilotech-phonetics"},
+		{"Regis24GmbH/go-phonetics", oneCode(regisCode), "regis24-phonetics"},
+	}},
+	{"NYSIIS、Match Rating 与 Caverphone 2", "encode-phonetic.json", algorithms("nysiis", "match_rating", "caverphone2"), []string{"codes"}, []Candidate{
+		{Own, ownPhonetic, "own"},
+	}},
+	{"Daitch–Mokotoff Soundex", "encode-phonetic.json", algorithms("daitch_mokotoff"), []string{"codes"}, []Candidate{
+		{Own, ownPhonetic, "own"},
+	}},
 }
 
 func ownCompare(c map[string]any) string {

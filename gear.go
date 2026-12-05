@@ -36,6 +36,14 @@ func (g *Gear) MatchStrings(_ context.Context, req *gen.MatchRequest) (*gen.Matc
 	return &gen.MatchStringsOK{Results: e.Match(o, req.Queries, req.Choices)}, nil
 }
 
+func (g *Gear) EncodePhonetic(_ context.Context, req *gen.PhoneticRequest) (*gen.EncodePhoneticOK, error) {
+	out := make([]gen.PhoneticResult, len(req.Values))
+	for i, v := range req.Values {
+		out[i] = ops.Phonetic(req.Algorithm, v)
+	}
+	return &gen.EncodePhoneticOK{Results: out}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

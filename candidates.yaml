@@ -57,7 +57,47 @@ functions:
       note: "matchStrings：每个查询对全部候选算相似度，留下不低于 cutoff 的，按相似度从高到低、相同时按候选的次序，取前 limit 个；与 rapidfuzz.process.extract 的次序相同。用例 20 个（5 个查询 × 4 组参数，11 个候选）。还没有像 RapidFuzz 的 cdist 那样为同一个查询预先建好位向量"
       candidates:
         - {own: true, cases: 20/20, lang: go}
-    - {part: 读音, status: 未开始}
+    - part: Soundex 与 Refined Soundex
+      status: 进行中
+      note: "encodePhonetic 的 soundex（美国国家档案馆的规则：H、W 不隔开相同的码，4 位）与 refined_soundex（不限长度），照 Apache Commons Codec 1.23.0 的默认设置。各算法共用的预处理：转成大写、去掉变音符号（NFD），Æ Œ Ø Ł Đ Þ 写成 AE OE O L D TH，别的字母去掉，别的字符隔开词；Commons Codec 遇到 A–Z 以外的字母会抛异常，这里不会。没有字母的值没有码。用例 142 个：Commons Codec 测试里的字符串、jellyfish v1.3.0 的 soundex testdata 与自己写的带变音符号、别的文字的名字，期望值由 Commons Codec 1.23.0 在预处理后的值上算出；与它在随机的 3000 个名字上逐个一致（bench/results/2026-12-05-commons-codec/）。几个 Go 库都不去掉变音符号，dotcypress 与 tilotech 的 H、W 规则与档案馆的不同，smetrics 把连字符后的部分也算进去"
+      refs: [{title: "National Archives, The Soundex Indexing System", url: https://www.archives.gov/research/census/soundex}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}, {title: jellyfish v1.3.0 testdata, url: https://github.com/jamesturk/jellyfish/tree/v1.3.0/testdata}]
+      candidates:
+        - {own: true, cases: 142/142, lang: go, uses: [golang.org/x/text v0.44.0]}
+        - {name: dotcypress/phonetics, project: https://github.com/dotcypress/phonetics, version: v0.0.0-20141025200009-5cea56e8d200, lang: go, license: BSD-3-Clause, cases: 85/142, note: 只有 Soundex 与 Metaphone}
+        - {name: tilotech/go-phonetics, project: https://github.com/tilotech/go-phonetics, version: v1.1.0, lang: go, license: BSD-3-Clause, cases: 85/142, note: dotcypress/phonetics 的分支，加了 Kölner Phonetik}
+        - {name: xrash/smetrics, project: https://github.com/xrash/smetrics, version: v0.0.0-20261013231157-39c47d93efba, lang: go, license: MIT, cases: 80/142, note: 只有 Soundex}
+        - {name: antzucaro/matchr, project: https://github.com/antzucaro/matchr, version: v0.0.0-20221106193745-7bed6ef61ef9, lang: go, license: GPL-2.0-or-later, why: GPL，不能用在 Apache-2.0 的 Gear 里，没有比}
+        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, why: 参照实现本身；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
+        - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, why: "Commons Codec 的 Rust 移植；要 cgo 或 WASM 才能在 Go 进程里调，identifier 量过一次一个值时跨边界比计算本身贵，没有跑"}
+    - part: Metaphone 与 Double Metaphone
+      status: 进行中
+      note: "metaphone（Philips 1990，至多 4 位）与 double_metaphone（Philips 2000，主码与不同时的副码，各至多 4 位；Ç 保留给它自己的规则），照 Commons Codec 1.23.0。一处不同：词尾的 J，Commons Codec 在副码里加一个空格，这里照 Philips 的原文不加。用例 257 个，期望值由 Commons Codec 算出；随机的 3000 个名字逐个一致。两个 Go 库只有 Metaphone，长度不限、规则与 Commons Codec 不同"
+      refs: [{title: "L. Philips, Hanging on the Metaphone, Computer Language 7(12) (1990)"}, {title: "L. Philips, The Double Metaphone Search Algorithm, C/C++ Users Journal (2000)"}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
+      candidates:
+        - {own: true, cases: 257/257, lang: go}
+        - {name: dotcypress/phonetics, project: https://github.com/dotcypress/phonetics, version: v0.0.0-20141025200009-5cea56e8d200, lang: go, license: BSD-3-Clause, cases: 76/257, note: 只有 Metaphone}
+        - {name: tilotech/go-phonetics, project: https://github.com/tilotech/go-phonetics, version: v1.1.0, lang: go, license: BSD-3-Clause, cases: 76/257, note: 只有 Metaphone}
+    - part: Kölner Phonetik
+      status: 进行中
+      note: "cologne：Postel（1969）的 Kölner Phonetik，照 Commons Codec 1.23.0（Ä Ö Ü 读作 A O U，ß 读作 SS）。用例 95 个，期望值由 Commons Codec 算出；随机的 3000 个名字逐个一致"
+      refs: [{title: "H. J. Postel, Die Kölner Phonetik, IBM-Nachrichten 19 (1969)"}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
+      candidates:
+        - {own: true, cases: 95/95, lang: go}
+        - {name: tilotech/go-phonetics, project: https://github.com/tilotech/go-phonetics, version: v1.1.0, lang: go, license: BSD-3-Clause, cases: 95/95}
+        - {name: Regis24GmbH/go-phonetics, project: https://github.com/Regis24GmbH/go-phonetics, version: v3.0.2, lang: go, license: MIT, cases: 86/95, note: 模块路径 gopkg.in/Regis24GmbH/go-phonetics.v3}
+    - part: NYSIIS、Match Rating 与 Caverphone 2
+      status: 进行中
+      note: "nysiis（Taft 1970，至多 6 位）、match_rating（Western Airlines 1977，至多 6 位）、caverphone2（Hood 2004，10 位），照 Commons Codec 1.23.0；Caverphone 2 遇到空值，Commons Codec 给 1111111111，这里没有码。用例 335 个，期望值由 Commons Codec 算出；随机的 3000 个名字逐个一致。Go 里有这三种的只有 GPL 的 matchr"
+      refs: [{title: "R. L. Taft, Name Search Techniques, New York State Identification and Intelligence System (1970)"}, {title: "G. B. Moore et al., Accessing Individual Records from Personal Data Files Using Nonunique Identifiers, NBS Special Publication 500-2 (1977)"}, {title: "D. Hood, Caverphone Revisited, Caversham Project (2004)"}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
+      candidates:
+        - {own: true, cases: 335/335, lang: go}
+        - {name: jellyfish（Python）, project: https://github.com/jamesturk/jellyfish, version: v1.3.0, lang: python, license: MIT, why: 要 Python 宿主、另起进程；NYSIIS 不截到 6 位，没有 Caverphone，没有跑}
+    - part: Daitch–Mokotoff Soundex
+      status: 进行中
+      note: "daitch_mokotoff：照 Commons Codec 1.23.0，规则文件 dmrules.txt 原样嵌入（Apache-2.0）；给出规则允许的每一种分支的码，各 6 位。它自己读字母：小写、按规则文件去掉变音符号（ü 不在其中，照 Commons Codec 跳过），ą ę ţ ț 有自己的规则。用例 78 个，期望值由 Commons Codec 算出；随机的 3000 个名字逐个一致。Go 里没有别的实现"
+      refs: [{title: "G. Mokotoff, Soundexing and Genealogy (Avotaynu)", url: https://www.avotaynu.com/soundex.htm}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
+      candidates:
+        - {own: true, cases: 78/78, lang: go}
     - {part: 简称, status: 未开始}
   "实体对齐：公司名、地址、人名的不同写法": []
   "多字段记录去重（阈值）": []

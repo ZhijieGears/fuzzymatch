@@ -6,6 +6,7 @@ contract: contract/openapi.yaml
 operations:
   compareStrings: {call: request}
   matchStrings: {call: request}
+  encodePhonetic: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

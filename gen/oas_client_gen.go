@@ -33,6 +33,16 @@ type Invoker interface {
 	//
 	// POST /strings/compare
 	CompareStrings(ctx context.Context, request *CompareRequest) (*CompareStringsOK, error)
+	// EncodePhonetic invokes encodePhonetic operation.
+	//
+	// Two values sound alike when they share a code. The algorithms are defined on the Latin alphabet:
+	// names in other scripts are transliterated first (lexical's toPinyin or romanize). Except for
+	// daitch_mokotoff, each value is first written in upper case with diacritics removed (NFD), Æ Œ Ø
+	// Ł Đ Þ written AE OE O L D TH; other letters are dropped and every other character separates
+	// words. A value without letters has no codes.
+	//
+	// POST /phonetic/encode
+	EncodePhonetic(ctx context.Context, request *PhoneticRequest) (*EncodePhoneticOK, error)
 	// MatchStrings invokes matchStrings operation.
 	//
 	// Scores every choice against each query with the metric's similarity and returns those at or above
@@ -157,6 +167,93 @@ func (c *Client) sendCompareStrings(ctx context.Context, request *CompareRequest
 
 	stage = "DecodeResponse"
 	result, err := decodeCompareStringsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// EncodePhonetic invokes encodePhonetic operation.
+//
+// Two values sound alike when they share a code. The algorithms are defined on the Latin alphabet:
+// names in other scripts are transliterated first (lexical's toPinyin or romanize). Except for
+// daitch_mokotoff, each value is first written in upper case with diacritics removed (NFD), Æ Œ Ø
+// Ł Đ Þ written AE OE O L D TH; other letters are dropped and every other character separates
+// words. A value without letters has no codes.
+//
+// POST /phonetic/encode
+func (c *Client) EncodePhonetic(ctx context.Context, request *PhoneticRequest) (*EncodePhoneticOK, error) {
+	res, err := c.sendEncodePhonetic(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendEncodePhonetic(ctx context.Context, request *PhoneticRequest) (res *EncodePhoneticOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("encodePhonetic"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/phonetic/encode"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, EncodePhoneticOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/phonetic/encode"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeEncodePhoneticRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeEncodePhoneticResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

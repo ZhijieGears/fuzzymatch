@@ -1,0 +1,39 @@
+package ops
+
+import (
+	"bufio"
+	"encoding/json"
+	"os"
+	"slices"
+	"testing"
+
+	"github.com/ZhijieGears/fuzzymatch/gen"
+)
+
+func TestZZCommonsCodec(t *testing.T) {
+	f, err := os.Open(os.Getenv("DIFF"))
+	if err != nil {
+		t.Skip(err)
+	}
+	defer func() { _ = f.Close() }()
+	sc := bufio.NewScanner(f)
+	bad, n := map[string]int{}, 0
+	for sc.Scan() {
+		var c struct {
+			Algorithm gen.PhoneticAlgorithm
+			Value     string
+			Codes     []string
+		}
+		if err := json.Unmarshal(sc.Bytes(), &c); err != nil {
+			t.Fatal(err)
+		}
+		n++
+		if got := Phonetic(c.Algorithm, c.Value).Codes; !slices.Equal(got, c.Codes) {
+			if bad[string(c.Algorithm)] < 4 {
+				t.Logf("%s %q: got %q want %q", c.Algorithm, c.Value, got, c.Codes)
+			}
+			bad[string(c.Algorithm)]++
+		}
+	}
+	t.Logf("%d values, differ: %v", n, bad)
+}

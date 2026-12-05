@@ -7,5 +7,6 @@ type OperationName = string
 
 const (
 	CompareStringsOperation OperationName = "CompareStrings"
+	EncodePhoneticOperation OperationName = "EncodePhonetic"
 	MatchStringsOperation   OperationName = "MatchStrings"
 )

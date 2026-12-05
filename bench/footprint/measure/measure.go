@@ -28,14 +28,15 @@ func pairs(dir string) []Pair {
 				A     string `json:"a"`
 				B     string `json:"b"`
 				Query string `json:"query"`
+				Value string `json:"value"`
 			} `json:"cases"`
 		}
 		if err := json.Unmarshal(b, &f); err != nil {
 			panic(fmt.Errorf("%s: %w", p, err))
 		}
 		for _, c := range f.Cases {
-			if c.Query != "" {
-				out = append(out, Pair{c.Query, c.Query})
+			if c.Query != "" || c.Value != "" {
+				out = append(out, Pair{c.Query + c.Value, c.Query + c.Value})
 				continue
 			}
 			out = append(out, Pair{c.A, c.B})
