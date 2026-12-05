@@ -557,13 +557,27 @@ func (s *EntityKind) UnmarshalText(data []byte) error {
 
 // Ref: #/components/schemas/EntityRequest
 type EntityRequest struct {
-	Kind  EntityKind `json:"kind"`
-	Pairs []Pair     `json:"pairs"`
+	Kind EntityKind `json:"kind"`
+	// ISO 3166-1 alpha-2 code whose legal forms a company comparison uses.
+	Country OptString `json:"country"`
+	// ISO 639 codes whose words a person or address comparison uses.
+	Languages []string `json:"languages"`
+	Pairs     []Pair   `json:"pairs"`
 }
 
 // GetKind returns the value of Kind.
 func (s *EntityRequest) GetKind() EntityKind {
 	return s.Kind
+}
+
+// GetCountry returns the value of Country.
+func (s *EntityRequest) GetCountry() OptString {
+	return s.Country
+}
+
+// GetLanguages returns the value of Languages.
+func (s *EntityRequest) GetLanguages() []string {
+	return s.Languages
 }
 
 // GetPairs returns the value of Pairs.
@@ -574,6 +588,16 @@ func (s *EntityRequest) GetPairs() []Pair {
 // SetKind sets the value of Kind.
 func (s *EntityRequest) SetKind(val EntityKind) {
 	s.Kind = val
+}
+
+// SetCountry sets the value of Country.
+func (s *EntityRequest) SetCountry(val OptString) {
+	s.Country = val
+}
+
+// SetLanguages sets the value of Languages.
+func (s *EntityRequest) SetLanguages(val []string) {
+	s.Languages = val
 }
 
 // SetPairs sets the value of Pairs.

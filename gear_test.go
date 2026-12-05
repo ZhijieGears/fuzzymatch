@@ -22,12 +22,18 @@ import (
 	"github.com/ZhijieGears/fuzzymatch/data"
 )
 
-func dataDir(t *testing.T) string {
+func dataDir(t *testing.T, packages ...string) string {
 	t.Helper()
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	dir := t.TempDir()
-	if err := build.Run(Manifest, data.Recipes, []string{"build", "entityforms", filepath.Join("data", "entityforms", "sources"), dir}, io.Discard); err != nil {
-		t.Fatal(err)
+	if len(packages) == 0 {
+		packages = slices.Sorted(maps.Keys(data.Recipes))
+	}
+	for _, p := range packages {
+		args := []string{"build", p, filepath.Join("data", data.EntityformsSources(p)), dir}
+		if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
+			t.Fatal(err)
+		}
 	}
 	return dir
 }
@@ -266,10 +272,32 @@ func TestWithoutEntityData(t *testing.T) {
 	}
 }
 
-func TestManifestListsTheBuiltPackage(t *testing.T) {
+func TestManifestListsTheBuiltPackages(t *testing.T) {
 	dir := dataDir(t)
-	if err := build.Run(Manifest, data.Recipes, []string{"release", "entityforms", filepath.Join(dir, "entityforms.gpk")}, io.Discard); err != nil {
-		t.Error(err)
+	for p := range data.Recipes {
+		if err := build.Run(Manifest, data.Recipes, []string{"release", p, filepath.Join(dir, p+".gpk")}, io.Discard); err != nil {
+			t.Error(err)
+		}
+	}
+}
+
+func TestEntitiesOfPackagesNotInstalled(t *testing.T) {
+	s := serverWith(t, dataDir(t, "entityforms-DE", "entityforms-de"))
+	pair := []map[string]string{{"a": "Siemens AG", "b": "Siemens Aktiengesellschaft"}}
+	for _, c := range []struct {
+		body map[string]any
+		code int
+	}{
+		{map[string]any{"kind": "company", "country": "DE", "pairs": pair}, 200},
+		{map[string]any{"kind": "company", "pairs": pair}, 200},
+		{map[string]any{"kind": "company", "country": "CN", "pairs": pair}, 503},
+		{map[string]any{"kind": "person", "languages": []string{"de"}, "pairs": pair}, 200},
+		{map[string]any{"kind": "address", "languages": []string{"de", "en"}, "pairs": pair}, 503},
+	} {
+		code, _, body := post(t, s.URL+"/entities/compare", c.body)
+		if code != c.code || code == 503 && !strings.Contains(string(body), gearkit.CodeDataMissing) {
+			t.Errorf("%v: %d %s", c.body, code, body)
+		}
 	}
 }
 

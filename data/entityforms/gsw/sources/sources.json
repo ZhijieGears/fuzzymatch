@@ -1,0 +1,32 @@
+[
+ {
+  "file": "libpostal-LICENSE",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/LICENSE",
+  "retrieved": "2026-12-05",
+  "sha256": "ec06571cf67b9b3cb7a1cb781a8c3ac9a6440a45a4df24a57c91d98b1564f962"
+ },
+ {
+  "file": "libpostal-all-ambiguous_expansions.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/all/ambiguous_expansions.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "288668c54f6a65f83859548be27fcaa88b1a949bceba94780261813f4ec46db2"
+ },
+ {
+  "file": "libpostal-gsw-ambiguous_expansions.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/gsw/ambiguous_expansions.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "50e721e49c013f00c62cf59f2163542a9d8df02464efeb615d31051b0fddc326"
+ },
+ {
+  "file": "libpostal-gsw-concatenated_suffixes_separable.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/gsw/concatenated_suffixes_separable.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "01a1f425729d26edead741a775db94cc1629c8caebe255101656b148cf77c39f"
+ },
+ {
+  "file": "libpostal-gsw-street_types.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/gsw/street_types.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "7b388ca54ec4e5b94ec0e074b386a71fac0c688f460fb1dd30ece6d857915b0e"
+ }
+]

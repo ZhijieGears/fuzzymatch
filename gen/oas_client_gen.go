@@ -42,13 +42,16 @@ type Invoker interface {
 	// count of the longer name. address: street types, directionals, unit, level and post office words are
 	// written in full wherever they occur, and a word ending in a joined suffix (Hauptstr.) is split into
 	// its stem and the suffix in full (haupt straße), or rewritten in one word when the suffix never
-	// stands apart; an abbreviation that has several full forms (tr: terrace, trail, track) takes the one
-	// the other address has, else the first in code point order. Abbreviations listed as ambiguous (St:
-	// street or saint) and single letters stay as written. Similarity is token_sort_ratio of the result.
-	// numbers_match tells whether the words with digits agree. The forms are the data package entityforms:
-	// libpostal's dictionaries (a line of variants, the first one in full) and GLEIF's ISO 20275 entity
-	// legal forms (a local name, its transliteration and abbreviations). Without the data package the
-	// operation fails with gear.data_missing.
+	// stands apart; an abbreviation that has several full forms (tr: terrace, trail, track), or is listed
+	// as ambiguous (St: street or saint), or is a single letter, takes the full form the other address
+	// has, else stays as written. Similarity is token_sort_ratio of the result. numbers_match tells
+	// whether the words with digits agree. The forms are the data packages entityforms- (legal forms:
+	// GLEIF's ISO 20275 entity legal forms, a local name, its transliteration and abbreviations; for CN
+	// also the national classification of entity types and the Company Law's short forms) and entityforms-
+	// (libpostal's dictionaries, a line of variants, the first one in full). A company comparison uses the
+	// legal forms of country, or of every installed country when country is not given; person and address
+	// use the words of languages, or of every installed language. A country or language whose package is
+	// not installed, or none installed at all, fails with gear.data_missing.
 	//
 	// POST /entities/compare
 	CompareEntities(ctx context.Context, request *EntityRequest) (*CompareEntitiesOK, error)
@@ -153,13 +156,16 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 // count of the longer name. address: street types, directionals, unit, level and post office words are
 // written in full wherever they occur, and a word ending in a joined suffix (Hauptstr.) is split into
 // its stem and the suffix in full (haupt straße), or rewritten in one word when the suffix never
-// stands apart; an abbreviation that has several full forms (tr: terrace, trail, track) takes the one
-// the other address has, else the first in code point order. Abbreviations listed as ambiguous (St:
-// street or saint) and single letters stay as written. Similarity is token_sort_ratio of the result.
-// numbers_match tells whether the words with digits agree. The forms are the data package entityforms:
-// libpostal's dictionaries (a line of variants, the first one in full) and GLEIF's ISO 20275 entity
-// legal forms (a local name, its transliteration and abbreviations). Without the data package the
-// operation fails with gear.data_missing.
+// stands apart; an abbreviation that has several full forms (tr: terrace, trail, track), or is listed
+// as ambiguous (St: street or saint), or is a single letter, takes the full form the other address
+// has, else stays as written. Similarity is token_sort_ratio of the result. numbers_match tells
+// whether the words with digits agree. The forms are the data packages entityforms- (legal forms:
+// GLEIF's ISO 20275 entity legal forms, a local name, its transliteration and abbreviations; for CN
+// also the national classification of entity types and the Company Law's short forms) and entityforms-
+// (libpostal's dictionaries, a line of variants, the first one in full). A company comparison uses the
+// legal forms of country, or of every installed country when country is not given; person and address
+// use the words of languages, or of every installed language. A country or language whose package is
+// not installed, or none installed at all, fails with gear.data_missing.
 //
 // POST /entities/compare
 func (c *Client) CompareEntities(ctx context.Context, request *EntityRequest) (*CompareEntitiesOK, error) {

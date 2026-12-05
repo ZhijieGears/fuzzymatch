@@ -5,14 +5,19 @@ import (
 	"sync"
 
 	"github.com/ZhijieGears/fuzzymatch/bench/entities"
+	"github.com/ZhijieGears/fuzzymatch/data"
 	"github.com/ZhijieGears/fuzzymatch/gen"
-	"github.com/ZhijieGears/fuzzymatch/ops"
 )
 
-var forms = sync.OnceValue(func() *ops.EntityForms { return entities.Load("..") })
+var sets = sync.OnceValue(func() *data.EntitySets { return entities.Load("..") })
 
 func ownEntity(c map[string]any) string {
-	r := forms().Compare(gen.EntityKind(param(c, "kind", "")), str(c["a_text"]), str(c["b_text"]))
+	kind := gen.EntityKind(param(c, "kind", ""))
+	f, err := sets().Forms(kind, param(c, "country", ""), strs(param[any](c, "languages", nil)))
+	if err != nil {
+		panic(err)
+	}
+	r := f.Compare(kind, str(c["a_text"]), str(c["b_text"]))
 	b, err := json.Marshal(r)
 	if err != nil {
 		panic(err)

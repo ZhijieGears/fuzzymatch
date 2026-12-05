@@ -1,6 +1,6 @@
 {
  "operation": "compareEntities",
- "note": "Pairs: own, in English, German, French, Spanish, Chinese, Japanese and Korean. Cores and forms worked out by hand from the contract's rules and the data package entityforms (libpostal v1.1.4 dictionaries, GLEIF ELF code list v1.6). Similarity: RapidFuzz 3.14.7 fuzz_py.token_sort_ratio / 100 of the cores (company, address); for person the pairing of words in the contract, with RapidFuzz's JaroWinkler (prefix weight 0.1).",
+ "note": "Pairs: own, in English, German, French, Spanish, Chinese, Japanese and Korean. Cores and forms worked out by hand from the contract's rules and the data packages entityforms-<country> (GLEIF ELF code list v1.6; for CN also the 2023 classification of entity types, Company Law article 7 and the partnership registration rules) and entityforms-<language> (libpostal v1.1.4 dictionaries); without country or languages, all of them. Similarity: RapidFuzz 3.14.7 fuzz_py.token_sort_ratio / 100 of the cores (company, address); for person the pairing of words in the contract, with RapidFuzz's JaroWinkler (prefix weight 0.1).",
  "cases": [
   {
    "params": {
@@ -157,7 +157,7 @@
    },
    "a_text": "北京字节跳动科技有限公司",
    "b_text": "北京字节跳动科技有限责任公司",
-   "similarity": 0.727273,
+   "similarity": 1.0,
    "a": {
     "core": "北京字节跳动科技",
     "forms": [
@@ -165,9 +165,12 @@
     ]
    },
    "b": {
-    "core": "北京字节跳动科技有限责任公司",
-    "forms": []
-   }
+    "core": "北京字节跳动科技",
+    "forms": [
+     "有限责任公司"
+    ]
+   },
+   "forms_match": true
   },
   {
    "params": {
@@ -958,6 +961,240 @@
     "forms": []
    },
    "numbers_match": false
+  },
+  {
+   "params": {
+    "country": "CN",
+    "kind": "company"
+   },
+   "a_text": "北京字节跳动科技有限公司",
+   "b_text": "北京字节跳动科技有限责任公司",
+   "similarity": 1.0,
+   "a": {
+    "core": "北京字节跳动科技",
+    "forms": [
+     "有限公司"
+    ]
+   },
+   "b": {
+    "core": "北京字节跳动科技",
+    "forms": [
+     "有限责任公司"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "country": "CN",
+    "kind": "company"
+   },
+   "a_text": "中国石油化工股份有限公司",
+   "b_text": "中国石油化工股份公司",
+   "similarity": 1.0,
+   "a": {
+    "core": "中国石油化工",
+    "forms": [
+     "股份有限公司"
+    ]
+   },
+   "b": {
+    "core": "中国石油化工",
+    "forms": [
+     "股份公司"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "country": "CN",
+    "kind": "company"
+   },
+   "a_text": "深圳市某某投资合伙企业（有限合伙）",
+   "b_text": "深圳市某某投资合伙企业",
+   "similarity": 1.0,
+   "a": {
+    "core": "深圳市某某投资",
+    "forms": [
+     "合伙企业",
+     "有限合伙"
+    ]
+   },
+   "b": {
+    "core": "深圳市某某投资",
+    "forms": [
+     "合伙企业"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "country": "DE",
+    "kind": "company"
+   },
+   "a_text": "Siemens AG",
+   "b_text": "Siemens Aktiengesellschaft",
+   "similarity": 1.0,
+   "a": {
+    "core": "siemens",
+    "forms": [
+     "ag"
+    ]
+   },
+   "b": {
+    "core": "siemens",
+    "forms": [
+     "aktiengesellschaft"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "country": "DE",
+    "kind": "company"
+   },
+   "a_text": "Foo GmbH",
+   "b_text": "Foo Ltd.",
+   "similarity": 0.6,
+   "a": {
+    "core": "foo",
+    "forms": [
+     "gmbh"
+    ]
+   },
+   "b": {
+    "core": "foo ltd",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "country": "US",
+    "kind": "company"
+   },
+   "a_text": "Acme Inc.",
+   "b_text": "Acme Incorporated",
+   "similarity": 1.0,
+   "a": {
+    "core": "acme",
+    "forms": [
+     "inc"
+    ]
+   },
+   "b": {
+    "core": "acme",
+    "forms": [
+     "incorporated"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "address",
+    "languages": [
+     "en"
+    ]
+   },
+   "a_text": "123 Main St",
+   "b_text": "123 Main Street",
+   "similarity": 1.0,
+   "a": {
+    "core": "123 main street",
+    "forms": []
+   },
+   "b": {
+    "core": "123 main street",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address",
+    "languages": [
+     "en"
+    ]
+   },
+   "a_text": "Saint Paul St",
+   "b_text": "St Paul Street",
+   "similarity": 0.8,
+   "a": {
+    "core": "saint paul street",
+    "forms": []
+   },
+   "b": {
+    "core": "street paul street",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address",
+    "languages": [
+     "de"
+    ]
+   },
+   "a_text": "Hauptstr. 5",
+   "b_text": "Hauptstraße 5",
+   "similarity": 1.0,
+   "a": {
+    "core": "haupt strasse 5",
+    "forms": []
+   },
+   "b": {
+    "core": "haupt strasse 5",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "person",
+    "languages": [
+     "de"
+    ]
+   },
+   "a_text": "Prof. Dr. Hans Müller",
+   "b_text": "Hans Müller",
+   "similarity": 1.0,
+   "a": {
+    "core": "hans müller",
+    "forms": [
+     "prof",
+     "dr"
+    ]
+   },
+   "b": {
+    "core": "hans müller",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person",
+    "languages": [
+     "en"
+    ]
+   },
+   "a_text": "Dr. Jane Roe, PhD",
+   "b_text": "Jane Roe",
+   "similarity": 1.0,
+   "a": {
+    "core": "jane roe",
+    "forms": [
+     "dr",
+     "phd"
+    ]
+   },
+   "b": {
+    "core": "jane roe",
+    "forms": []
+   }
   }
  ]
 }

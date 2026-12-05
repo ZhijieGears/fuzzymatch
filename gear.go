@@ -19,8 +19,7 @@ import (
 var Manifest []byte
 
 type Gear struct {
-	entities        *ops.EntityForms
-	entitiesMissing error
+	entities *data.EntitySets
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -30,18 +29,11 @@ func New(dataDir string) (*Gear, error) {
 	if err != nil {
 		return nil, err
 	}
-	g := &Gear{}
-	switch p, err := s.Get("entityforms"); {
-	case errors.Is(err, datapack.ErrMissing):
-		g.entitiesMissing = err
-	case err != nil:
+	entities, err := data.LoadEntitySets(s)
+	if err != nil {
 		return nil, err
-	default:
-		if g.entities, err = data.EntityFormsOf(p); err != nil {
-			return nil, err
-		}
 	}
-	return g, nil
+	return &Gear{entities: entities}, nil
 }
 
 func Open(dataDir string) (http.Handler, error) {
@@ -84,12 +76,13 @@ func (g *Gear) MatchAbbreviations(_ context.Context, req *gen.AbbreviationReques
 }
 
 func (g *Gear) CompareEntities(_ context.Context, req *gen.EntityRequest) (*gen.CompareEntitiesOK, error) {
-	if g.entities == nil {
-		return nil, g.entitiesMissing
+	forms, err := g.entities.Forms(req.Kind, req.Country.Or(""), req.Languages)
+	if err != nil {
+		return nil, err
 	}
 	out := make([]gen.EntityResult, len(req.Pairs))
 	for i, p := range req.Pairs {
-		out[i] = g.entities.Compare(req.Kind, p.A, p.B)
+		out[i] = forms.Compare(req.Kind, p.A, p.B)
 	}
 	return &gen.CompareEntitiesOK{Results: out}, nil
 }

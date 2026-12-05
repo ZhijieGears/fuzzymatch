@@ -130,8 +130,11 @@ func (f *EntityForms) Add(kind EntityFormKind, key, form string) {
 		f.kinds[kind] = p
 	}
 	p.most = max(p.most, len(EntityWords(key)), utf8.RuneCountInString(strings.ReplaceAll(key, " ", "")))
-	key = collapse(key)
-	p.forms[key] = sortedAdd(p.forms[key], form)
+	forms := sortedAdd(p.forms[collapse(key)], form)
+	if kind == FormAddress && len(forms) > 1 {
+		forms = sortedAdd(forms, EntityText(key))
+	}
+	p.forms[collapse(key)] = forms
 }
 
 func sortedAdd(list []string, s string) []string {

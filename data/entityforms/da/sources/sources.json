@@ -1,0 +1,80 @@
+[
+ {
+  "file": "libpostal-LICENSE",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/LICENSE",
+  "retrieved": "2026-12-05",
+  "sha256": "ec06571cf67b9b3cb7a1cb781a8c3ac9a6440a45a4df24a57c91d98b1564f962"
+ },
+ {
+  "file": "libpostal-all-ambiguous_expansions.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/all/ambiguous_expansions.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "288668c54f6a65f83859548be27fcaa88b1a949bceba94780261813f4ec46db2"
+ },
+ {
+  "file": "libpostal-da-academic_degrees.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/academic_degrees.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "353baf08bad6bcfa91ef939aff7fa0a855324469934456a61cb344df8f5b731f"
+ },
+ {
+  "file": "libpostal-da-ambiguous_expansions.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/ambiguous_expansions.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "341acca7ff2ed854c7cbb7d0cfe4636a247a4dd42617eb54c471d4dce5139a5c"
+ },
+ {
+  "file": "libpostal-da-concatenated_suffixes_inseparable.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/concatenated_suffixes_inseparable.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "a7651009a87e6d93f691b284b5f3da3b4881c7caf4f8a26105c3a613b2b9c47e"
+ },
+ {
+  "file": "libpostal-da-concatenated_suffixes_separable.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/concatenated_suffixes_separable.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "12aa34b2342dc0ba9004fed65694d6057991967c49af8795e40dbb9f4ef2f38f"
+ },
+ {
+  "file": "libpostal-da-directionals.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/directionals.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "6bf590888817f06cba6324a391fba9f6378f80c2e73358570af2297079fe8a7a"
+ },
+ {
+  "file": "libpostal-da-level_types_numbered.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/level_types_numbered.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "7cc3ca827066037bc5ea299691a1d00eea541daa4d7b3105d23de1c625f84679"
+ },
+ {
+  "file": "libpostal-da-level_types_standalone.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/level_types_standalone.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "003924446762d0d5ea8f9aaa656a77b6f51bd3cfff4c56c2b716099e3c626e8e"
+ },
+ {
+  "file": "libpostal-da-personal_titles.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/personal_titles.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "9a5a7083731bf5cc8db9bc71b9b3ef351201436e3a23e267eda35bdb1f2d8335"
+ },
+ {
+  "file": "libpostal-da-post_office.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/post_office.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "cf170318a3e673937d8b72ae02ad6f7d70540a4944246d196acbaef3be3ea4ae"
+ },
+ {
+  "file": "libpostal-da-street_types.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/street_types.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "54e1a81e4a06baf8cb114b91b7f424707d9a42d39960a743970a3c0f4356c028"
+ },
+ {
+  "file": "libpostal-da-unit_types_numbered.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/da/unit_types_numbered.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "6fa775389cb470149f1b7ae48ad030f90787192f004b44009a28eb30baf70c9e"
+ }
+]

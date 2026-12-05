@@ -14,14 +14,1518 @@ config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
 data:
-  - name: entityforms
+  - name: entityforms-AE
     format: 1
     version: "2026.12.05"
-    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms.gpk
-    size: 607648
-    sha256: 88f19f4952c3deb28d83a24d8bb794ee55a942bc3d8110a3185c630dc19b6ab5
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-AE.gpk
+    size: 2764
+    sha256: 6bba3b756e6f4dc4db13e7d4c25a268e995be96c09c0283c4b13c552de782106
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-AG
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-AG.gpk
+    size: 1225
+    sha256: f10051ddd9da6df764830a084bf715a244a7252ddfb69bffc961041c6bea3c2d
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-AM
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-AM.gpk
+    size: 3159
+    sha256: 833482b8b01cd5c636335b67145f1684c03094c5ace55e8041a635d1627f2478
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-AR
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-AR.gpk
+    size: 2158
+    sha256: 9bb59ea5c489ac13c2b0e33d6e23a2a46a6e644465681edc5db35e421849e064
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-AT
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-AT.gpk
+    size: 2730
+    sha256: a2108db0df6e4177eb57c6b9d57f8d8420e56f28ea6c58da1a3df1c63f95323c
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-AU
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-AU.gpk
+    size: 2687
+    sha256: 1473be32e4a6227e9a51951af62c5042148465a680d4c92232433220a1486c9a
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-AW
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-AW.gpk
+    size: 1989
+    sha256: b4e23fb404395ede9904278b13e3fc4058498c5140910db17cda43b3d8eac591
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-AZ
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-AZ.gpk
+    size: 1831
+    sha256: 9bb51ff4c4d26774a7b7d8555ce4dc6537b513e76551cb606006387c3648152d
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BB
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BB.gpk
+    size: 1750
+    sha256: 53bc863fe0cf5b8e4996ad15bab60bb23ff61bd86c53c613fd3b6ce80319935b
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BE
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BE.gpk
+    size: 16908
+    sha256: 5500c9b52cb9d44c07833d73e4ae3794e61b6f94b34459282b28e6094cf7ce32
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BG
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BG.gpk
+    size: 5479
+    sha256: 4fd3b1cd2822301911adc305ecb0af8d725673b8a9d33cea81575a6081289a7a
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BH
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BH.gpk
+    size: 1908
+    sha256: 8cf8511770a806bedb489ac5cc9761a7a33289f68741ab158804815fd069325b
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BJ
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BJ.gpk
+    size: 1803
+    sha256: c75cf21183e8413e407e494c127f69dbd7514d99a5699f538e13f17be3682eb8
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BM
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BM.gpk
+    size: 1851
+    sha256: 1007038aa48c84fbc782148b12cae8244834a4db850bb08d409dab9dd427d96a
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BN.gpk
+    size: 1428
+    sha256: 124dddca6f3e58d95335c0045d2fb0d5649f45f6122b0efd0e388fe33ce01217
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BO
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BO.gpk
+    size: 1974
+    sha256: fdb90f5243b5292da011e342b23b121af31c3efc5b461795118b0a1c5a355bf4
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BQ
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BQ.gpk
+    size: 2241
+    sha256: ea675de4ef41cd24c4149a6806f6570f2ad86c6194097f4a1776401220f8effa
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BR
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BR.gpk
+    size: 2271
+    sha256: 144ec7f60c3d7e2696faf7a7ba9c1a6801a47ce6d07972921a9f54dc23526f17
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BS
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BS.gpk
+    size: 1944
+    sha256: 4e0485966c1dc8212698f8b44daa7f977aace998ba894d54cf60813bb51bb7c4
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BW
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BW.gpk
+    size: 1377
+    sha256: dce111d5b5e1c14a88d063d2e3b4630602710f4464e55652d920f3e0701353f2
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BY
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BY.gpk
+    size: 3331
+    sha256: bbe99663513142de53eee7c099d6fbdc626c25a3beeef014772bc1713b48adb1
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-BZ
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-BZ.gpk
+    size: 1433
+    sha256: 44490e1c7349a355a079e0b9589e181ff1b33ebe7adafb2ba431aaaf92d07f4a
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-CA
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-CA.gpk
+    size: 24673
+    sha256: 9b38658c650737a1140b644564e30834a56e604c07ed2ecb3f3824c6b7e397eb
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-CH
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-CH.gpk
+    size: 12667
+    sha256: 20837c725d4f283fc197edf61747103a5b17d1b5c29b5970b8fdf592753d20e6
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-CK
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-CK.gpk
+    size: 1426
+    sha256: 321b55cc5130319e546868b6b5f85b434f7b1543db2350b874946d5fdce6c685
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-CL
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-CL.gpk
+    size: 2219
+    sha256: dd049fbdab27a9652b9bdb011adbe2295f97b99d9f8e6a68d69624524d304b22
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-CN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-CN.gpk
+    size: 7004
+    sha256: 5e428fae90f1eaa29a0e9b6fc1040e4fd9b44edf55aaaddb4f051153a00cded2
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org); 关于市场主体统计分类的划分规定 (2023, https://www.stats.gov.cn/sj/tjbz/gjtjbz/202302/P020230213403207998823.doc), 中华人民共和国公司法 (2023) article 7 (https://www.gov.cn/yaowen/liebiao/202312/content_6923395.htm) and 中华人民共和国合伙企业登记管理办法 (2019) article 7 (https://www.gov.cn/gongbao/content/2019/content_5468859.htm)"
+  - name: entityforms-CO
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-CO.gpk
+    size: 1998
+    sha256: 972fa36ff108393a5469748a08eef4d6cf6957d78634129ff2ee1e3bac0d9bcd
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-CR
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-CR.gpk
+    size: 2495
+    sha256: a9847240c7275ed570cbd174e7729b4d3c2552347e82de8cedc63d9a74d8b7db
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-CW
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-CW.gpk
+    size: 1698
+    sha256: 06b3507314e0bfcdd8e1e2ea44cdafac9257d4deb2c5e50c2de23839b6692fa4
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-CY
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-CY.gpk
+    size: 3619
+    sha256: c932ea53186ff93cd32d6390b4e5fd250818e658c445b1a9cc797b149d20ccbf
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-CZ
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-CZ.gpk
+    size: 7392
+    sha256: 94b82a4d23204da0093b2dc4b1cdd6f099d04d8e9321feb459592f26f753f874
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-DE
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-DE.gpk
+    size: 4043
+    sha256: 3a7018256655095bcd9561cb6e4eb1693946f41280ec0e10184f28fa3b72d984
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-DK
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-DK.gpk
+    size: 2582
+    sha256: f64ce356b7c0a52c088732af3a1cee52f987e7115f72a1d649f28d7692fd8b74
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-DO
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-DO.gpk
+    size: 1773
+    sha256: 1d098600990ba04131ed77e602db3de2f68a1d7f2afa85a81a570e4898f65d7d
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-EC
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-EC.gpk
+    size: 1755
+    sha256: 8cc0952867fce1b4ecc9ac973be8e1c9f5d17d2766514da0dfaa590d8ad954f8
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-EE
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-EE.gpk
+    size: 2259
+    sha256: f8eb683c36262a337ec20ea22fe732b583f825576bb6f1a1a80c8ee8907aa4e7
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-ES
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ES.gpk
+    size: 5152
+    sha256: c3d08464de5418b0b84033a73d7c73276640827e898751d5a78aecbe50a9db44
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-FI
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-FI.gpk
+    size: 7796
+    sha256: d643265e90d5579e5a684b8e2c4c574c17dcaf09e56dd041afc1a6df8660e72e
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-FJ
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-FJ.gpk
+    size: 1603
+    sha256: 0617295ff130f16915e142ea7731170306c3be5a18f17c592d8ae5f90ac37b6d
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-FO
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-FO.gpk
+    size: 1365
+    sha256: ec9c9cbd3fbf228dcd0c900220dcb45ab3eee9438f3645f8b4fea680d0c3f5d7
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-FR
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-FR.gpk
+    size: 19296
+    sha256: 29b200658e64ba8783ccb9f9c11fbf571dee63d4e274c87eaa8f50d895c76f07
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-GB
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-GB.gpk
+    size: 4223
+    sha256: fe59927062751c3229deca32e72aaebd8d348576d9076514568c04bdd91174b4
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-GG
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-GG.gpk
+    size: 2186
+    sha256: 59d81695522b70a4c5ea789332cc57359ff007f5dd89629af418fd9e2544f7dd
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-GH
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-GH.gpk
+    size: 1628
+    sha256: bc421844f32bfc3b846e0be11ebd2a1303a388a2ef386fa760248e6d53a97fe9
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-GI
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-GI.gpk
+    size: 1944
+    sha256: 1bc8a186144af5ff57d07d77e5ec38fced8dbf34d54c0e68c7b942abec6ba139
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-GR
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-GR.gpk
+    size: 3639
+    sha256: 54618e79084fabe73e4f2fae25f8d66c1e4266a1efa44a7a50ae45f3bf618173
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-GT
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-GT.gpk
+    size: 1780
+    sha256: 513ec6c920ac0a06ec75c65689f8dea447b3e0c8912d872c9fbdd10f22d3d40d
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-GU
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-GU.gpk
+    size: 1473
+    sha256: 8167092dbf4dd41869299d2224af7d3cc6d2345d5818d448233952c3dece837e
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-HK
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-HK.gpk
+    size: 3310
+    sha256: bc06d383c2a20caaf385a5ce2b80474e63ac6935fc228fdda4875126be86a37c
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-HN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-HN.gpk
+    size: 1659
+    sha256: 05ee2198bad93eda140751e102d7a7d4e9167496ab2a2141dca5b298ae49a083
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-HR
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-HR.gpk
+    size: 2699
+    sha256: 8905f64117025eb051cd044d1484d8d5757b2555dfea9eea97d6bb27b2a341b8
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-HU
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-HU.gpk
+    size: 3425
+    sha256: ebdbebdb2fe782a9e36fe0a8598e6deb609db25863cc058705864236f5eb35c9
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-ID
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ID.gpk
+    size: 1913
+    sha256: ceec04e3208d656d95cd507153c7eba54459fc2ad817994654016d59d54a8afc
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-IE
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-IE.gpk
+    size: 3140
+    sha256: e292d0d6be074c74ccfbb3fc43523fde8c481be5aba02e9db42a688e7996f705
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-IL
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-IL.gpk
+    size: 1785
+    sha256: 82522fa0dc9deb4f8128ae2930b90fed97a672171283b1d59fb436ba3a685a98
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-IM
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-IM.gpk
+    size: 2347
+    sha256: 3825fb7e97c15f8569c7054e7b7e93d59ce45b48734f7d123ae6eaac2688a7dd
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-IN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-IN.gpk
+    size: 2900
+    sha256: 10c782b7dc3e681da7a038913f9c00a3c2761cc0d35a6395dab5134a2be4a661
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-IS
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-IS.gpk
+    size: 1492
+    sha256: e304af5d143d3b689cf6c2f235ac25d28f94894f928a7ad6652e3dc92368acc1
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-IT
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-IT.gpk
+    size: 4733
+    sha256: b887528bf12415d4b80e071436d1341a69bada616a2aee2d36975bafebef46cb
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-JE
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-JE.gpk
+    size: 2142
+    sha256: 3038da99cd53edafc8277d29d60dd04a208bc3a4cc852314fd89fec4d029fe66
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-JM
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-JM.gpk
+    size: 1481
+    sha256: 45e31d7e3034eaf6be256da9b652a987f00f254e941648dcc472f49040aaabfe
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-JO
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-JO.gpk
+    size: 2323
+    sha256: 7879e26a9f9e950fd53269d543a58a0f2596254e522358649efa6682d53555e8
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-JP
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-JP.gpk
+    size: 2148
+    sha256: 8e1754757c711dadbb9a55af545c565b238f0b8472ea2260172046494a86a943
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-KH
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-KH.gpk
+    size: 2363
+    sha256: bea5d4742a6fb4f16dcd38d4838226ca230d67971e8ff763168a405159aeb0c1
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-KN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-KN.gpk
+    size: 1694
+    sha256: 1cab448fbf97427a23869f5d3e54a1ba6015a51c7443f916727458315e36473a
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-KR
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-KR.gpk
+    size: 2900
+    sha256: cbdd9ede20f0b85024b87232f8c4b9b1ed3cd33d7cb7993a702e6a0ac7d1105e
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-KW
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-KW.gpk
+    size: 2237
+    sha256: b3cb31ff5bb77b3eeea59c2e1a5b6bccfb17d3d6c9cf4ae009aaddcf683de344
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-KY
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-KY.gpk
+    size: 1939
+    sha256: 757325bd8afec373b7c8e81621031b466706702848b16ca141ccd8a79ed5b54f
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-LI
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-LI.gpk
+    size: 2465
+    sha256: e02d6bed3f84e6369cdb1d7bda594e93262b2b37a7fb6188100e73f1418a8493
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-LS
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-LS.gpk
+    size: 1326
+    sha256: d03806a8abf7c1a70bee6a0d8005b905c84a5c234eaf20af8fdd8c8fee64bfa6
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-LT
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-LT.gpk
+    size: 3626
+    sha256: 3592972cdc69a8d3fd6ec6de7b529c25ddc29805709df038d1de321a913747cc
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-LU
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-LU.gpk
+    size: 3693
+    sha256: 755d1e4573e1f1f101baee4d7d6a66bee5b264c368e9955993d88227e74dc334
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-LV
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-LV.gpk
+    size: 1694
+    sha256: 06b2852e788be6a0651be7b1f4f45fc13e76188f1d470baab998d90480414482
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-MC
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-MC.gpk
+    size: 1850
+    sha256: f742db663be55de4653c33bc502863de5f2005a3c33eb32e51c3a745ae701d3e
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-MH
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-MH.gpk
+    size: 1329
+    sha256: 94d4c1f573bb17e818a402e3e95fc743273c97b56f0921a0f7ae2f8eb0f033f7
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-MK
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-MK.gpk
+    size: 2432
+    sha256: 9207a7ee05fbbbb2d77b94bb67656b8c3176bd3b6b79a4494aa8223c03ec0164
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-MM
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-MM.gpk
+    size: 3275
+    sha256: 05e9efc9ff3eecccd6b57107f1d866ad910025932e4b3bfe710514e047f74baa
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-MT
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-MT.gpk
+    size: 2352
+    sha256: 3d339eab2519c95f5b214201a3998ee645d35d447f8396f1389eb76b85ca77cc
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-MU
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-MU.gpk
+    size: 2340
+    sha256: 9009ea63cecbc41bb0592f18f845491ad635d915125bf4de34ecb8e5bdbb95cd
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-MX
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-MX.gpk
+    size: 11413
+    sha256: b4b8c4be83a26343842a09188241f7aa88909eb22fa1a5c943014c1193f137f3
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-MY
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-MY.gpk
+    size: 3070
+    sha256: 5a056b5b0c34ce26046fdafa765ba0f27ee92ab4eff28f0bd707683123d171e2
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-NE
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-NE.gpk
+    size: 2391
+    sha256: 7d44ce16b321da4dbf65aa0b0a566e28be27063b5e3ae81b95dd58247d02724e
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-NG
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-NG.gpk
+    size: 1635
+    sha256: 80becdb6d379439a8f1f8261a956872969331550affd83af21b73ee8fccb7877
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-NL
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-NL.gpk
+    size: 2819
+    sha256: 334cfd53fea4c4321c2d1058aef102f0cfce3c3e427923f2e11164f7edd86dcd
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-NO
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-NO.gpk
+    size: 2890
+    sha256: 5e18ac14d52e2f4bada73a52a28acc5d78279b9daca3eba1b8b2646665caccc0
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-NP
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-NP.gpk
+    size: 2327
+    sha256: 4ad27cf0076a22f2aedc5cf96ef84be3fe1f17ff5405dda87cde5e168acaf4d9
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-NZ
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-NZ.gpk
+    size: 2043
+    sha256: 4208bb4eb3f165aa1aa1adcde674a76e8dec69efa3b7ea436b7dec5bf37dd25b
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-OM
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-OM.gpk
+    size: 1970
+    sha256: 09fff398ab55e152517de8148325eae9e2731c47f31d70a655f666507e542e0a
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-PA
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-PA.gpk
+    size: 1744
+    sha256: d3ed817a02998811136392ff4dc7580cb9bd8f712c877e778523972833e45530
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-PE
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-PE.gpk
+    size: 2267
+    sha256: 130799f2c7d296cd6f56a7075f4188af3cce7bb99eeb642c64a9e5011471bfb3
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-PG
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-PG.gpk
+    size: 1286
+    sha256: 84c87a70698758dcdf42f1fe98ac02d54f5db3ee52a3621b0e81ffd57c6d9c34
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-PH
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-PH.gpk
+    size: 1485
+    sha256: 6acb9bf784d358f70b4663df9a0c339197700ab3894e4b680fb518f586bb72ff
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-PK
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-PK.gpk
+    size: 2069
+    sha256: 1678271c4c6850d5ed8da6fcf65bd1fda982cb093099581de56f39929c9bc45c
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-PL
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-PL.gpk
+    size: 3883
+    sha256: be6c80a8aefbde1a0817043d533b6c3be53f13a2bc028cbe68a1bc757742eb0d
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-PR
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-PR.gpk
+    size: 3752
+    sha256: 8ec9fe77841b3e9a8bab6381211e52412143e87affc6706b0a6adfb4b96c47fa
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-PT
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-PT.gpk
+    size: 2980
+    sha256: bbdc617fc9f2999032745c615a08b84ae2765a6f492577aaed772a9ff4361456
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-PY
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-PY.gpk
+    size: 1661
+    sha256: 0f24f07c2bcc6d56ee85dfc89baf3c92aac2702f7f608193502c946288bb5942
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-QA
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-QA.gpk
+    size: 2028
+    sha256: bfa6610c414f1de404d42b1b4a953f0e550cbc72046960accd71fad0006c08bf
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-RO
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-RO.gpk
+    size: 3066
+    sha256: a99e7c57f236f66c54cc02fbbf532a14556c7c905574856377ca30c013e66400
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-RS
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-RS.gpk
+    size: 2671
+    sha256: a808e9048aaa032f70439065b259ace4580e978d35334fe9ed0c638bc61b2c65
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-RU
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-RU.gpk
+    size: 24083
+    sha256: 97fa8bc8bfc33e04957f35f80d82bd19344206afa78661bcf3d1e06892b035b7
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-SA
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-SA.gpk
+    size: 2153
+    sha256: 575be9a39da775bcaa10694dc8cb5cbcf7edf6619ab86c3552a3f20e08c447ac
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-SB
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-SB.gpk
+    size: 1325
+    sha256: 862139be0189171e8f6c7ae2dbbeaa23b3f1b55d2e990027374139c870d5165b
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-SC
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-SC.gpk
+    size: 2262
+    sha256: 8266625506117e04128d8673b9f790cbabed3e1f4073ce851684cfc8a300b342
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-SE
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-SE.gpk
+    size: 2826
+    sha256: bb0eb98887eca1463095ebbbbd33791a0a23454fc262ba05f10300547c50db39
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-SG
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-SG.gpk
+    size: 1969
+    sha256: 70170615b3bd6a1ebcbda2b7c5516cc467a63471a64f244a505ec5802e23d1fd
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-SI
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-SI.gpk
+    size: 3073
+    sha256: 28f1dfdc1931fd26758d6ee125b027617afc53d217f8ab30d3335c21937292ad
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-SK
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-SK.gpk
+    size: 11325
+    sha256: b44330966c128883ccaef5963c1e51bfe0dcf1a5ca3b8fbf60d06c8a4def1bef
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-SM
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-SM.gpk
+    size: 1467
+    sha256: ff75fc72affc3c12730120951ad3cff68dd20533a7af29b1e3d13be895eeaa04
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-SR
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-SR.gpk
+    size: 1871
+    sha256: 9834b44c5db72a601ea0764031cef664e1561d597a1c6f355072e244742a9682
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-SX
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-SX.gpk
+    size: 1876
+    sha256: 77583923d06f46d426cd173b94aaf81d77dd2b2ffab65516cd1315df25ee02c2
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-TH
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-TH.gpk
+    size: 2363
+    sha256: d77ab509d4753092355ccbe5ba30bc6751cea9b1979d15c19a38fdf1e8011023
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-TN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-TN.gpk
+    size: 1475
+    sha256: 5001bb45db4708970f1c88964cb181154ee8f6d1f920f6f1d04c26745426737e
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-TO
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-TO.gpk
+    size: 1244
+    sha256: 822d35c3ca43d72fe23adee05be838bc00c81a994b899ae08dfb7cd076483e4b
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-TR
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-TR.gpk
+    size: 1749
+    sha256: d55e60f15184dd3d0bc3c7a3a754bbd1b51a3569187b5b9e0045337cfe6c8c15
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-TV
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-TV.gpk
+    size: 1461
+    sha256: 872a5ffb8774b10efd164749b4ae8d8f47a7162bf5c38b46f6b9bcd6a9db50ac
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-TW
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-TW.gpk
+    size: 2171
+    sha256: 9650bd39e49b30888561076c7728d60878f37c7ac309aed92d0eb91850375e8c
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-TZ
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-TZ.gpk
+    size: 1592
+    sha256: de8a51a04a8fee8d327814861229f529da29d83c0326477bddbd0eef341078e9
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-US
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-US.gpk
+    size: 25444
+    sha256: 5ed3c7cef2d5bf42a103ba211513ec9cbc9176a133d62b22263fc8a0046ae298
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-UY
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-UY.gpk
+    size: 1710
+    sha256: 5bb83270926e59b59c91a4d396a38906e15f7ffd2551b4f17fae5e7981f58603
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-VC
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-VC.gpk
+    size: 2664
+    sha256: f8b470c5acdb459d2ffc1eedc155899706833cd261807acc88fc372b9e0da48b
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-VG
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-VG.gpk
+    size: 2245
+    sha256: 0cdaca79d64ed2a1c25854462772ac0927e45a0cc0ac79d8eb4033328a1ed1a5
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-VI
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-VI.gpk
+    size: 1948
+    sha256: c67e15730e059f9cc0837c2c3f1c73079e4b4280a30cc2bc7c811b133309986f
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-VN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-VN.gpk
+    size: 1561
+    sha256: 23396cb8edbc78b64b5f4e054fd529d77b62b6c2c74cfbb93eeb7e0d30bf7a25
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-VU
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-VU.gpk
+    size: 1323
+    sha256: 1f6717606f012d0f29d42483b7130cd6ad2cc90f87a154cf3883286f265cf197
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-WS
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-WS.gpk
+    size: 1464
+    sha256: 3bebde440c59bde873601084feec16ed494997ed63678f63301581245f1c29cc
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-XK
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-XK.gpk
+    size: 2061
+    sha256: 0c36cd19729b92e849f5195bdb3fbb402c1c9dd33e87ab595e49707fe76df098
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-ZA
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ZA.gpk
+    size: 1830
+    sha256: 89636676b0e7838e79c278728be512cf260a745a562c9e672f6a01c65271342b
+    license: CC0-1.0
+    attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
+  - name: entityforms-af
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-af.gpk
+    size: 7712
+    sha256: fafd2b83c8a15ed6477aadc7ef6de2bea90ddc370fe44aa1fcc93cc687737ce6
     license: MIT
-    attribution: libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal); ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ar
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ar.gpk
+    size: 3059
+    sha256: fa94f6e010ed0db31fd63f8a2cbd65350bc384345a1e30b60baab899450b143a
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ast
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ast.gpk
+    size: 2982
+    sha256: d89a13cc1dd3111682cc8be98036d724e4b2f8f7e9e1543d95d125bbb82e8bd5
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-az
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-az.gpk
+    size: 4664
+    sha256: 66445ecfcf63b4a2f8805e930205096b2ea1d83b9523a8c95445213e50df7c0e
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-be
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-be.gpk
+    size: 6914
+    sha256: e63b29809365ac99be3983cde4424b6b1ef5618673788e81110a6a3fb321af78
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-bg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-bg.gpk
+    size: 6707
+    sha256: 36b3349d1e67a3903e06a6ca1a6ad51f6773ee5cfca59a7561d6d408068b99ca
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-br
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-br.gpk
+    size: 4310
+    sha256: 7ff79417c1e9fbb13ba9084c223d0d7e55f7d5a873a66ceaee2b6f4d0d99bb34
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-bs
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-bs.gpk
+    size: 5711
+    sha256: 2a4b00eb66f53ab5b5b9277b81e673529ffb22259164df36a00a3408dfc60a4e
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ca
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ca.gpk
+    size: 8970
+    sha256: e63b38bb3a46aaedf66ad1ca8f58736305325bab138db0d34c07219c959d79e8
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-cs
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-cs.gpk
+    size: 5768
+    sha256: db878a9fc4fbab326ce61765cdd18eedf49c285703e8fc1c6a906019fd7ed471
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-cy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-cy.gpk
+    size: 3816
+    sha256: 16d659a0fa06f52dd5da0c4a7d629511878d6e163dfe60c131c8ad04ad9d693a
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-da
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-da.gpk
+    size: 8680
+    sha256: 88efbbdb19a6ea4add59ca46af26afe43003ccbc7747c14445c209359c6eb6d3
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-de
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-de.gpk
+    size: 14288
+    sha256: 5020ca31dce9b502dcb1f00886fac80094634c7f2a590d2159facc804118abbf
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-el
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-el.gpk
+    size: 6606
+    sha256: 1e27925b42c20c8083854cfd2561b7e85c33b9150c801775ace6ae933f709bd5
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-en
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-en.gpk
+    size: 73040
+    sha256: 2a3e8ed4d6f62240013eb400a9f73e958f233f90ed01e37018ab7e7de0fd083e
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-es
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-es.gpk
+    size: 32094
+    sha256: 74959512bb2a7e237f6d567ed0275ee512df1e0e80fc02adbaf2436737cd96c5
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-et
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-et.gpk
+    size: 5874
+    sha256: 9e23f34803caa26d3652b05779073b49d7e1d344052683fdc207d554ef144208
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-eu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-eu.gpk
+    size: 4818
+    sha256: f4f8b23e27372854ec2793b5692190f61cd345b330ee28276a72fc23d04d1f9b
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-fa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-fa.gpk
+    size: 2970
+    sha256: 85ab7aae6acc6843d20bdc71a24c8d279e596704fa256623ee6f82f6c23bbbd3
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-fi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-fi.gpk
+    size: 6130
+    sha256: 560140932a0099b866fc9c0887836bb4ae121309720576080714bb2426cb2afa
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-fil
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-fil.gpk
+    size: 2355
+    sha256: 24a58621ed1cd58a925685b91b478996f75b5d696d4ab1486b20e4117f3276fa
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-fr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-fr.gpk
+    size: 27702
+    sha256: da7e710638e09c4b4ab9b0707c4f99ef7de2a53ac6ad93d2ff2ba0c540a6caca
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ga
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ga.gpk
+    size: 7615
+    sha256: 7e842e9f9474ea92ae904917552b77eb495dfdee7fd94103e28e1504cbec5a5c
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-gd
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-gd.gpk
+    size: 4857
+    sha256: 629651c38272d06452c7ea579daa678f8e513bc2b1c66cf642b6af4d6ba50036
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-gl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-gl.gpk
+    size: 5231
+    sha256: 299de54e61f15b03acb14c5ebbedd87302e9e02d4fa174f27fd03da9ac424bf7
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-gsw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-gsw.gpk
+    size: 3503
+    sha256: 68900e551a9f2e34b06942807a8f0c9cc974929c799e9bc4221855c57daecc9e
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-he
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-he.gpk
+    size: 4359
+    sha256: cd613c910a11777091b82092bfa2da17c7eaa67f82051fb55ba2001dd421711f
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-hi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-hi.gpk
+    size: 4238
+    sha256: 5c2cd19773d32cdce06ed457f571ce7f1f13dd78ddda577dfe12023547101411
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-hr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-hr.gpk
+    size: 5676
+    sha256: 24781360e74c549a25ab9e97a6dd64856c611e3f5d883b8732b222d08b6ccf5a
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-hu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-hu.gpk
+    size: 7299
+    sha256: 524c148d9cfad70742030470457428015757643d2d0de0ddef1c95f477974283
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-id
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-id.gpk
+    size: 18800
+    sha256: 59d241a40075624cf1d35950af9f0bf2713f35348a568bb547bcd59cd39ed984
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-is
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-is.gpk
+    size: 6610
+    sha256: 4d6f10a71624a0584da1dbcf3744a6b40dd75b61e023467563edcc21a460327d
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-it
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-it.gpk
+    size: 22350
+    sha256: b5b868d82dc661c5eba40067a7810711861b7a2d4f5534234a959713e03beae2
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ja
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ja.gpk
+    size: 8771
+    sha256: b4794fa6ae966fcb438e172b4c7ee959b82074a6f64bdd36b5a147ad65053cd0
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ka
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ka.gpk
+    size: 3587
+    sha256: a45340c853e129a191a45728833e9bfa924c75f03a2e418b9188500fc35e56dd
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ko
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ko.gpk
+    size: 4364
+    sha256: 202095e7f9e20d5ab026f4b7d1d2499030cde1d1bf54e74e8ef4144ce364123a
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-lb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-lb.gpk
+    size: 2714
+    sha256: 32ed09561a684730bac5ee7530bbedbd70a80807f1dfcd92e576fb2766c50f74
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-lt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-lt.gpk
+    size: 5050
+    sha256: 76592ca4191cd97cb4c47ee7c55f8038ec0067adc7eb79aac57db4756f6d0af4
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-lv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-lv.gpk
+    size: 4488
+    sha256: a256eb868fbd6fec8774882e20e45773f91e6523ba8ee77b3dd3dc2087d69054
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ms
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ms.gpk
+    size: 9478
+    sha256: 6d2bfd1191d76966b7ac401c41b40d1f497c63697a1049ec213f30046ebe6067
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-mt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-mt.gpk
+    size: 3145
+    sha256: 2cfc8838c24d3a7f4989decca0754c402bcd87ae7f3de814622214cb32bdcd9d
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-nb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-nb.gpk
+    size: 7299
+    sha256: 56579f291db1440fc24938862e1e0a575a15cbb7630b27cc728dd40fcd009fd9
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-nl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-nl.gpk
+    size: 10537
+    sha256: 2b926b767f5b33a8878ba62cfd5cf0bbc5d8e3f80793dafa9200472c2d06cc8c
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-oc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-oc.gpk
+    size: 2609
+    sha256: cb86a0021a532764f0fc3b2ef23af3010be0dd49e1a1f8cfc1cd10bf0f14dfc6
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-pap
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-pap.gpk
+    size: 2680
+    sha256: 47f61e05e9bc741c798054d5ebbea8cb5a484a77a445457f7607ee47f03d2d6d
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-pl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-pl.gpk
+    size: 10869
+    sha256: 7d3effcccb608fa8935f29c723723b978bbb5f328a5d95ff9875fdef95912e70
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-pt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-pt.gpk
+    size: 21619
+    sha256: 505992e1c4d99cb8f49ad8aa218cf4eb38d7cc32542eb8544a14646f8181b25b
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ro
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ro.gpk
+    size: 7424
+    sha256: aec4606ab77e82de85ed3ec61af816f093946838d98ffcd43b33209bd27fdbda
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ru
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ru.gpk
+    size: 8513
+    sha256: 1463c79d800419c0938f4edfaccde78a30db63cb9af2d9938cb3323f6fddcd73
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-si
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-si.gpk
+    size: 2346
+    sha256: ed490a97e0843ad68f32a2fbe2cfadc9a888e03a6d246942a80b504794c20608
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-sk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-sk.gpk
+    size: 8516
+    sha256: fb413217b28153f8469140acf7eb6abe730f1ef41175658af5c9ab35eed4cb3d
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-sl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-sl.gpk
+    size: 5112
+    sha256: 7bf99da778843050322af7c9550af7003d651109a6263157395a26a4ba16730d
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-sr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-sr.gpk
+    size: 7493
+    sha256: c32a6ebb22c6dc2f78b4612af282579bec4ac051102ac427e675343c522cb02c
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-sv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-sv.gpk
+    size: 8607
+    sha256: b141c8375593a860c83a032350b4cdc5c733c749e8f27d4a6138f2e3599151bd
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-th
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-th.gpk
+    size: 2810
+    sha256: 9404e0a97d4b50928a612617bdfd7c34ea701d2dbf983a6614ca48f5bc918136
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-tr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-tr.gpk
+    size: 5834
+    sha256: 5bf2bc7e962a6e2f81ebaa283db37d37ef8e5bd72d83487c91c342498759e403
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-uk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-uk.gpk
+    size: 8167
+    sha256: 4208f04006b09e5056471494904e0b7b78bf129fd140ada9b574517d8f3fcb1b
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-ur
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-ur.gpk
+    size: 2499
+    sha256: 6473a5a979858a357ed7acf50a2f7d496f8e7389529cb9980b482bfb1724d479
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-vi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-vi.gpk
+    size: 3826
+    sha256: 8c259d3cf208bb5e7e4198eaee95935c0f590a3ac92526dce3d29f84d1f52927
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
+  - name: entityforms-zh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-zh.gpk
+    size: 6474
+    sha256: 7462bb5b3bd119078be2e7ed82c03354fa7269adc02c78d27310006e43216cdd
+    license: MIT
+    attribution: "libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)"
 provided: []
 services: []
 needs: []

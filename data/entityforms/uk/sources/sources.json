@@ -1,0 +1,62 @@
+[
+ {
+  "file": "libpostal-LICENSE",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/LICENSE",
+  "retrieved": "2026-12-05",
+  "sha256": "ec06571cf67b9b3cb7a1cb781a8c3ac9a6440a45a4df24a57c91d98b1564f962"
+ },
+ {
+  "file": "libpostal-all-ambiguous_expansions.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/all/ambiguous_expansions.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "288668c54f6a65f83859548be27fcaa88b1a949bceba94780261813f4ec46db2"
+ },
+ {
+  "file": "libpostal-uk-ambiguous_expansions.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/uk/ambiguous_expansions.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "9e156933dc31505d87d400eef92335176e8f26d7fd18425cbd5f29fdbfbaef71"
+ },
+ {
+  "file": "libpostal-uk-directionals.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/uk/directionals.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "d6ff0c789413618a4b8e102c40bb7bfa0dbe3f50536594eb3cd669529e3915ee"
+ },
+ {
+  "file": "libpostal-uk-level_types_numbered.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/uk/level_types_numbered.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "8c6def653b652769e74dea92ca6542ea57c78365207ed4fd63da741737d40afc"
+ },
+ {
+  "file": "libpostal-uk-level_types_standalone.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/uk/level_types_standalone.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "3bd59c3aa56b82727ec664850b8ced1c706ad50a4da43eb62c14c96965bfce4e"
+ },
+ {
+  "file": "libpostal-uk-personal_titles.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/uk/personal_titles.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "58756fe7aa0e808d89d55309bbe3bea8e5388de81bfdabed5c21e9fa2dfc5a3d"
+ },
+ {
+  "file": "libpostal-uk-post_office.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/uk/post_office.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "24ed56805e163825bc803417c69c7529f21ecfd394fce4eedc29cedfb2589397"
+ },
+ {
+  "file": "libpostal-uk-street_types.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/uk/street_types.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "2bd18ac31f3c78c6fd247d17bb16a73db718a2331cc0c6ab15f7ea5c1451c2c3"
+ },
+ {
+  "file": "libpostal-uk-unit_types_numbered.txt",
+  "url": "https://raw.githubusercontent.com/openvenues/libpostal/v1.1.4/resources/dictionaries/uk/unit_types_numbered.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "7a2ce9bedd595aa694170ecd6870b35b4e02306e728850392687df5312c43360"
+ }
+]
