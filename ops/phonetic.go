@@ -2,12 +2,9 @@ package ops
 
 import (
 	"strings"
-	"sync"
 	"unicode"
 	"unicode/utf8"
 
-	"golang.org/x/text/cases"
-	"golang.org/x/text/language"
 	"golang.org/x/text/unicode/norm"
 
 	"github.com/ZhijieGears/fuzzymatch/gen"
@@ -35,17 +32,10 @@ func latinWords(s string, keep string) string {
 	if w, ok := asciiWords(s); ok {
 		return w
 	}
-	c, ok := uppers.Get().(*cases.Caser)
-	if !ok {
-		u := cases.Upper(language.Und)
-		c = &u
-	}
-	upper := c.String(s)
-	c.Reset()
-	uppers.Put(c)
-	b := make([]byte, 0, len(upper))
+	up := upper(s)
+	b := make([]byte, 0, len(up))
 	space := false
-	for _, r := range upper {
+	for _, r := range up {
 		if !unicode.IsLetter(r) {
 			space = len(b) > 0
 			continue
@@ -84,8 +74,6 @@ func asciiOf(r rune, b []byte) []byte {
 	}
 	return b
 }
-
-var uppers = sync.Pool{New: func() any { c := cases.Upper(language.Und); return &c }}
 
 func asciiWords(s string) (string, bool) {
 	clean := true

@@ -4,16 +4,11 @@ import (
 	"cmp"
 	"slices"
 	"strings"
-	"sync"
 	"unicode"
 	"unicode/utf8"
 
-	"golang.org/x/text/cases"
-
 	"github.com/ZhijieGears/fuzzymatch/gen"
 )
-
-var folders = sync.Pool{New: func() any { c := cases.Fold(); return &c }}
 
 func EntityWords(s string) []string {
 	s = fold(s)
@@ -478,16 +473,4 @@ func nameSimilarity(a, b []string) float64 {
 		}
 	}
 	return sum / float64(n)
-}
-
-func fold(s string) string {
-	c, ok := folders.Get().(*cases.Caser)
-	if !ok {
-		f := cases.Fold()
-		c = &f
-	}
-	out := c.String(s)
-	c.Reset()
-	folders.Put(c)
-	return out
 }
