@@ -1,0 +1,18 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 5d6f672; 2026-12-05T09:23:19Z
+# parts: 实体对齐; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/fuzzymatch/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkStrings/实体对齐/c0-12              	     315	      9077 B/value	       151.1 allocs/value	     71768 cpu-ns/value	     63025 ns/value
+BenchmarkStrings/实体对齐/c0-12              	     303	      9077 B/value	       151.2 allocs/value	     71605 cpu-ns/value	     62889 ns/value
+BenchmarkStrings/实体对齐/c0-12              	     292	      9068 B/value	       151.1 allocs/value	     71305 cpu-ns/value	     62996 ns/value
+BenchmarkStrings/实体对齐/c0-12              	     306	      9076 B/value	       151.2 allocs/value	     72583 cpu-ns/value	     63706 ns/value
+BenchmarkStrings/实体对齐/c0-12              	     259	      9075 B/value	       151.1 allocs/value	     78349 cpu-ns/value	     68736 ns/value
+PASS
+ok  	github.com/ZhijieGears/fuzzymatch/bench/compare	6.922s
+footprint baseline heap_bytes 631912
+footprint own-entities heap_bytes 2667984
+# other programs used 3.40 cores during the round (limit 12.00)
