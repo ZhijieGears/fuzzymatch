@@ -1,11 +1,14 @@
 package compare
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"slices"
 	"strings"
+	"sync"
 
+	"github.com/ZhijieGears/fuzzymatch/bench/rustcall"
 	"github.com/ZhijieGears/fuzzymatch/gen"
 	"github.com/ZhijieGears/fuzzymatch/ops"
 )
@@ -112,6 +115,10 @@ var Parts = []Part{
 	}},
 	{"一对多的匹配", "match-strings.json", all, []string{"matches"}, []Candidate{
 		{Own, ownMatch, "own"},
+		{"rapidfuzz-rs（cgo）", rustMatch(rustcall.Cgo), "rust-cgo"},
+		{"rapidfuzz-rs（WASM）", rustMatch(func(ctx context.Context, o rustcall.Options, q string, cs []string) ([]gen.Match, error) {
+			return rustWasm()(ctx, o, q, cs)
+		}), "rust-wasm"},
 	}},
 	{"Soundex 与 Refined Soundex", "encode-phonetic.json", algorithms("soundex", "refined_soundex"), []string{"codes"}, []Candidate{
 		{Own, ownPhonetic, "own"},
@@ -187,4 +194,26 @@ func Find(names []string) ([]Part, error) {
 		out = append(out, Parts[i])
 	}
 	return out, nil
+}
+
+var rustWasm = sync.OnceValue(func() func(context.Context, rustcall.Options, string, []string) ([]gen.Match, error) {
+	f, err := rustcall.Wasm(10000, 64*1024, 100)
+	if err != nil {
+		panic(err)
+	}
+	return f
+})
+
+func rustMatch(call func(context.Context, rustcall.Options, string, []string) ([]gen.Match, error)) func(map[string]any) string {
+	return func(c map[string]any) string {
+		o := rustcall.Options{
+			Metric: gen.Metric(param(c, "metric", "")), Unit: gen.Unit(param(c, "unit", "code_point")),
+			Preprocess: gen.Preprocess(param(c, "preprocess", "none")), Limit: int(param(c, "limit", 5.0)), Cutoff: param(c, "cutoff", 0.0),
+		}
+		ms, err := call(context.Background(), o, str(c["query"]), strs(param[any](c, "choices", nil)))
+		if err != nil {
+			return err.Error()
+		}
+		return encode(ms)
+	}
 }

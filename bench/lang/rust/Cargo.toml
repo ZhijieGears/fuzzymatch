@@ -1,0 +1,19 @@
+[package]
+name = "fuzzymatch-rs"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "matchStrings of fuzzymatch on rapidfuzz-rs, to compare calling Rust through cgo and WebAssembly"
+
+[lib]
+name = "fuzzymatch_rs"
+crate-type = ["staticlib", "cdylib"]
+
+[dependencies]
+rapidfuzz = "=0.5.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

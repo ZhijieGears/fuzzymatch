@@ -57,6 +57,8 @@ functions:
       note: "matchStrings：每个查询对全部候选算相似度，留下不低于 cutoff 的，按相似度从高到低、相同时按候选的次序，取前 limit 个；与 rapidfuzz.process.extract 的次序相同。用例 20 个（5 个查询 × 4 组参数，11 个候选）。还没有像 RapidFuzz 的 cdist 那样为同一个查询预先建好位向量"
       candidates:
         - {own: true, lang: go, cases: 20/20, ns: [10653, 10990], cpu: [12325, 12740], alloc: [6589, 6589], mem: [77968, 100448]}
+        - {name: rapidfuzz-rs（cgo）, project: https://github.com/maxbachmann/rapidfuzz-rs, version: 0.5.0, lang: rust, license: MIT, cases: 10/20, why: "rapidfuzz-rs 只有 ratio 与编辑距离类的度量（含 Jaro-Winkler），没有 WRatio、token_* 与 partial_ratio，也没有 process.extract，所以 wratio、token_set_ratio 的 10 个用例不过，查询、排序与默认预处理在 bench/lang/rust 里照 RapidFuzz 写；0.5.0 的 fuzz::RatioBatchComparator 按较长的长度归一（ratio(“new york”, “new york mets”) 得 0.615，应为 0.762），改用 indel::BatchComparator。不支持的度量立即返回，读数只在 ratio 与 jaro_winkler 的用例上可比"}
+        - {name: rapidfuzz-rs（WASM）, project: https://github.com/maxbachmann/rapidfuzz-rs, version: 0.5.0, lang: rust, license: MIT, cases: 10/20, why: "wazero v1.12.0 运行，同上"}
     - part: Soundex 与 Refined Soundex
       status: 进行中
       note: "encodePhonetic 的 soundex（美国国家档案馆的规则：H、W 不隔开相同的码，4 位）与 refined_soundex（不限长度），照 Apache Commons Codec 1.23.0 的默认设置。各算法共用的预处理：转成大写、去掉变音符号（NFD），Æ Œ Ø Ł Đ Þ 写成 AE OE O L D TH，别的字母去掉，别的字符隔开词；Commons Codec 遇到 A–Z 以外的字母会抛异常，这里不会。没有字母的值没有码。用例 142 个：Commons Codec 测试里的字符串、jellyfish v1.3.0 的 soundex testdata 与自己写的带变音符号、别的文字的名字，期望值由 Commons Codec 1.23.0 在预处理后的值上算出；与它在随机的 3000 个名字上逐个一致（bench/results/2026-12-05-commons-codec/）。几个 Go 库都不去掉变音符号，dotcypress 与 tilotech 的 H、W 规则与档案馆的不同，smetrics 把连字符后的部分也算进去"
@@ -113,12 +115,13 @@ functions:
       candidates:
         - {own: true, lang: go, uses: [golang.org/x/text v0.44.0], cases: 63/63, ns: [17880, 17605], cpu: [23482, 22912], alloc: [6823, 6822], mem: [1868752, 1878032]}
         - {name: openvenues/gopostal, project: https://github.com/openvenues/gopostal, version: v0.0.0-20240426055609-4fe3a773f519, lang: go, license: MIT, why: "libpostal 的 cgo 绑定，expand_address 给地址的全部展开写法；要装 libpostal 的 C 库与约 2 GB 的模型数据，只管地址，不管公司名与人名，没有跑"}
+        - {name: postal（Rust）, project: https://github.com/pnordahl/rust-postal, version: 0.2.6, lang: rust, license: MIT, why: "Rust 里没有对齐公司名、人名与地址的成熟库（2026-12-05 在 crates.io 查 entity resolution、company name matching 都没有）；postal 是 libpostal 的 C 库的绑定，与 gopostal 一样只管地址、要约 2 GB 的模型数据，不是 Rust 的实现，所以没有开 try/rust"}
         - {name: cleanco（Python）, project: https://github.com/psolin/cleanco, version: v1.0, lang: python, license: MIT, why: 去掉公司名的组织形式，自带的表只有几十个国家；要 Python 宿主，没有跑}
 
   "多字段记录去重（阈值）":
     - part: 记录去重
       status: 进行中
-      note: "dedupRecords：每个字段一种 compareStrings 的度量、可选预处理与权重；两条记录的相似度是两边都有值的字段的加权平均（缺值的字段不计，没有共同字段的不比），不低于 threshold 的成对，按传递关系并成簇（并查集）。分块：按字段的完整值、前 length 个码位（都在 default_process 之后）或读音码（encodePhonetic 的算法），共有一个键的才比；不分块时两两都比，n 条比 n(n-1)/2 次，超过时间预算（Gear-Timeout）报 gear.timeout，每比 4096 对查一次。用例 6 组（13 条记录：拼写、顺序、缺值、中文、变音符号），期望值由 RapidFuzz 3.14.7 的打分器与 Apache Commons Codec 1.23.0 的 Soundex 照契约的规则算出（bench/results/2026-12-05-records/）。还没有：按字段学权重（Fellegi–Sunter 的 m/u 概率）、排序邻域法"
+      note: "dedupRecords：每个字段一种 compareStrings 的度量、可选预处理与权重；两条记录的相似度是两边都有值的字段的加权平均（缺值的字段不计，没有共同字段的不比），不低于 threshold 的成对，按传递关系并成簇（并查集）。分块：按字段的完整值、前 length 个码位（都在 default_process 之后）或读音码（encodePhonetic 的算法），共有一个键的才比；不分块时两两都比，n 条比 n(n-1)/2 次，超过时间预算（Gear-Timeout）报 gear.timeout，每比 4096 对查一次。用例 6 组（13 条记录：拼写、顺序、缺值、中文、变音符号），期望值由 RapidFuzz 3.14.7 的打分器与 Apache Commons Codec 1.23.0 的 Soundex 照契约的规则算出（bench/results/2026-12-05-records/）。还没有：按字段学权重（Fellegi–Sunter 的 m/u 概率）、排序邻域法。Rust 里没有记录去重或记录关联的成熟库：2026-12-05 在 crates.io 查 record linkage、entity resolution、deduplication，结果里没有做这件事的库；打分可用 rapidfuzz-rs，但分块、加权与并簇都要自己写，等于把这个部分用 Rust 重写，所以没有开 try/rust"
       refs: [{title: "I. P. Fellegi, A. B. Sunter, A theory for record linkage, JASA 64 (1969)"}, {title: "P. Christen, A survey of indexing techniques for scalable record linkage and deduplication, IEEE TKDE 24(9) (2012)"}]
       candidates:
         - {own: true, lang: go, cases: 6/6, ns: [59290, 58726], cpu: [80590, 79123], alloc: [25340, 25340], mem: [77968, 100448]}

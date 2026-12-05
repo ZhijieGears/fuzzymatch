@@ -12,6 +12,7 @@ require (
 	github.com/charlesvdv/fuzmatch v0.0.0-20171019155025-32679cde6ae8
 	github.com/dotcypress/phonetics v0.0.0-20141025200009-5cea56e8d200
 	github.com/hbollon/go-edlib v1.8.0
+	github.com/tetratelabs/wazero v1.12.0
 	github.com/tilotech/go-phonetics v1.1.0
 	github.com/xrash/smetrics v0.0.0-20261013231157-39c47d93efba
 	gopkg.in/Regis24GmbH/go-phonetics.v3 v3.0.2

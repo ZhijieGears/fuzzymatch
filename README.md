@@ -34,6 +34,8 @@
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。
 
+分支 `try/rust` 加了一对多的匹配的 Rust 候选：`bench/lang/rust` 在 rapidfuzz-rs 0.5.0 上照契约写查询、排序与默认预处理，分别经 cgo（静态库）与 WASM（wazero）调用（`bench/rustcall/`）；量之前先跑 `bench/rustcall/build.sh`（要 cargo、`wasm32-unknown-unknown` 目标与 objcopy：Go 不接受带 LLVM 位码段的静态库，构建后去掉 `.llvmbc`、`.llvmcmd`）。实体对齐与记录去重没有成熟的 Rust 库，理由写在 `candidates.yaml`。
+
 ## 版本
 
 Go 1.27.4。
