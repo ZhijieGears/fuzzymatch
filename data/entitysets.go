@@ -3,11 +3,11 @@ package data
 import (
 	"errors"
 	"fmt"
-	"maps"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"sync"
-	"unicode"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 
@@ -15,69 +15,133 @@ import (
 	"github.com/ZhijieGears/fuzzymatch/ops"
 )
 
+const mergedLimit = 64
+
 type EntitySets struct {
-	countries, languages map[string]*datapack.Pack
-	mu                   sync.Mutex
-	merged               map[string]*ops.EntityForms
+	dir     string
+	listed  map[string]bool
+	mu      sync.RWMutex
+	forms   map[string]formsOrError
+	merged  int
+	pending sync.Mutex
 }
 
-func LoadEntitySets(s *datapack.Set) (*EntitySets, error) {
-	e := &EntitySets{
-		countries: map[string]*datapack.Pack{}, languages: map[string]*datapack.Pack{},
-		merged: map[string]*ops.EntityForms{},
+type formsOrError struct {
+	forms *ops.EntityForms
+	err   error
+}
+
+func NewEntitySets(dir string, manifest []byte) (*EntitySets, error) {
+	m, err := datapack.ParseManifest(manifest)
+	if err != nil {
+		return nil, err
 	}
-	for name := range Recipes {
-		code, ok := strings.CutPrefix(name, EntityformsTable+"-")
-		if !ok {
-			continue
-		}
-		p, err := s.Get(name)
-		switch {
-		case err == nil:
-		case errors.Is(err, datapack.ErrMissing):
-			continue
-		default:
-			return nil, err
-		}
-		if unicode.IsUpper(rune(code[0])) {
-			e.countries[code] = p
-		} else {
-			e.languages[code] = p
+	e := &EntitySets{dir: dir, listed: map[string]bool{}, forms: map[string]formsOrError{}}
+	for _, d := range m.Data {
+		if strings.HasPrefix(d.Name, EntityformsTable+"-") {
+			e.listed[d.Name] = true
 		}
 	}
 	return e, nil
 }
 
 func (e *EntitySets) Forms(kind gen.EntityKind, country string, languages []string) (*ops.EntityForms, error) {
-	installed, asked, what := e.languages, languages, "language"
+	prefix, codes := EntityformsLang, languages
 	if kind == gen.EntityKindCompany {
-		installed, asked, what = e.countries, nil, "country"
+		prefix, codes = EntityformsCountry, nil
 		if country != "" {
-			asked = []string{country}
+			codes = []string{country}
 		}
 	}
-	if len(asked) == 0 {
-		asked = slices.Sorted(maps.Keys(installed))
-		if len(asked) == 0 {
-			return nil, fmt.Errorf("%w: no %s of %s installed", datapack.ErrMissing, what, EntityformsTable)
-		}
+	var key string
+	switch len(codes) {
+	case 0:
+		key = prefix + "*"
+	case 1:
+		key = prefix + codes[0]
+	default:
+		codes = slices.Compact(slices.Sorted(slices.Values(codes)))
+		key = prefix + strings.Join(codes, ",")
 	}
-	asked = slices.Compact(slices.Sorted(slices.Values(asked)))
-	for _, c := range asked {
-		if installed[c] == nil {
-			return nil, fmt.Errorf("%w: %s-%s", datapack.ErrMissing, EntityformsTable, c)
-		}
+	e.mu.RLock()
+	f, ok := e.forms[key]
+	e.mu.RUnlock()
+	if ok {
+		return f.forms, f.err
 	}
-	key := what + ":" + strings.Join(asked, ",")
+	e.pending.Lock()
+	defer e.pending.Unlock()
+	e.mu.RLock()
+	f, ok = e.forms[key]
+	e.mu.RUnlock()
+	if ok {
+		return f.forms, f.err
+	}
+	f.forms, f.err = e.derive(prefix, codes)
 	e.mu.Lock()
 	defer e.mu.Unlock()
-	if f, ok := e.merged[key]; ok {
-		return f, nil
+	if len(codes) > 1 {
+		if e.merged == mergedLimit {
+			for k := range e.forms {
+				if strings.Contains(k, ",") {
+					delete(e.forms, k)
+				}
+			}
+			e.merged = 0
+		}
+		e.merged++
 	}
-	f := ops.NewEntityForms()
-	for _, c := range asked {
-		AddEntityForms(f, installed[c])
+	e.forms[key] = f
+	return f.forms, f.err
+}
+
+func (e *EntitySets) derive(prefix string, codes []string) (*ops.EntityForms, error) {
+	var names []string
+	if len(codes) == 0 {
+		for name := range e.listed {
+			if !strings.HasPrefix(name, prefix) {
+				continue
+			}
+			switch _, err := os.Stat(filepath.Join(e.dir, name+".gpk")); {
+			case err == nil:
+				names = append(names, name)
+			case !errors.Is(err, os.ErrNotExist):
+				return nil, err
+			}
+		}
+		if len(names) == 0 {
+			return nil, fmt.Errorf("%w: no %s*", datapack.ErrMissing, prefix)
+		}
+		slices.Sort(names)
+	} else {
+		for _, c := range codes {
+			names = append(names, prefix+c)
+		}
 	}
-	e.merged[key] = f
+	f, seen := ops.NewEntityForms(), map[string]string{}
+	for _, name := range names {
+		if err := e.add(f, name, seen); err != nil {
+			return nil, err
+		}
+	}
 	return f, nil
+}
+
+func (e *EntitySets) add(f *ops.EntityForms, name string, seen map[string]string) error {
+	if !e.listed[name] || e.dir == "" {
+		return fmt.Errorf("%w: %s", datapack.ErrMissing, name)
+	}
+	p, err := datapack.Open(e.dir, name+".gpk")
+	switch {
+	case errors.Is(err, os.ErrNotExist):
+		return fmt.Errorf("%w: %s", datapack.ErrMissing, name)
+	case err != nil:
+		return fmt.Errorf("data package %s: %w", name, err)
+	}
+	defer func() { _ = p.Close() }()
+	if p.Meta.Name != name {
+		return fmt.Errorf("data package %s.gpk holds %s", name, p.Meta.Name)
+	}
+	addEntityForms(f, p, seen)
+	return nil
 }

@@ -893,13 +893,13 @@ func (s *EntityRequest) Validate() error {
 		if value, ok := s.Country.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:     0,
-					MinLengthSet:  false,
-					MaxLength:     0,
-					MaxLengthSet:  false,
+					MinLength:     2,
+					MinLengthSet:  true,
+					MaxLength:     2,
+					MaxLengthSet:  true,
 					Email:         false,
 					Hostname:      false,
-					Regex:         regexMap["^[A-Z]{2}$"],
+					Regex:         nil,
 					MinNumeric:    0,
 					MinNumericSet: false,
 					MaxNumeric:    0,
@@ -935,13 +935,13 @@ func (s *EntityRequest) Validate() error {
 		for i, elem := range s.Languages {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:     0,
-					MinLengthSet:  false,
-					MaxLength:     0,
-					MaxLengthSet:  false,
+					MinLength:     2,
+					MinLengthSet:  true,
+					MaxLength:     3,
+					MaxLengthSet:  true,
 					Email:         false,
 					Hostname:      false,
-					Regex:         regexMap["^[a-z]{2,3}$"],
+					Regex:         nil,
 					MinNumeric:    0,
 					MinNumericSet: false,
 					MaxNumeric:    0,

@@ -24,7 +24,7 @@
 
 字符串按给出的样子比较：Unicode 规范形式、全半角、大小写、繁简与转写（拼音、罗马字）都不在这里做，调用方先用 lexical 的 `normalizeText`、`convertChinese`、`toPinyin`、`romanize`。
 
-组织形式、称谓与地址用词是数据包 `entityforms`，按国家与语言拆开，同一个标签发布（launchpad 的 Gear 规范 3.3 节）：`entityforms-<国家>` 是这个国家的组织形式，取自 GLEIF 发布的 ISO 20275 组织形式代码表 v1.6（CC0，本地名称、转写与缩写），中国另加国家统计局与市场监管总局的《关于市场主体统计分类的划分规定》（2023）里的登记类型、《公司法》第七条的“有限公司”“股份公司”与《合伙企业登记管理办法》第七条的“普通合伙”“特殊普通合伙”“有限合伙”（法律、法规与规范性文件不受著作权保护，《著作权法》第五条）；`entityforms-<语言>` 是这种语言的称谓、后缀、学位与地址用词，取自 libpostal v1.1.4 的词表（MIT，按语言的 `personal_titles`、`personal_suffixes`、`academic_degrees`、`street_types`、`directionals`、单元、楼层、邮政信箱与连写后缀）。来源原文按包放在 `data/entityforms/countries/sources/` 与 `data/entityforms/<语言>/sources/`，随包带上；中国的每个名称构建时都核对在存档的原文里。它们是快照：只在需要时重取来源、发新的一版，不用发 Gear 的新版本。`compareEntities` 的公司比较用请求里 `country` 那一国的组织形式，没给就用装上的全部国家；人名与地址用 `languages` 的词，没给就用装上的全部语言。请求的国家或语言没装、或者一份都没装时报 `data_missing`（503），不退回到不去组织形式的比较：结果会悄悄变差，调用方看不出来。其余操作照常。libpostal 的 `company_types` 没有用：其中有 group、chartered 这类不是组织形式的词。代码表里有的词都算组织形式，Bank 在一些国家是组织形式，所以没给国家时 Bank of America 的核心部分是 of america（两边一样去掉，不影响比较）。
+组织形式、称谓与地址用词是数据包 `entityforms`，按国家与语言拆开，同一个标签发布（launchpad 的 Gear 规范 3.3 节）：`entityforms-country-<国家>` 是这个国家的组织形式，取自 GLEIF 发布的 ISO 20275 组织形式代码表 v1.6（CC0，本地名称、转写与缩写），中国另加国家统计局与市场监管总局的《关于市场主体统计分类的划分规定》（2023）里的登记类型、《公司法》第七条的“有限公司”“股份公司”与《合伙企业登记管理办法》第七条的“普通合伙”“特殊普通合伙”“有限合伙”（法律、法规与规范性文件不受著作权保护，《著作权法》第五条）；`entityforms-lang-<语言>` 是这种语言的称谓、后缀、学位与地址用词，取自 libpostal v1.1.4 的词表（MIT，按语言的 `personal_titles`、`personal_suffixes`、`academic_degrees`、`street_types`、`directionals`、单元、楼层、邮政信箱与连写后缀）。来源原文按包放在 `data/entityforms/countries/sources/` 与 `data/entityforms/<语言>/sources/`，随包带上；`go run ./data/manifest` 从它们构建全部包并重写 `gear.yaml` 的 `data` 列表；中国的每个名称构建时都核对在存档的原文里。它们是快照：只在需要时重取来源、发新的一版，不用发 Gear 的新版本。`compareEntities` 的公司比较用请求里 `country` 那一国的组织形式，没给就用装上的全部国家；人名与地址用 `languages` 的词，没给就用装上的全部语言。请求的国家或语言没装、或者一份都没装时报 `data_missing`（503），不退回到不去组织形式的比较：结果会悄悄变差，调用方看不出来。包按需打开：一个国家或一组语言第一次被请求时才打开对应的包、建出词表并缓存（多种语言的组合最多缓存 64 种，满了清空重建），之后关掉包；启动时不读任何包。其余操作照常。libpostal 的 `company_types` 没有用：其中有 group、chartered 这类不是组织形式的词。代码表里有的词都算组织形式，Bank 在一些国家是组织形式，所以没给国家时 Bank of America 的核心部分是 of america（两边一样去掉，不影响比较）。
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
@@ -40,4 +40,4 @@ Go 1.27.4。
 
 ## 许可证
 
-Apache-2.0。数据包 `entityforms-<语言>` 是 MIT（libpostal，Copyright (c) 2015 openvenues），`entityforms-<国家>` 是 CC0（GLEIF）。读音码的编码器照 Apache Commons Codec 1.23.0（Apache-2.0）移植，`ops/dmrules.txt` 是它的规则文件；它的署名在 [`NOTICE`](NOTICE)，再分发时随带。
+Apache-2.0。数据包 `entityforms-lang-<语言>` 是 MIT（libpostal，Copyright (c) 2015 openvenues），`entityforms-country-<国家>` 是 CC0（GLEIF）。读音码的编码器照 Apache Commons Codec 1.23.0（Apache-2.0）移植，`ops/dmrules.txt` 是它的规则文件；它的署名在 [`NOTICE`](NOTICE)，再分发时随带。

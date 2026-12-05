@@ -7,4 +7,4 @@ import (
 	"github.com/ZhijieGears/fuzzymatch/data"
 )
 
-func main() { build.Main(fuzzymatch.Manifest, data.Recipes) }
+func main() { build.Main(fuzzymatch.Manifest, data.Recipes()) }

@@ -13,7 +13,23 @@ import (
 	"github.com/ZhijieGears/fuzzymatch/gen"
 )
 
-var letterFolds = map[rune]string{'Æ': "AE", 'Œ': "OE", 'Ø': "O", 'Ł': "L", 'Đ': "D", 'Þ': "TH"}
+func letterFold(r rune) string {
+	switch r {
+	case 'Æ':
+		return "AE"
+	case 'Œ':
+		return "OE"
+	case 'Ø':
+		return "O"
+	case 'Ł':
+		return "L"
+	case 'Đ':
+		return "D"
+	case 'Þ':
+		return "TH"
+	}
+	return ""
+}
 
 func latinWords(s string, keep string) string {
 	if w, ok := asciiWords(s); ok {
@@ -43,8 +59,8 @@ func latinWords(s string, keep string) string {
 			b = utf8.AppendRune(b, r)
 		case strings.ContainsRune(keep, r):
 			b = utf8.AppendRune(b, r)
-		case letterFolds[r] != "":
-			b = append(b, letterFolds[r]...)
+		case letterFold(r) != "":
+			b = append(b, letterFold(r)...)
 		default:
 			b = asciiOf(r, b)
 		}
@@ -108,14 +124,13 @@ func asciiWords(s string) (string, bool) {
 	return string(b), true
 }
 
-var encoders = map[gen.PhoneticAlgorithm]func(string) string{
-	gen.PhoneticAlgorithmSoundex:        soundex,
-	gen.PhoneticAlgorithmRefinedSoundex: refinedSoundex,
-	gen.PhoneticAlgorithmMetaphone:      metaphone,
-	gen.PhoneticAlgorithmNysiis:         nysiis,
-	gen.PhoneticAlgorithmMatchRating:    matchRating,
-	gen.PhoneticAlgorithmCologne:        cologne,
-	gen.PhoneticAlgorithmCaverphone2:    caverphone2,
+func single(encode func(string) string, value string) gen.PhoneticResult {
+	if w := latinWords(value, ""); w != "" {
+		if c := encode(w); c != "" {
+			return gen.PhoneticResult{Codes: []string{c}}
+		}
+	}
+	return gen.PhoneticResult{Codes: []string{}}
 }
 
 func Phonetic(a gen.PhoneticAlgorithm, value string) gen.PhoneticResult {
@@ -127,15 +142,20 @@ func Phonetic(a gen.PhoneticAlgorithm, value string) gen.PhoneticResult {
 		if w := latinWords(value, "Ç"); w != "" {
 			codes = doubleMetaphone(w)
 		}
-	case gen.PhoneticAlgorithmSoundex, gen.PhoneticAlgorithmRefinedSoundex, gen.PhoneticAlgorithmMetaphone,
-		gen.PhoneticAlgorithmNysiis, gen.PhoneticAlgorithmMatchRating, gen.PhoneticAlgorithmCologne,
-		gen.PhoneticAlgorithmCaverphone2:
-		if w := latinWords(value, ""); w != "" {
-			if c := encoders[a](w); c != "" {
-				return gen.PhoneticResult{Codes: []string{c}}
-			}
-		}
-		return gen.PhoneticResult{Codes: []string{}}
+	case gen.PhoneticAlgorithmSoundex:
+		return single(soundex, value)
+	case gen.PhoneticAlgorithmRefinedSoundex:
+		return single(refinedSoundex, value)
+	case gen.PhoneticAlgorithmMetaphone:
+		return single(metaphone, value)
+	case gen.PhoneticAlgorithmNysiis:
+		return single(nysiis, value)
+	case gen.PhoneticAlgorithmMatchRating:
+		return single(matchRating, value)
+	case gen.PhoneticAlgorithmCologne:
+		return single(cologne, value)
+	case gen.PhoneticAlgorithmCaverphone2:
+		return single(caverphone2, value)
 	}
 	out := codes[:0:0]
 	for _, c := range codes {

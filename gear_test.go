@@ -27,11 +27,11 @@ func dataDir(t *testing.T, packages ...string) string {
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	dir := t.TempDir()
 	if len(packages) == 0 {
-		packages = slices.Sorted(maps.Keys(data.Recipes))
+		packages = slices.Sorted(maps.Keys(data.Recipes()))
 	}
 	for _, p := range packages {
 		args := []string{"build", p, filepath.Join("data", data.EntityformsSources(p)), dir}
-		if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
+		if err := build.Run(Manifest, data.Recipes(), args, io.Discard); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -274,15 +274,15 @@ func TestWithoutEntityData(t *testing.T) {
 
 func TestManifestListsTheBuiltPackages(t *testing.T) {
 	dir := dataDir(t)
-	for p := range data.Recipes {
-		if err := build.Run(Manifest, data.Recipes, []string{"release", p, filepath.Join(dir, p+".gpk")}, io.Discard); err != nil {
+	for p := range data.Recipes() {
+		if err := build.Run(Manifest, data.Recipes(), []string{"release", p, filepath.Join(dir, p+".gpk")}, io.Discard); err != nil {
 			t.Error(err)
 		}
 	}
 }
 
 func TestEntitiesOfPackagesNotInstalled(t *testing.T) {
-	s := serverWith(t, dataDir(t, "entityforms-DE", "entityforms-de"))
+	s := serverWith(t, dataDir(t, "entityforms-country-DE", "entityforms-lang-de"))
 	pair := []map[string]string{{"a": "Siemens AG", "b": "Siemens Aktiengesellschaft"}}
 	for _, c := range []struct {
 		body map[string]any

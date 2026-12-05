@@ -18,29 +18,25 @@ type caverRule struct {
 	from, to string
 }
 
-func lit(from, to string) caverRule   { return caverRule{caverAll, from, to} }
-func start(from, to string) caverRule { return caverRule{caverStart, from, to} }
-func end(from, to string) caverRule   { return caverRule{caverEnd, from, to} }
-func run(from, to string) caverRule   { return caverRule{caverRun, from, to} }
 
 var caverphoneRules = []caverRule{
-	end("e", ""),
-	start("cough", "cou2f"), start("rough", "rou2f"), start("tough", "tou2f"), start("enough", "enou2f"),
-	start("trough", "trou2f"), start("gn", "2n"), end("mb", "m2"),
-	lit("cq", "2q"), lit("ci", "si"), lit("ce", "se"), lit("cy", "sy"), lit("tch", "2ch"),
-	lit("c", "k"), lit("q", "k"), lit("x", "k"), lit("v", "f"), lit("dg", "2g"),
-	lit("tio", "sio"), lit("tia", "sia"), lit("d", "t"), lit("ph", "fh"), lit("b", "p"),
-	lit("sh", "s2"), lit("z", "s"),
+	{caverEnd, "e", ""},
+	{caverStart, "cough", "cou2f"}, {caverStart, "rough", "rou2f"}, {caverStart, "tough", "tou2f"}, {caverStart, "enough", "enou2f"},
+	{caverStart, "trough", "trou2f"}, {caverStart, "gn", "2n"}, {caverEnd, "mb", "m2"},
+	{caverAll, "cq", "2q"}, {caverAll, "ci", "si"}, {caverAll, "ce", "se"}, {caverAll, "cy", "sy"}, {caverAll, "tch", "2ch"},
+	{caverAll, "c", "k"}, {caverAll, "q", "k"}, {caverAll, "x", "k"}, {caverAll, "v", "f"}, {caverAll, "dg", "2g"},
+	{caverAll, "tio", "sio"}, {caverAll, "tia", "sia"}, {caverAll, "d", "t"}, {caverAll, "ph", "fh"}, {caverAll, "b", "p"},
+	{caverAll, "sh", "s2"}, {caverAll, "z", "s"},
 	{caverVowelHead, "", "A"},
 	{caverVowel, "", "3"},
-	lit("j", "y"), start("y3", "Y3"), start("y", "A"), lit("y", "3"),
-	lit("3gh3", "3kh3"), lit("gh", "22"), lit("g", "k"),
-	run("s", "S"), run("t", "T"), run("p", "P"), run("k", "K"), run("f", "F"), run("m", "M"), run("n", "N"),
-	lit("w3", "W3"), lit("wh3", "Wh3"), end("w", "3"), lit("w", "2"),
-	start("h", "A"), lit("h", "2"),
-	lit("r3", "R3"), end("r", "3"), lit("r", "2"),
-	lit("l3", "L3"), end("l", "3"), lit("l", "2"),
-	lit("2", ""), end("3", "A"), lit("3", ""),
+	{caverAll, "j", "y"}, {caverStart, "y3", "Y3"}, {caverStart, "y", "A"}, {caverAll, "y", "3"},
+	{caverAll, "3gh3", "3kh3"}, {caverAll, "gh", "22"}, {caverAll, "g", "k"},
+	{caverRun, "s", "S"}, {caverRun, "t", "T"}, {caverRun, "p", "P"}, {caverRun, "k", "K"}, {caverRun, "f", "F"}, {caverRun, "m", "M"}, {caverRun, "n", "N"},
+	{caverAll, "w3", "W3"}, {caverAll, "wh3", "Wh3"}, {caverEnd, "w", "3"}, {caverAll, "w", "2"},
+	{caverStart, "h", "A"}, {caverAll, "h", "2"},
+	{caverAll, "r3", "R3"}, {caverEnd, "r", "3"}, {caverAll, "r", "2"},
+	{caverAll, "l3", "L3"}, {caverEnd, "l", "3"}, {caverAll, "l", "2"},
+	{caverAll, "2", ""}, {caverEnd, "3", "A"}, {caverAll, "3", ""},
 }
 
 func isVowel(c byte) bool { return c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' }

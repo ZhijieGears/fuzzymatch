@@ -139,9 +139,9 @@ paths:
           several full forms (tr: terrace, trail, track), or is listed as ambiguous (St: street or saint), or is a
           single letter, takes the full form the other address has, else stays as written. Similarity is token_sort_ratio of the result. numbers_match tells whether the words with digits
           agree.
-        The forms are the data packages entityforms-<country> (legal forms: GLEIF's ISO 20275 entity legal forms,
+        The forms are the data packages entityforms-country-<CC> (legal forms: GLEIF's ISO 20275 entity legal forms,
         a local name, its transliteration and abbreviations; for CN also the national classification of entity
-        types and the Company Law's short forms) and entityforms-<language> (libpostal's dictionaries, a line of
+        types and the Company Law's short forms) and entityforms-lang-<language> (libpostal's dictionaries, a line of
         variants, the first one in full). A company comparison uses the legal forms of country, or of every
         installed country when country is not given; person and address use the words of languages, or of every
         installed language. A country or language whose package is not installed, or none installed at all,
@@ -389,13 +389,14 @@ components:
         kind: {$ref: '#/components/schemas/EntityKind'}
         country:
           type: string
-          pattern: '^[A-Z]{2}$'
-          description: ISO 3166-1 alpha-2 code whose legal forms a company comparison uses
+          minLength: 2
+          maxLength: 2
+          description: ISO 3166-1 alpha-2 code, upper case, whose legal forms a company comparison uses
         languages:
           type: array
           maxItems: 16
-          items: {type: string, pattern: '^[a-z]{2,3}$'}
-          description: ISO 639 codes whose words a person or address comparison uses
+          items: {type: string, minLength: 2, maxLength: 3}
+          description: ISO 639-1 codes (ISO 639-2 where libpostal has no two-letter one), lower case, whose words a person or address comparison uses
         pairs:
           type: array
           minItems: 1

@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"slices"
 	"strings"
+	"sync"
 	"unicode"
 	"unicode/utf8"
 )
@@ -20,7 +21,16 @@ type dmRule struct {
 	atStart, beforeVowel, other []string
 }
 
-var dmRules, dmFolds = parseDMRules(dmRulesFile)
+var dm struct {
+	once  sync.Once
+	rules map[rune][]dmRule
+	folds map[rune]rune
+}
+
+func dmTables() (map[rune][]dmRule, map[rune]rune) {
+	dm.once.Do(func() { dm.rules, dm.folds = parseDMRules(dmRulesFile) })
+	return dm.rules, dm.folds
+}
 
 func parseDMRules(text string) (map[rune][]dmRule, map[rune]rune) {
 	rules, folds := map[rune][]dmRule{}, map[rune]rune{}
@@ -77,6 +87,7 @@ func (b *dmBranch) add(rep string, force bool) {
 }
 
 func daitchMokotoff(value string) []string {
+	dmRules, dmFolds := dmTables()
 	var buf [64]rune
 	in := buf[:0]
 	for _, r := range value {

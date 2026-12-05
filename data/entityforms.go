@@ -13,7 +13,6 @@ import (
 	"slices"
 	"strings"
 	"time"
-	"unicode"
 	"unicode/utf16"
 	"unicode/utf8"
 
@@ -28,19 +27,25 @@ import (
 // one; these are the languages that have each list at tag v1.1.4.
 const libpostalTag = "v1.1.4"
 
-var libpostalLists = map[string]string{
-	"personal_titles":                   "af ar ast az be bg br bs ca cs cy da de el en es et fa fr ga gl he hi hr hu id it ka ms mt nb nl pap pl pt ro ru sk sl sr sv tr uk vi",
-	"personal_suffixes":                 "de en es pl pt",
-	"academic_degrees":                  "da de en es id it pl",
-	"street_types":                      "af ar ast az be bg br bs ca cs cy da de el en es et eu fa fi fil fr ga gd gl gsw he hi hr hu id is it ja ka ko lb lt lv ms mt nb nl oc pap pl pt ro ru si sk sl sr sv th tr uk ur vi zh",
-	"directionals":                      "af az be bg bs ca cs cy da de en es et fi fr gd gl hi hr hu id is it ja ko lt lv ms nb nl pl pt ro ru sk sl sr sv tr uk zh",
-	"unit_types_numbered":               "be bg bs ca cs da de el en es et eu fi fr ga he hr hu id is it lt lv nb nl pl pt ro ru sk sl sr sv tr uk zh",
-	"unit_types_standalone":             "en es id pt",
-	"level_types_numbered":              "bg bs ca cs da de el en es et eu fi fr he hr hu id is it ja ko lt lv ms nb nl pl pt ro ru sk sl sr sv tr uk zh",
-	"level_types_standalone":            "bg bs ca cs da de el en es eu fr ga he hr hu id is it lt lv nl pl pt ro ru sk sl sr sv tr uk",
-	"post_office":                       "bg bs ca cs da de el en es et eu fi fr he hr hu is it ja ko lt ms nb nl pl pt ro ru sk sl sr sv tr uk zh",
-	"concatenated_suffixes_separable":   "af da de fi gsw lb nb nl sv",
-	"concatenated_suffixes_inseparable": "af da de is nb nl sv",
+type libpostalList struct {
+	name  string
+	kind  ops.EntityFormKind
+	langs string
+}
+
+var libpostalLists = []libpostalList{
+	{"academic_degrees", ops.FormSuffix, "da de en es id it pl"},
+	{"concatenated_suffixes_inseparable", ops.FormJoinedFixed, "af da de is nb nl sv"},
+	{"concatenated_suffixes_separable", ops.FormJoined, "af da de fi gsw lb nb nl sv"},
+	{"directionals", ops.FormAddress, "af az be bg bs ca cs cy da de en es et fi fr gd gl hi hr hu id is it ja ko lt lv ms nb nl pl pt ro ru sk sl sr sv tr uk zh"},
+	{"level_types_numbered", ops.FormAddress, "bg bs ca cs da de el en es et eu fi fr he hr hu id is it ja ko lt lv ms nb nl pl pt ro ru sk sl sr sv tr uk zh"},
+	{"level_types_standalone", ops.FormAddress, "bg bs ca cs da de el en es eu fr ga he hr hu id is it lt lv nl pl pt ro ru sk sl sr sv tr uk"},
+	{"personal_suffixes", ops.FormSuffix, "de en es pl pt"},
+	{"personal_titles", ops.FormTitle, "af ar ast az be bg br bs ca cs cy da de el en es et fa fr ga gl he hi hr hu id it ka ms mt nb nl pap pl pt ro ru sk sl sr sv tr uk vi"},
+	{"post_office", ops.FormAddress, "bg bs ca cs da de el en es et eu fi fr he hr hu is it ja ko lt ms nb nl pl pt ro ru sk sl sr sv tr uk zh"},
+	{"street_types", ops.FormAddress, "af ar ast az be bg br bs ca cs cy da de el en es et eu fa fi fil fr ga gd gl gsw he hi hr hu id is it ja ka ko lb lt lv ms mt nb nl oc pap pl pt ro ru si sk sl sr sv th tr uk ur vi zh"},
+	{"unit_types_numbered", ops.FormAddress, "be bg bs ca cs da de el en es et eu fi fr ga he hr hu id is it lt lv nb nl pl pt ro ru sk sl sr sv tr uk zh"},
+	{"unit_types_standalone", ops.FormAddress, "en es id pt"},
 }
 
 // ambiguousLanguages have resources/dictionaries/<language>/ambiguous_expansions.txt at libpostal v1.1.4: words
@@ -50,21 +55,6 @@ const ambiguousLanguages = "af all ast be bg bs ca cs da de el en es et eu fi fr
 // GLEIF publishes the ISO 20275 entity legal forms code list under CC0
 // (https://www.gleif.org/en/about-lei/code-lists/iso-20275-entity-legal-forms-code-list).
 const elfURL = "https://www.gleif.org/lei-data/code-lists/iso-20275-entity-legal-forms-code-list/2026-02-19-elf-code-list-v1.6.csv"
-
-var listKinds = map[string]ops.EntityFormKind{
-	"personal_titles":                   ops.FormTitle,
-	"personal_suffixes":                 ops.FormSuffix,
-	"academic_degrees":                  ops.FormSuffix,
-	"street_types":                      ops.FormAddress,
-	"directionals":                      ops.FormAddress,
-	"unit_types_numbered":               ops.FormAddress,
-	"unit_types_standalone":             ops.FormAddress,
-	"level_types_numbered":              ops.FormAddress,
-	"level_types_standalone":            ops.FormAddress,
-	"post_office":                       ops.FormAddress,
-	"concatenated_suffixes_separable":   ops.FormJoined,
-	"concatenated_suffixes_inseparable": ops.FormJoinedFixed,
-}
 
 // elfCountries are the countries of the code list v1.6 (its column Country Code (ISO 3166-1)); a build checks them.
 const elfCountries = "AE AG AM AR AT AU AW AZ BB BE BG BH BJ BM BN BO BQ BR BS BW BY BZ CA CH CK CL CN CO CR CW CY CZ DE DK DO EC EE ES FI FJ FO FR GB GG GH GI GR GT GU HK HN HR HU ID IE IL IM IN IS IT JE JM JO JP KH KN KR KW KY LI LS LT LU LV MC MH MK MM MT MU MX MY NE NG NL NO NP NZ OM PA PE PG PH PK PL PR PT PY QA RO RS RU SA SB SC SE SG SI SK SM SR SX TH TN TO TR TV TW TZ US UY VC VG VI VN VU WS XK ZA"
@@ -110,9 +100,9 @@ func languageSources(lang string) func(time.Time) map[string]string {
 	return func(time.Time) map[string]string {
 		base := "https://raw.githubusercontent.com/openvenues/libpostal/" + libpostalTag + "/"
 		out := map[string]string{"libpostal-LICENSE": base + "LICENSE"}
-		for list, langs := range libpostalLists {
-			if slices.Contains(strings.Fields(langs), lang) {
-				out[sourceName(lang, list)] = base + "resources/dictionaries/" + lang + "/" + list + ".txt"
+		for _, l := range libpostalLists {
+			if slices.Contains(strings.Fields(l.langs), lang) {
+				out[sourceName(lang, l.name)] = base + "resources/dictionaries/" + lang + "/" + l.name + ".txt"
 			}
 		}
 		for _, l := range []string{"all", lang} {
@@ -125,26 +115,29 @@ func languageSources(lang string) func(time.Time) map[string]string {
 }
 
 func EntityformsSources(pkg string) string {
-	code := strings.TrimPrefix(pkg, EntityformsTable+"-")
-	if unicode.IsUpper(rune(code[0])) {
-		return filepath.Join(EntityformsTable, "countries", "sources")
+	if lang, ok := strings.CutPrefix(pkg, EntityformsLang); ok {
+		return filepath.Join(EntityformsTable, lang, "sources")
 	}
-	return filepath.Join(EntityformsTable, code, "sources")
+	return filepath.Join(EntityformsTable, "countries", "sources")
 }
 
 func entityLanguages() []string {
 	set := map[string]bool{}
-	for _, langs := range libpostalLists {
-		for _, l := range strings.Fields(langs) {
+	for _, list := range libpostalLists {
+		for _, l := range strings.Fields(list.langs) {
 			set[l] = true
 		}
 	}
 	return slices.Sorted(maps.Keys(set))
 }
 
-const EntityformsTable = "entityforms"
+const (
+	EntityformsTable   = "entityforms"
+	EntityformsCountry = EntityformsTable + "-country-"
+	EntityformsLang    = EntityformsTable + "-lang-"
+)
 
-func entityformsRecipes() map[string]build.Recipe {
+func Recipes() map[string]build.Recipe {
 	out := map[string]build.Recipe{}
 	for _, cc := range strings.Fields(elfCountries) {
 		attribution := "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
@@ -152,7 +145,7 @@ func entityformsRecipes() map[string]build.Recipe {
 			attribution += "; 关于市场主体统计分类的划分规定 (2023, " + cnTypesURL + "), 中华人民共和国公司法 (2023) article 7 (" +
 				cnLawURL + ") and 中华人民共和国合伙企业登记管理办法 (2019) article 7 (" + cnPartnershipURL + ")"
 		}
-		out[EntityformsTable+"-"+cc] = build.Recipe{
+		out[EntityformsCountry+cc] = build.Recipe{
 			License: "CC0-1.0", Attribution: attribution, Snapshot: true, Sources: countrySources,
 			Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
 				return countryForms(sources, cc)
@@ -160,7 +153,7 @@ func entityformsRecipes() map[string]build.Recipe {
 		}
 	}
 	for _, lang := range entityLanguages() {
-		out[EntityformsTable+"-"+lang] = build.Recipe{
+		out[EntityformsLang+lang] = build.Recipe{
 			License: "MIT",
 			Attribution: "libpostal " + libpostalTag + " dictionaries, Copyright (c) 2015 openvenues, licensed " +
 				"under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)",
@@ -175,8 +168,6 @@ func entityformsRecipes() map[string]build.Recipe {
 
 func sourceName(lang, list string) string { return "libpostal-" + lang + "-" + list + ".txt" }
 
-var EntityformsColumns = []string{"kind", "key", "form"}
-
 type group struct {
 	kind  ops.EntityFormKind
 	head  string
@@ -186,9 +177,9 @@ type group struct {
 
 func libpostalGroups(sources *os.Root, lang string, ambiguous map[string]bool) ([]group, error) {
 	var groups []group
-	for _, list := range slices.Sorted(maps.Keys(libpostalLists)) {
-		kind := listKinds[list]
-		if !slices.Contains(strings.Fields(libpostalLists[list]), lang) {
+	for _, l := range libpostalLists {
+		list, kind := l.name, l.kind
+		if !slices.Contains(strings.Fields(l.langs), lang) {
 			continue
 		}
 		b, err := sources.ReadFile(sourceName(lang, list))
@@ -388,15 +379,21 @@ func entityRows(groups []group, license []string) (datapack.Meta, []datapack.Row
 	for _, e := range entries {
 		rows = append(rows, row(map[string]string{"kind": e.kind, "key": e.key, "form": e.form}))
 	}
-	return datapack.Meta{Columns: EntityformsColumns, Keys: map[string][]string{}}, rows, nil
+	return datapack.Meta{Columns: []string{"kind", "key", "form"}, Keys: map[string][]string{}}, rows, nil
 }
 
-func AddEntityForms(f *ops.EntityForms, p *datapack.Pack) {
+func addEntityForms(f *ops.EntityForms, p *datapack.Pack, seen map[string]string) {
 	for r := range p.Rows() {
 		switch k := p.Value(r, "kind"); k {
 		case "license", "release":
 		default:
-			f.Add(ops.EntityFormKind(k), p.Value(r, "key"), p.Value(r, "form"))
+			form := p.Value(r, "form")
+			if s, ok := seen[form]; ok {
+				form = s
+			} else {
+				seen[form] = form
+			}
+			f.Add(ops.EntityFormKind(k), p.Value(r, "key"), form)
 		}
 	}
 }

@@ -62,7 +62,7 @@ func (pm *pattern) init(p []rune) {
 	}
 }
 
-var noBits = make([]uint64, 8)
+var noBits [8]uint64
 
 func (pm *pattern) get(r rune) []uint64 {
 	if r >= 0 && r < 128 {

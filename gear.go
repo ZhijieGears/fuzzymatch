@@ -7,7 +7,6 @@ import (
 	"net/http"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
-	"github.com/ZhijieGears/gearkit/go/datapack"
 
 	"github.com/ZhijieGears/fuzzymatch/data"
 
@@ -25,11 +24,7 @@ type Gear struct {
 var _ gen.Handler = (*Gear)(nil)
 
 func New(dataDir string) (*Gear, error) {
-	s, err := datapack.Load(dataDir, Manifest)
-	if err != nil {
-		return nil, err
-	}
-	entities, err := data.LoadEntitySets(s)
+	entities, err := data.NewEntitySets(dataDir, Manifest)
 	if err != nil {
 		return nil, err
 	}

@@ -558,9 +558,10 @@ func (s *EntityKind) UnmarshalText(data []byte) error {
 // Ref: #/components/schemas/EntityRequest
 type EntityRequest struct {
 	Kind EntityKind `json:"kind"`
-	// ISO 3166-1 alpha-2 code whose legal forms a company comparison uses.
+	// ISO 3166-1 alpha-2 code, upper case, whose legal forms a company comparison uses.
 	Country OptString `json:"country"`
-	// ISO 639 codes whose words a person or address comparison uses.
+	// ISO 639-1 codes (ISO 639-2 where libpostal has no two-letter one), lower case, whose words a person
+	// or address comparison uses.
 	Languages []string `json:"languages"`
 	Pairs     []Pair   `json:"pairs"`
 }
