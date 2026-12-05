@@ -4,7 +4,7 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：`tests/cases/`。
-- Go：`github.com/ZhijieGears/fuzzymatch`；`fuzzymatch.New(dataDir)` 读数据包目录、实现生成的 `gen.Handler`（`fuzzymatch.Open(dataDir)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- Go：`github.com/ZhijieGears/fuzzymatch`；`fuzzymatch.New(dataDir, config)` 读数据包目录、实现生成的 `gen.Handler`，并给出它的加载单位（gearkit 的 `*Units`，`bench/load` 用它量加载）；`fuzzymatch.Open(dataDir, config)` 给出 `http.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
 - 单独运行：`gear-fuzzymatch serve --data DIR [--fetch]` 加 `--socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
 功能目录分给这个 Gear 的功能：
@@ -28,7 +28,7 @@
 
 - **`entityforms-country-<国家>`**：这个国家的组织形式，取自 GLEIF 发布的 ISO 20275 组织形式代码表 v1.6（CC0，本地名称、转写与缩写）。中国另加国家统计局与市场监管总局的《关于市场主体统计分类的划分规定》（2023）里的登记类型、《公司法》第七条的“有限公司”“股份公司”与《合伙企业登记管理办法》第七条的“普通合伙”“特殊普通合伙”“有限合伙”（法律、法规与规范性文件不受著作权保护，《著作权法》第五条）；每个名称构建时都核对在存档的原文里。代码表里有的词都算组织形式，Bank 在一些国家是组织形式，所以没给国家时 Bank of America 的核心部分是 of america（两边一样去掉，不影响比较）。libpostal 的 `company_types` 没有用：其中有 group、chartered 这类不是组织形式的词。
 - **`entityforms-lang-<语言>`**：这种语言的称谓、后缀、学位与地址用词，取自 libpostal v1.1.4 的词表（MIT，按语言的 `personal_titles`、`personal_suffixes`、`academic_degrees`、`street_types`、`directionals`、单元、楼层、邮政信箱与连写后缀）。
-- **构建与发布**：来源原文整张表一个存档 `data/entityforms/sources/`，每个包只列它读的文件，随包带上。`go run ./data/build build entityforms data/entityforms/sources <目录>` 一次建出全部包，`go run ./data/build list entityforms <目录> https://github.com/ZhijieGears/fuzzymatch gear.yaml` 写好 `gear.yaml` 的条目（gearkit go/v0.3.0）。它们是快照：只在需要时重取来源、发新的一版，不用发 Gear 的新版本。
+- **构建与发布**：来源原文整张表一个存档 `data/entityforms/sources/`，每个包只列它读的文件，随包带上。`go run ./data/build build entityforms data/entityforms/sources <目录>` 一次建出全部包，`go run ./data/build list entityforms <目录> https://github.com/ZhijieGears/fuzzymatch gear.yaml` 写好 `gear.yaml` 的条目（gearkit go/v0.4.2）。它们是快照：只在需要时重取来源、发新的一版；照 launchpad 的 Gear 规范 3.3 节，先发数据包（标签 `data/entityforms/<版本>`），再改清单、测试在新数据上跑过，发 Gear 的末位版本。
 - **请求用哪些**：`compareEntities` 的公司比较用请求里 `country` 那一国的组织形式，没给就用装上的全部国家；人名与地址用 `languages` 的词，没给就用装上的全部语言，依次查装上的每个包，不另存合并的副本。请求的国家或语言没装、或者一份都没装时报 `data_missing`（503），不退回到不去组织形式的比较：结果会悄悄变差，调用方看不出来。其余操作照常。
 - **加载**（launchpad 性能规范第 2 节）：每个装上的包是一个加载单位，Daitch–Mokotoff 的规则表也是一个；加载一个包时映射（mmap）它、建出词表。默认启动时加载全部单位；配置 `lazy`（gearkit 的共用配置，`serve --config FILE`，例如 `{"lazy":["entityforms-*"]}`）列出的单位第一次用到时才加载。测试在两种方式下各跑一遍。
 
@@ -38,9 +38,12 @@
 
 ## 候选与选择
 
-用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。
+用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；RapidFuzz 的原生基准（`bench/native/rapidfuzz_extract.py`，`bench/native.yaml`）要 `uv`。
 
-每个部分都选了自己写的，各候选不选的理由在 `candidates.yaml` 的 `why`：现成的 Go 库要么用例不全过，要么更慢；全过且耗时相差在 25% 以内的（agnivade/levenshtein）只给码位上的距离，契约的其余部分仍要自己写。一对多的匹配试过经 cgo 与 WASM 调 rapidfuzz-rs 0.5.0：只过 20 个用例中的 10 个，在它支持的用例上 cgo 快约 20%（在 25% 以内，不算证据）、WASM 慢约 40%，代码与原始读数在标签 `tried/rust`。实体对齐与记录去重在 Rust 里没有成熟的库，没有试。
+每个部分都选了自己写的，各候选不选的理由在 `candidates.yaml` 的 `why`。除一对多的匹配、实体对齐外，各部分用例全过、每个值几微秒以内，已经足够强（`strong`），不再找新的候选；现成的 Go 库要么用例不全过，要么更慢，全过且耗时相当的（agnivade/levenshtein）只给码位上的距离。
+
+- 一对多的匹配：rapidfuzz-rs 0.5.0 经 cgo 与 WASM 试过（缺 WRatio、token_* 与 partial_ratio，代码与读数在标签 `tried/rust`）。用例里加了 1000 个候选的查询之后，RapidFuzz 的 `process.extract`（为同一个查询预先建好位向量）功能性试跑约快 4 倍，待与自己写的同轮量；量完定交付它还是照它的做法重写。
+- 实体对齐：没有一个候选比较两个名字并去掉组织形式、称谓与地址用词（libpostal 只管地址，Python 的几个只切分或只去组织形式），都缺核心功能，没有测。
 
 ## 版本
 
