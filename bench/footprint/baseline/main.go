@@ -1,16 +1,5 @@
 package main
 
-import (
-	"fmt"
-	"runtime"
+import "github.com/ZhijieGears/fuzzymatch/bench/footprint/measure"
 
-	_ "github.com/ZhijieGears/fuzzymatch/gen"
-)
-
-func main() {
-	runtime.GC()
-	runtime.GC()
-	var m runtime.MemStats
-	runtime.ReadMemStats(&m)
-	fmt.Printf("heap_bytes %d\n", m.HeapAlloc)
-}
+func main() { measure.Run(nil) }

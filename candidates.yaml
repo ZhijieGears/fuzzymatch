@@ -1,5 +1,63 @@
 lang: go
 functions:
-  "模糊字符串匹配：编辑距离、读音（转写后比）、简称": []
+  "模糊字符串匹配：编辑距离、读音（转写后比）、简称":
+    - part: Levenshtein 距离
+      status: 进行中
+      note: "compareStrings 的 levenshtein：字符串不足 65 个符号时用 Myers（1999）的位并行算法（Hyyrö 2001 的写法），更长的用一行动态规划；先去掉共同的前缀与后缀。符号默认是码位，unit: grapheme 时是 UAX #29 的扩展字素簇（rivo/uniseg，Unicode 18.0）。相似度 1 - 距离/较长的长度，六位小数，舍入照 Python 的 round。用例 63 个，取自 jellyfish v1.3.0 的 testdata 与 RapidFuzz 3.14.7 的测试，另加中日韩、希腊、西里尔、组合符号与旗帜；期望值由 RapidFuzz 3.14.7 算出。与 RapidFuzz 在随机的 6000 对上逐对一致（bench/results/2026-12-05-rapidfuzz/）"
+      refs: [{title: "V. I. Levenshtein, Binary codes capable of correcting deletions, insertions, and reversals (1966)"}, {title: "H. Hyyrö, Explaining and extending the bit-parallel approximate string matching algorithm of Myers (2001)"}, {title: RapidFuzz 3.14.7（参照实现）, url: https://github.com/rapidfuzz/RapidFuzz/tree/v3.14.7}, {title: jellyfish v1.3.0 testdata, url: https://github.com/jamesturk/jellyfish/tree/v1.3.0/testdata}, {title: "UAX #29 Unicode Text Segmentation", url: https://www.unicode.org/reports/tr29/}]
+      candidates:
+        - {own: true, cases: 63/63, lang: go, uses: [github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06]}
+        - {name: agnivade/levenshtein, project: https://github.com/agnivade/levenshtein, version: v1.2.2, lang: go, license: MIT, cases: 63/63}
+        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, cases: 63/63}
+        - {name: adrg/strutil, project: https://github.com/adrg/strutil, version: v0.3.1, lang: go, license: MIT, cases: 63/63, note: metrics.Levenshtein 的 Distance}
+        - {name: xrash/smetrics, project: https://github.com/xrash/smetrics, version: v0.0.0-20261013231157-39c47d93efba, lang: go, license: MIT, cases: 56/63, note: "WagnerFischer(a, b, 1, 1, 1)；按字节算，非 ASCII 的距离不对"}
+        - {name: antzucaro/matchr, project: https://github.com/antzucaro/matchr, version: v0.0.0-20221106193745-7bed6ef61ef9, lang: go, license: GPL-2.0-or-later, why: GPL，不能用在 Apache-2.0 的 Gear 里，没有比}
+        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, why: 参照实现本身；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
+        - {name: rapidfuzz-rs 与 strsim（Rust）, project: https://github.com/rapidfuzz/rapidfuzz-rs, version: v0.5.0, lang: rust, license: MIT, why: "要 cgo 或 WASM 才能在 Go 进程里调；identifier 量过一次一个值时跨边界比计算本身贵（它的 README 的“语言与调用方式”），一对短字符串的距离也只要几十纳秒，没有跑"}
+    - part: Damerau–Levenshtein 与 OSA 距离
+      status: 进行中
+      note: "damerau_levenshtein 是不限制的 Damerau–Levenshtein（Lowrance 与 Wagner 1975 的算法，换位后还能再编辑）；osa 是最优字符串对齐（换位的两个符号不再编辑）。都用动态规划。用例 126 个（两种各 63 个），期望值由 RapidFuzz 3.14.7 算出"
+      refs: [{title: "R. Lowrance, R. A. Wagner, An extension of the string-to-string correction problem (1975)"}, {title: "F. J. Damerau, A technique for computer detection and correction of spelling errors (1964)"}]
+      candidates:
+        - {own: true, cases: 126/126, lang: go}
+        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, cases: 126/126, note: DamerauLevenshteinDistance 与 OSADamerauLevenshteinDistance}
+    - part: Hamming、LCS 与 Indel 距离
+      status: 进行中
+      note: "hamming 长度不同时较长的多出的每个符号算一处（RapidFuzz 的 pad）；lcs 的距离是较长的长度减最长公共子序列的长度；indel 只许插入与删除。最长公共子序列用 Hyyrö（2004）的位并行算法，多于 64 个符号时按 64 位一段带进位。用例 189 个，期望值由 RapidFuzz 3.14.7 算出。Go 库的 Hamming 长度不同时都报错"
+      refs: [{title: "H. Hyyrö, Bit-parallel LCS-length computation revisited (2004)"}, {title: "R. W. Hamming, Error detecting and error correcting codes (1950)"}]
+      candidates:
+        - {own: true, cases: 189/189, lang: go}
+        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, cases: 149/189, note: "HammingDistance、LCS、LCSEditDistance；Hamming 长度不同时报错"}
+        - {name: adrg/strutil, project: https://github.com/adrg/strutil, version: v0.3.1, lang: go, license: MIT, cases: 63/189, note: 只有 Hamming}
+        - {name: xrash/smetrics, project: https://github.com/xrash/smetrics, version: v0.0.0-20261013231157-39c47d93efba, lang: go, license: MIT, cases: 19/189, note: 只有 Hamming，长度不同时报错}
+    - part: Jaro 与 Jaro-Winkler
+      status: 进行中
+      note: "Jaro（1989）与 Winkler（1990）：匹配窗口是较长长度的一半减 1，Jaro 高于 0.7 时按至多 4 个符号的共同前缀加权 0.1。两个空串的相似度是 1。用例 126 个，期望值由 RapidFuzz 3.14.7 算出"
+      refs: [{title: "M. A. Jaro, Advances in record-linkage methodology as applied to matching the 1985 census of Tampa, Florida (1989)"}, {title: "W. E. Winkler, String comparator metrics and enhanced decision rules in the Fellegi-Sunter model of record linkage (1990)"}]
+      candidates:
+        - {own: true, cases: 126/126, lang: go}
+        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, cases: 124/126, note: 结果是 float32；两个空串给 0}
+        - {name: adrg/strutil, project: https://github.com/adrg/strutil, version: v0.3.1, lang: go, license: MIT, cases: 114/126, note: 匹配窗口与换位的数法和 Jaro 的原文不同}
+        - {name: xrash/smetrics, project: https://github.com/xrash/smetrics, version: v0.0.0-20261013231157-39c47d93efba, lang: go, license: MIT, cases: 102/126, note: "JaroWinkler(a, b, 0.7, 4)；按字节算，非 ASCII 不对"}
+    - part: RapidFuzz 的比率
+      status: 进行中
+      note: "ratio、partial_ratio、token_sort_ratio、token_set_ratio、token_ratio、三种 partial_token_ 与 wratio，照 RapidFuzz 3.14.7 的纯 Python 实现（fuzz_py.py）移植，在它的 0–100 尺度上按同样的浮点运算顺序算，再除以 100，六位小数与它一致。两处取 fuzz_py 而不取 C++：词按 Unicode 的空白切分（C++ 不把 U+0085、U+00A0 当空白），partial_ratio 对任何长度都试全部对齐（C++ 在较短的串超过 64 个符号时只试一部分）。用例 567 个；与 RapidFuzz 在随机的 6000 对上逐对一致（bench/results/2026-12-05-rapidfuzz/）。fuzmatch 是 FuzzyWuzzy 的 Go 移植，结果是整数，没有 token_ratio、partial_token_ 与 wratio"
+      refs: [{title: RapidFuzz 3.14.7 fuzz_py.py, url: https://github.com/rapidfuzz/RapidFuzz/blob/v3.14.7/src/rapidfuzz/fuzz_py.py}, {title: RapidFuzz tests/test_fuzz.py, url: https://github.com/rapidfuzz/RapidFuzz/blob/v3.14.7/tests/test_fuzz.py}]
+      candidates:
+        - {own: true, cases: 567/567, lang: go}
+        - {name: charlesvdv/fuzmatch, project: https://github.com/charlesvdv/fuzmatch, version: v0.0.0-20171019155025-32679cde6ae8, lang: go, license: MIT, cases: 69/567, note: 结果是 0–100 的整数，只有四种比率}
+        - {name: paul-mannino/go-fuzzywuzzy, project: https://github.com/paul-mannino/go-fuzzywuzzy, version: v0.0.0-20241117160931-a1769aeb6b21, lang: go, license: GPL-3.0, why: GPL，不能用在 Apache-2.0 的 Gear 里，没有比}
+    - part: 按字素簇与预处理后比较
+      status: 进行中
+      note: "unit: grapheme 与 preprocess: default 的用例 56 个：字素簇的期望值由 RapidFuzz 在 regex 模块（\\X）切出的字素簇列表上算出（含天城文的连写辅音，Unicode 15.1 起的规则）；预处理照 RapidFuzz 的 utils.default_process（简单的小写映射，非字母与数字变成空格，去掉两端的空格）。Go 库都没有这两种，不比"
+      candidates:
+        - {own: true, cases: 56/56, lang: go}
+    - part: 一对多的匹配
+      status: 进行中
+      note: "matchStrings：每个查询对全部候选算相似度，留下不低于 cutoff 的，按相似度从高到低、相同时按候选的次序，取前 limit 个；与 rapidfuzz.process.extract 的次序相同。用例 20 个（5 个查询 × 4 组参数，11 个候选）。还没有像 RapidFuzz 的 cdist 那样为同一个查询预先建好位向量"
+      candidates:
+        - {own: true, cases: 20/20, lang: go}
+    - {part: 读音, status: 未开始}
+    - {part: 简称, status: 未开始}
   "实体对齐：公司名、地址、人名的不同写法": []
   "多字段记录去重（阈值）": []

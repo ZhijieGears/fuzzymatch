@@ -4,7 +4,14 @@ go 1.27.4
 
 replace github.com/ZhijieGears/fuzzymatch => ../
 
-require github.com/ZhijieGears/fuzzymatch v0.0.0
+require (
+	github.com/ZhijieGears/fuzzymatch v0.0.0
+	github.com/adrg/strutil v0.3.1
+	github.com/agnivade/levenshtein v1.2.2
+	github.com/charlesvdv/fuzmatch v0.0.0-20171019155025-32679cde6ae8
+	github.com/hbollon/go-edlib v1.8.0
+	github.com/xrash/smetrics v0.0.0-20261013231157-39c47d93efba
+)
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
@@ -19,6 +26,7 @@ require (
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ogen-go/ogen v1.27.0 // indirect
+	github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
