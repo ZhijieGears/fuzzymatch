@@ -16,20 +16,10 @@ import (
 	"github.com/ZhijieGears/fuzzymatch/ops"
 )
 
-const mergedLimit = 64
-
 type EntitySets struct {
-	dir     string
-	units   map[string]func() (*ops.EntityForms, error)
-	mu      sync.RWMutex
-	merged  map[string]formsOrError
-	combos  int
-	pending sync.Mutex
-}
-
-type formsOrError struct {
-	forms *ops.EntityForms
-	err   error
+	dir   string
+	units map[string]func() (*ops.EntityForms, error)
+	names map[string][]string
 }
 
 func NewEntitySets(dir string, manifest []byte, lazy func(unit string) bool) (*EntitySets, error) {
@@ -37,7 +27,7 @@ func NewEntitySets(dir string, manifest []byte, lazy func(unit string) bool) (*E
 	if err != nil {
 		return nil, err
 	}
-	e := &EntitySets{dir: dir, units: map[string]func() (*ops.EntityForms, error){}, merged: map[string]formsOrError{}}
+	e := &EntitySets{dir: dir, units: map[string]func() (*ops.EntityForms, error){}, names: map[string][]string{}}
 	for _, d := range m.Data {
 		if !strings.HasPrefix(d.Name, EntityformsTable+"-") || dir == "" {
 			continue
@@ -50,115 +40,54 @@ func NewEntitySets(dir string, manifest []byte, lazy func(unit string) bool) (*E
 		}
 		e.units[d.Name] = sync.OnceValues(func() (*ops.EntityForms, error) { return e.load(d.Name) })
 	}
-	eager := false
 	for _, name := range slices.Sorted(maps.Keys(e.units)) {
+		for _, prefix := range []string{EntityformsCountry, EntityformsLang} {
+			if strings.HasPrefix(name, prefix) {
+				e.names[prefix] = append(e.names[prefix], name)
+			}
+		}
 		if lazy(name) {
 			continue
 		}
-		eager = true
 		if _, err := e.units[name](); err != nil {
 			return nil, err
-		}
-	}
-	if eager {
-		for _, prefix := range []string{EntityformsCountry, EntityformsLang} {
-			if _, err := e.get(prefix, nil); err != nil && !errors.Is(err, datapack.ErrMissing) {
-				return nil, err
-			}
 		}
 	}
 	return e, nil
 }
 
-func (e *EntitySets) Forms(kind gen.EntityKind, country string, languages []string) (*ops.EntityForms, error) {
+func (e *EntitySets) Forms(kind gen.EntityKind, country string, languages []string) (ops.FormSet, error) {
+	prefix, codes := EntityformsLang, languages
 	if kind == gen.EntityKindCompany {
-		if country == "" {
-			return e.get(EntityformsCountry, nil)
-		}
-		return e.get(EntityformsCountry, []string{country})
-	}
-	return e.get(EntityformsLang, languages)
-}
-
-func (e *EntitySets) get(prefix string, codes []string) (*ops.EntityForms, error) {
-	if len(codes) == 1 {
-		unit := e.units[prefix+codes[0]]
-		if unit == nil {
-			return nil, fmt.Errorf("%w: %s%s", datapack.ErrMissing, prefix, codes[0])
-		}
-		return unit()
-	}
-	key := prefix + "*"
-	if len(codes) > 1 {
-		codes = slices.Compact(slices.Sorted(slices.Values(codes)))
-		key = prefix + strings.Join(codes, ",")
-	}
-	e.mu.RLock()
-	f, ok := e.merged[key]
-	e.mu.RUnlock()
-	if ok {
-		return f.forms, f.err
-	}
-	e.pending.Lock()
-	defer e.pending.Unlock()
-	e.mu.RLock()
-	f, ok = e.merged[key]
-	e.mu.RUnlock()
-	if ok {
-		return f.forms, f.err
-	}
-	f.forms, f.err = e.merge(prefix, codes)
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	if len(codes) > 1 {
-		if e.combos == mergedLimit {
-			for k := range e.merged {
-				if strings.Contains(k, ",") {
-					delete(e.merged, k)
-				}
-			}
-			e.combos = 0
-		}
-		e.combos++
-	}
-	e.merged[key] = f
-	return f.forms, f.err
-}
-
-func (e *EntitySets) merge(prefix string, codes []string) (*ops.EntityForms, error) {
-	var names []string
-	for _, c := range codes {
-		names = append(names, prefix+c)
-	}
-	if len(codes) == 0 {
-		for name := range e.units {
-			if strings.HasPrefix(name, prefix) {
-				names = append(names, name)
-			}
-		}
-		slices.Sort(names)
-		if len(names) == 0 {
-			return nil, fmt.Errorf("%w: no %s*", datapack.ErrMissing, prefix)
+		prefix, codes = EntityformsCountry, nil
+		if country != "" {
+			codes = []string{country}
 		}
 	}
-	if len(names) == 1 {
-		if unit := e.units[names[0]]; unit != nil {
-			return unit()
+	names := e.names[prefix]
+	if len(codes) > 0 {
+		names = make([]string, len(codes))
+		for i, c := range codes {
+			names[i] = prefix + c
 		}
+	} else if len(names) == 0 {
+		return nil, fmt.Errorf("%w: no %s*", datapack.ErrMissing, prefix)
 	}
-	f := ops.NewEntityForms()
+	set := make(ops.FormSet, 0, len(names))
 	for _, name := range names {
 		unit := e.units[name]
 		if unit == nil {
 			return nil, fmt.Errorf("%w: %s", datapack.ErrMissing, name)
 		}
-		g, err := unit()
+		f, err := unit()
 		if err != nil {
 			return nil, err
 		}
-		f.Merge(g)
+		if !slices.Contains(set, f) {
+			set = append(set, f)
+		}
 	}
-	return f, nil
+	return set, nil
 }
 
 func (e *EntitySets) load(name string) (*ops.EntityForms, error) {

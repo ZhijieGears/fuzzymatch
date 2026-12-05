@@ -146,26 +146,6 @@ func (f *EntityForms) phrases(kind EntityFormKind) *phrases {
 	return p
 }
 
-func (f *EntityForms) Merge(g *EntityForms) {
-	for kind, from := range g.kinds {
-		to := f.phrases(kind)
-		to.most = max(to.most, from.most)
-		for key, forms := range from.forms {
-			for _, form := range forms {
-				to.forms[key] = sortedAdd(to.forms[key], form)
-			}
-			if kind == FormAddress && len(to.forms[key]) > 1 {
-				to.forms[key] = sortedAdd(to.forms[key], EntityText(key))
-			}
-		}
-	}
-	for _, j := range g.joined {
-		for _, form := range j.forms {
-			f.addJoined(j.suffix, j.fixed, form)
-		}
-	}
-}
-
 func sortedAdd(list []string, s string) []string {
 	if i, ok := slices.BinarySearch(list, s); !ok {
 		list = slices.Insert(list, i, s)
@@ -181,16 +161,48 @@ func (f *EntityForms) Len() int {
 	return n
 }
 
-func (p *phrases) longest(words []string, from, to int, atEnd bool) (int, []string) {
-	if p == nil {
-		return 0, nil
+type FormSet []*EntityForms
+
+func (s FormSet) longest(kind EntityFormKind, words []string, from, to int, atEnd bool) (int, []string) {
+	most := 0
+	for _, u := range s {
+		if p := u.kinds[kind]; p != nil {
+			most = max(most, p.most)
+		}
 	}
-	for n := min(p.most, to-from); n > 0; n-- {
+	for n := min(most, to-from); n > 0; n-- {
 		i := from
 		if atEnd {
 			i = to - n
 		}
-		if forms, ok := p.forms[collapse(strings.Join(words[i:i+n], " "))]; ok {
+		key := collapse(strings.Join(words[i:i+n], " "))
+		var forms []string
+		found := 0
+		for _, u := range s {
+			p := u.kinds[kind]
+			if p == nil || p.most < n {
+				continue
+			}
+			f, ok := p.forms[key]
+			if !ok {
+				continue
+			}
+			found++
+			if found == 1 {
+				forms = f
+				continue
+			}
+			if found == 2 {
+				forms = slices.Clone(forms)
+			}
+			for _, form := range f {
+				forms = sortedAdd(forms, form)
+			}
+		}
+		if found > 1 && kind == FormAddress && len(forms) > 1 {
+			forms = sortedAdd(forms, EntityText(key))
+		}
+		if found > 0 {
 			return n, forms
 		}
 	}
@@ -202,9 +214,9 @@ type taken struct {
 	forms []string
 }
 
-func (p *phrases) strip(words []string, atStart, atEnd bool) (rest []string, start, end []taken) {
+func (s FormSet) strip(kind EntityFormKind, words []string, atStart, atEnd bool) (rest []string, start, end []taken) {
 	for atEnd {
-		n, forms := p.longest(words, 0, len(words), true)
+		n, forms := s.longest(kind, words, 0, len(words), true)
 		if n == 0 || n == len(words) {
 			break
 		}
@@ -212,7 +224,7 @@ func (p *phrases) strip(words []string, atStart, atEnd bool) (rest []string, sta
 		words = words[:len(words)-n]
 	}
 	for atStart {
-		n, forms := p.longest(words, 0, len(words), false)
+		n, forms := s.longest(kind, words, 0, len(words), false)
 		if n == 0 || n == len(words) {
 			break
 		}
@@ -222,10 +234,10 @@ func (p *phrases) strip(words []string, atStart, atEnd bool) (rest []string, sta
 	return words, start, end
 }
 
-func (p *phrases) whole(words []string) ([]taken, bool) {
+func (s FormSet) whole(kind EntityFormKind, words []string) ([]taken, bool) {
 	var forms []taken
 	for len(words) > 0 {
-		n, f := p.longest(words, 0, len(words), true)
+		n, f := s.longest(kind, words, 0, len(words), true)
 		if n == 0 {
 			return nil, false
 		}
@@ -235,22 +247,21 @@ func (p *phrases) whole(words []string) ([]taken, bool) {
 	return forms, true
 }
 
-func (f *EntityForms) company(s string) ([]string, []taken) {
-	words, start, end := f.kinds[FormCompany].strip(EntityWords(s), true, true)
+func (f FormSet) company(s string) ([]string, []taken) {
+	words, start, end := f.strip(FormCompany, EntityWords(s), true, true)
 	return words, append(start, end...)
 }
 
-func (f *EntityForms) person(s string) ([]string, []taken) {
+func (f FormSet) person(s string) ([]string, []taken) {
 	var parts [][]string
 	for _, p := range strings.Split(s, ",") {
 		if w := EntityWords(p); len(w) > 0 {
 			parts = append(parts, w)
 		}
 	}
-	suffixes := f.kinds[FormSuffix]
 	var trailing []taken
 	for len(parts) > 1 {
-		forms, ok := suffixes.whole(parts[len(parts)-1])
+		forms, ok := f.whole(FormSuffix, parts[len(parts)-1])
 		if !ok {
 			break
 		}
@@ -261,17 +272,16 @@ func (f *EntityForms) person(s string) ([]string, []taken) {
 		parts[0], parts[1] = parts[1], parts[0]
 	}
 	words := slices.Concat(parts...)
-	words, titles, _ := f.kinds[FormTitle].strip(words, true, false)
-	words, _, end := suffixes.strip(words, false, true)
+	words, titles, _ := f.strip(FormTitle, words, true, false)
+	words, _, end := f.strip(FormSuffix, words, false, true)
 	return words, slices.Concat(titles, end, trailing)
 }
 
-func (f *EntityForms) address(s string) []taken {
+func (f FormSet) address(s string) []taken {
 	words := EntityWords(s)
-	p := f.kinds[FormAddress]
 	var out []taken
 	for i := 0; i < len(words); {
-		if n, forms := p.longest(words, i, len(words), false); n > 0 {
+		if n, forms := f.longest(FormAddress, words, i, len(words), false); n > 0 {
 			out = append(out, taken{joinWords(words[i : i+n]), forms})
 			i += n
 			continue
@@ -282,25 +292,46 @@ func (f *EntityForms) address(s string) []taken {
 	return out
 }
 
-func (f *EntityForms) split(w string) []taken {
+func (f FormSet) split(w string) []taken {
 	if unspacedWord(w) {
 		return []taken{{w, []string{w}}}
 	}
-	for _, j := range f.joined {
-		stem, ok := strings.CutSuffix(w, j.suffix)
-		if !ok || stem == "" {
-			continue
-		}
-		if j.fixed {
-			forms := make([]string, len(j.forms))
-			for i, form := range j.forms {
-				forms[i] = stem + form
+	var best *joined
+	var forms []string
+	for _, u := range f {
+		for i := range u.joined {
+			j := &u.joined[i]
+			if best != nil && len(j.suffix) < len(best.suffix) {
+				break
 			}
-			return []taken{{w, forms}}
+			stem, ok := strings.CutSuffix(w, j.suffix)
+			if !ok || stem == "" {
+				continue
+			}
+			switch {
+			case best == nil || len(j.suffix) > len(best.suffix):
+				best, forms = j, j.forms
+			case j.suffix == best.suffix && j.fixed == best.fixed:
+				forms = slices.Clone(forms)
+				for _, form := range j.forms {
+					forms = sortedAdd(forms, form)
+				}
+			}
+			break
 		}
-		return []taken{{stem, []string{stem}}, {j.suffix, j.forms}}
 	}
-	return []taken{{w, []string{w}}}
+	if best == nil {
+		return []taken{{w, []string{w}}}
+	}
+	stem := strings.TrimSuffix(w, best.suffix)
+	if best.fixed {
+		out := make([]string, len(forms))
+		for i, form := range forms {
+			out[i] = stem + form
+		}
+		return []taken{{w, out}}
+	}
+	return []taken{{stem, []string{stem}}, {best.suffix, forms}}
 }
 
 func resolve(words, other []taken) []string {
@@ -363,7 +394,7 @@ func numbers(words []string) []string {
 	return out
 }
 
-func (f *EntityForms) Compare(kind gen.EntityKind, a, b string) gen.EntityResult {
+func (f FormSet) Compare(kind gen.EntityKind, a, b string) gen.EntityResult {
 	e := NewEncoder(gen.UnitCodePoint, gen.PreprocessNone)
 	form := func(words, forms []string) gen.EntityForm {
 		if forms == nil {
