@@ -33,6 +33,184 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 	return c.ResponseWriter
 }
 
+// handleCompareEntitiesRequest handles compareEntities operation.
+//
+// Both texts are case folded (Unicode full case folding) and split into words: runs of letters, marks
+// and digits, '&' on its own, and every Han character, kana and Hangul syllable on its own; everything
+// else separates words. Then by kind: company: legal forms at the end and at the start of the name are
+// taken off, repeatedly, keeping at least one word; similarity is token_sort_ratio of what remains
+// (the core). forms_match tells, when both names have legal forms, whether one of each stands for the
+// same form (GmbH and Gesellschaft mit beschränkter Haftung). person: when the name has commas,
+// trailing parts that are only suffixes or degrees are taken off, and two parts left are read as
+// "family, given" and turned round; then titles at the start and suffixes and degrees at the end are
+// taken off, keeping at least one word. Similarity pairs the words of the two names, best pairs first
+// (Jaro-Winkler; a single letter and a word starting with it score 1), and divides the sum by the word
+// count of the longer name. address: street types, directionals, unit, level and post office words are
+// written in full wherever they occur, and a word ending in a joined suffix (Hauptstr.) is split into
+// its stem and the suffix in full (haupt straße), or rewritten in one word when the suffix never
+// stands apart; an abbreviation that has several full forms (tr: terrace, trail, track) takes the one
+// the other address has, else the first in code point order. Abbreviations listed as ambiguous (St:
+// street or saint) and single letters stay as written. Similarity is token_sort_ratio of the result.
+// numbers_match tells whether the words with digits agree. The forms are the data package entityforms:
+// libpostal's dictionaries (a line of variants, the first one in full) and GLEIF's ISO 20275 entity
+// legal forms (a local name, its transliteration and abbreviations). Without the data package the
+// operation fails with gear.data_missing.
+//
+// POST /entities/compare
+func (s *Server) handleCompareEntitiesRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/entities/compare"
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("compareEntities"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/entities/compare"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), CompareEntitiesOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: CompareEntitiesOperation,
+			ID:   "compareEntities",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeCompareEntitiesRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w, span); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *CompareEntitiesOK
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    CompareEntitiesOperation,
+			OperationSummary: "Similarity of two ways of writing the same company, person or address",
+			OperationID:      "compareEntities",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
+			Raw:              r,
+		}
+
+		type (
+			Request  = *EntityRequest
+			Params   = struct{}
+			Response = *CompareEntitiesOK
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.CompareEntities(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.CompareEntities(ctx, request)
+	}
+	if err != nil {
+		if errRes, ok := errors.Into[*ProblemStatusCode](err); ok {
+			if err := encodeErrorResponse(errRes, w, span); err != nil {
+				defer recordError("Internal", err)
+			}
+			return
+		}
+		if errors.Is(err, ht.ErrNotImplemented) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+			return
+		}
+		if err := encodeErrorResponse(s.h.NewError(ctx, err), w, span); err != nil {
+			defer recordError("Internal", err)
+		}
+		return
+	}
+
+	if err := encodeCompareEntitiesResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
 // handleCompareStringsRequest handles compareStrings operation.
 //
 // Distance and similarity of pairs of strings by one metric.

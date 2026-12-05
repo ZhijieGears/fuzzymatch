@@ -8,10 +8,19 @@ operations:
   matchStrings: {call: request}
   encodePhonetic: {call: request}
   matchAbbreviations: {call: request}
+  compareEntities: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
-data: []
+data:
+  - name: entityforms
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms.gpk
+    size: 607648
+    sha256: 88f19f4952c3deb28d83a24d8bb794ee55a942bc3d8110a3185c630dc19b6ab5
+    license: MIT
+    attribution: libpostal v1.1.4 dictionaries, Copyright (c) 2015 openvenues, licensed under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal); ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)
 provided: []
 services: []
 needs: []

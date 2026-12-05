@@ -27,6 +27,31 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// CompareEntities invokes compareEntities operation.
+	//
+	// Both texts are case folded (Unicode full case folding) and split into words: runs of letters, marks
+	// and digits, '&' on its own, and every Han character, kana and Hangul syllable on its own; everything
+	// else separates words. Then by kind: company: legal forms at the end and at the start of the name are
+	// taken off, repeatedly, keeping at least one word; similarity is token_sort_ratio of what remains
+	// (the core). forms_match tells, when both names have legal forms, whether one of each stands for the
+	// same form (GmbH and Gesellschaft mit beschränkter Haftung). person: when the name has commas,
+	// trailing parts that are only suffixes or degrees are taken off, and two parts left are read as
+	// "family, given" and turned round; then titles at the start and suffixes and degrees at the end are
+	// taken off, keeping at least one word. Similarity pairs the words of the two names, best pairs first
+	// (Jaro-Winkler; a single letter and a word starting with it score 1), and divides the sum by the word
+	// count of the longer name. address: street types, directionals, unit, level and post office words are
+	// written in full wherever they occur, and a word ending in a joined suffix (Hauptstr.) is split into
+	// its stem and the suffix in full (haupt straße), or rewritten in one word when the suffix never
+	// stands apart; an abbreviation that has several full forms (tr: terrace, trail, track) takes the one
+	// the other address has, else the first in code point order. Abbreviations listed as ambiguous (St:
+	// street or saint) and single letters stay as written. Similarity is token_sort_ratio of the result.
+	// numbers_match tells whether the words with digits agree. The forms are the data package entityforms:
+	// libpostal's dictionaries (a line of variants, the first one in full) and GLEIF's ISO 20275 entity
+	// legal forms (a local name, its transliteration and abbreviations). Without the data package the
+	// operation fails with gear.data_missing.
+	//
+	// POST /entities/compare
+	CompareEntities(ctx context.Context, request *EntityRequest) (*CompareEntitiesOK, error)
 	// CompareStrings invokes compareStrings operation.
 	//
 	// Distance and similarity of pairs of strings by one metric.
@@ -100,6 +125,108 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// CompareEntities invokes compareEntities operation.
+//
+// Both texts are case folded (Unicode full case folding) and split into words: runs of letters, marks
+// and digits, '&' on its own, and every Han character, kana and Hangul syllable on its own; everything
+// else separates words. Then by kind: company: legal forms at the end and at the start of the name are
+// taken off, repeatedly, keeping at least one word; similarity is token_sort_ratio of what remains
+// (the core). forms_match tells, when both names have legal forms, whether one of each stands for the
+// same form (GmbH and Gesellschaft mit beschränkter Haftung). person: when the name has commas,
+// trailing parts that are only suffixes or degrees are taken off, and two parts left are read as
+// "family, given" and turned round; then titles at the start and suffixes and degrees at the end are
+// taken off, keeping at least one word. Similarity pairs the words of the two names, best pairs first
+// (Jaro-Winkler; a single letter and a word starting with it score 1), and divides the sum by the word
+// count of the longer name. address: street types, directionals, unit, level and post office words are
+// written in full wherever they occur, and a word ending in a joined suffix (Hauptstr.) is split into
+// its stem and the suffix in full (haupt straße), or rewritten in one word when the suffix never
+// stands apart; an abbreviation that has several full forms (tr: terrace, trail, track) takes the one
+// the other address has, else the first in code point order. Abbreviations listed as ambiguous (St:
+// street or saint) and single letters stay as written. Similarity is token_sort_ratio of the result.
+// numbers_match tells whether the words with digits agree. The forms are the data package entityforms:
+// libpostal's dictionaries (a line of variants, the first one in full) and GLEIF's ISO 20275 entity
+// legal forms (a local name, its transliteration and abbreviations). Without the data package the
+// operation fails with gear.data_missing.
+//
+// POST /entities/compare
+func (c *Client) CompareEntities(ctx context.Context, request *EntityRequest) (*CompareEntitiesOK, error) {
+	res, err := c.sendCompareEntities(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCompareEntities(ctx context.Context, request *EntityRequest) (res *CompareEntitiesOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("compareEntities"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/entities/compare"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CompareEntitiesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/entities/compare"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCompareEntitiesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCompareEntitiesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }
 
 // CompareStrings invokes compareStrings operation.

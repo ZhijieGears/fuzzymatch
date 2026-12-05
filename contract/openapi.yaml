@@ -116,6 +116,51 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/AbbreviationResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /entities/compare:
+    post:
+      operationId: compareEntities
+      summary: Similarity of two ways of writing the same company, person or address
+      description: |
+        Both texts are case folded (Unicode full case folding) and split into words: runs of letters, marks and
+        digits, '&' on its own, and every Han character, kana and Hangul syllable on its own; everything else
+        separates words. Then by kind:
+        company: legal forms at the end and at the start of the name are taken off, repeatedly, keeping at least
+          one word; similarity is token_sort_ratio of what remains (the core). forms_match tells, when both names
+          have legal forms, whether one of each stands for the same form (GmbH and Gesellschaft mit beschränkter
+          Haftung).
+        person: when the name has commas, trailing parts that are only suffixes or degrees are taken off, and two
+          parts left are read as "family, given" and turned round; then titles at the start and suffixes and
+          degrees at the end are taken off, keeping at least one word. Similarity pairs the words of the two
+          names, best pairs first (Jaro-Winkler; a single letter and a word starting with it score 1), and divides
+          the sum by the word count of the longer name.
+        address: street types, directionals, unit, level and post office words are written in full wherever they
+          occur, and a word ending in a joined suffix (Hauptstr.) is split into its stem and the suffix in full
+          (haupt straße), or rewritten in one word when the suffix never stands apart; an abbreviation that has
+          several full forms (tr: terrace, trail, track) takes the one the other address has, else the first in
+          code point order. Abbreviations listed as ambiguous (St: street or saint) and single letters stay as
+          written. Similarity is token_sort_ratio of the result. numbers_match tells whether the words with digits
+          agree.
+        The forms are the data package entityforms: libpostal's dictionaries (a line of variants, the first one
+        in full) and GLEIF's ISO 20275 entity legal forms (a local name, its transliteration and abbreviations).
+        Without the data package the operation fails with gear.data_missing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EntityRequest'}
+      responses:
+        '200':
+          description: One result per pair
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/EntityResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -308,3 +353,40 @@ components:
         long_form:
           type: string
           description: The part of the long form the short form abbreviates, from the word of its first letter; present on a match
+    EntityKind:
+      type: string
+      enum: [company, person, address]
+    EntityRequest:
+      type: object
+      required: [kind, pairs]
+      properties:
+        kind: {$ref: '#/components/schemas/EntityKind'}
+        pairs:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/Pair'}
+    EntityForm:
+      type: object
+      required: [core, forms]
+      properties:
+        core:
+          type: string
+          description: The words compared, folded, joined by spaces (none between Han characters, kana and Hangul)
+        forms:
+          type: array
+          items: {type: string}
+          description: The legal forms (company), or titles, suffixes and degrees (person) taken off, as folded words in text order
+    EntityResult:
+      type: object
+      required: [similarity, a, b]
+      properties:
+        similarity: {type: number, format: double, minimum: 0, maximum: 1}
+        a: {$ref: '#/components/schemas/EntityForm'}
+        b: {$ref: '#/components/schemas/EntityForm'}
+        forms_match:
+          type: boolean
+          description: company only, when both names have legal forms; one of each stands for the same form
+        numbers_match:
+          type: boolean
+          description: address only; the words with digits are the same, in any order

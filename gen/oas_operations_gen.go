@@ -6,6 +6,7 @@ package gen
 type OperationName = string
 
 const (
+	CompareEntitiesOperation    OperationName = "CompareEntities"
 	CompareStringsOperation     OperationName = "CompareStrings"
 	EncodePhoneticOperation     OperationName = "EncodePhonetic"
 	MatchAbbreviationsOperation OperationName = "MatchAbbreviations"

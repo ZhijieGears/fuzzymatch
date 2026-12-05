@@ -7,6 +7,9 @@ import (
 	"net/http"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack"
+
+	"github.com/ZhijieGears/fuzzymatch/data"
 
 	"github.com/ZhijieGears/fuzzymatch/gen"
 	"github.com/ZhijieGears/fuzzymatch/ops"
@@ -15,11 +18,39 @@ import (
 //go:embed gear.yaml
 var Manifest []byte
 
-type Gear struct{}
+type Gear struct {
+	entities        *ops.EntityForms
+	entitiesMissing error
+}
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New() *Gear { return &Gear{} }
+func New(dataDir string) (*Gear, error) {
+	s, err := datapack.Load(dataDir, Manifest)
+	if err != nil {
+		return nil, err
+	}
+	g := &Gear{}
+	switch p, err := s.Get("entityforms"); {
+	case errors.Is(err, datapack.ErrMissing):
+		g.entitiesMissing = err
+	case err != nil:
+		return nil, err
+	default:
+		if g.entities, err = data.EntityFormsOf(p); err != nil {
+			return nil, err
+		}
+	}
+	return g, nil
+}
+
+func Open(dataDir string) (http.Handler, error) {
+	g, err := New(dataDir)
+	if err != nil {
+		return nil, err
+	}
+	return Handler(g)
+}
 
 func (g *Gear) CompareStrings(_ context.Context, req *gen.CompareRequest) (*gen.CompareStringsOK, error) {
 	e := ops.NewEncoder(req.Unit.Or(gen.UnitCodePoint), req.Preprocess.Or(gen.PreprocessNone))
@@ -50,6 +81,17 @@ func (g *Gear) MatchAbbreviations(_ context.Context, req *gen.AbbreviationReques
 		out[i] = ops.Abbreviation(p.Short, p.Long)
 	}
 	return &gen.MatchAbbreviationsOK{Results: out}, nil
+}
+
+func (g *Gear) CompareEntities(_ context.Context, req *gen.EntityRequest) (*gen.CompareEntitiesOK, error) {
+	if g.entities == nil {
+		return nil, g.entitiesMissing
+	}
+	out := make([]gen.EntityResult, len(req.Pairs))
+	for i, p := range req.Pairs {
+		out[i] = g.entities.Compare(req.Kind, p.A, p.B)
+	}
+	return &gen.CompareEntitiesOK{Results: out}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

@@ -10,15 +10,34 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack/build"
+
+	"github.com/ZhijieGears/fuzzymatch/data"
 )
+
+func dataDir(t *testing.T) string {
+	t.Helper()
+	t.Setenv("XDG_CACHE_HOME", t.TempDir())
+	dir := t.TempDir()
+	if err := build.Run(Manifest, data.Recipes, []string{"build", "entityforms", filepath.Join("data", "entityforms", "sources"), dir}, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	return dir
+}
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	h, err := Handler(New())
+	return serverWith(t, dataDir(t))
+}
+
+func serverWith(t *testing.T, dir string) *httptest.Server {
+	t.Helper()
+	h, err := Open(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -54,6 +73,7 @@ var batch = map[string]struct {
 	"matchStrings":       {"queries", []string{"query"}},
 	"encodePhonetic":     {"values", []string{"value"}},
 	"matchAbbreviations": {"pairs", []string{"short", "long"}},
+	"compareEntities":    {"pairs", []string{"a_text:a", "b_text:b"}},
 }
 
 func item(c map[string]any, keys []string) any {
@@ -62,7 +82,11 @@ func item(c map[string]any, keys []string) any {
 	}
 	m := map[string]any{}
 	for _, k := range keys {
-		m[k] = c[k]
+		from, to, ok := strings.Cut(k, ":")
+		if !ok {
+			to = from
+		}
+		m[to] = c[from]
 	}
 	return m
 }
@@ -70,7 +94,7 @@ func item(c map[string]any, keys []string) any {
 func results(c map[string]any, keys []string) map[string]any {
 	r := map[string]any{}
 	for k, v := range c {
-		if k != "params" && !strings.Contains(" "+strings.Join(keys, " ")+" ", " "+k+" ") {
+		if k != "params" && !slices.ContainsFunc(keys, func(key string) bool { return strings.Split(key, ":")[0] == k }) {
 			r[k] = v
 		}
 	}
@@ -203,5 +227,25 @@ func TestManifest(t *testing.T) {
 	b, _ := io.ReadAll(resp.Body)
 	if !bytes.Equal(b, Manifest) {
 		t.Fatalf("manifest: %s", b)
+	}
+}
+
+func TestWithoutEntityData(t *testing.T) {
+	s := serverWith(t, t.TempDir())
+	pair := []map[string]string{{"a": "Acme Inc.", "b": "Acme Incorporated"}}
+	code, _, body := post(t, s.URL+"/entities/compare", map[string]any{"kind": "company", "pairs": pair})
+	if code != 503 || !strings.Contains(string(body), gearkit.CodeDataMissing) {
+		t.Errorf("entities without their data package: %d %s", code, body)
+	}
+	code, _, body = post(t, s.URL+"/strings/compare", map[string]any{"metric": "levenshtein", "pairs": pair})
+	if code != 200 {
+		t.Errorf("strings without data packages: %d %s", code, body)
+	}
+}
+
+func TestManifestListsTheBuiltPackage(t *testing.T) {
+	dir := dataDir(t)
+	if err := build.Run(Manifest, data.Recipes, []string{"release", "entityforms", filepath.Join(dir, "entityforms.gpk")}, io.Discard); err != nil {
+		t.Error(err)
 	}
 }

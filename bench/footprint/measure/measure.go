@@ -24,24 +24,25 @@ func pairs(dir string) []Pair {
 			panic(err)
 		}
 		var f struct {
-			Cases []struct {
-				A     string `json:"a"`
-				B     string `json:"b"`
-				Query string `json:"query"`
-				Value string `json:"value"`
-				Short string `json:"short"`
-				Long  string `json:"long"`
-			} `json:"cases"`
+			Cases []map[string]any `json:"cases"`
 		}
 		if err := json.Unmarshal(b, &f); err != nil {
 			panic(fmt.Errorf("%s: %w", p, err))
 		}
 		for _, c := range f.Cases {
-			if c.Query != "" || c.Value != "" {
-				out = append(out, Pair{c.Query + c.Value, c.Query + c.Value})
+			text := func(keys ...string) string {
+				for _, k := range keys {
+					if s, ok := c[k].(string); ok {
+						return s
+					}
+				}
+				return ""
+			}
+			if one := text("query", "value"); one != "" {
+				out = append(out, Pair{one, one})
 				continue
 			}
-			out = append(out, Pair{c.A + c.Short, c.B + c.Long})
+			out = append(out, Pair{text("a_text", "a", "short"), text("b_text", "b", "long")})
 		}
 	}
 	return out

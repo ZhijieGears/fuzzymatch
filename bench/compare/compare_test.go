@@ -67,7 +67,7 @@ func TestCorrectness(t *testing.T) {
 			var wrong []string
 			for _, k := range cases {
 				if safe(c.Run, k) != want(p, k) {
-					wrong = append(wrong, fmt.Sprintf("%s%s %q %q%v%v%v %v", param(k, "metric", ""), param(k, "algorithm", ""), str(k["a"]), str(k["b"]), str(k["query"]), str(k["value"]), str(k["short"]), str(k["long"])))
+					wrong = append(wrong, fmt.Sprintf("%s%s %q %q%v%v%v %v", param(k, "metric", ""), param(k, "algorithm", ""), str(k["a"]), str(k["b"]), str(k["query"]), str(k["value"]), str(k["short"]), str(k["long"])+str(k["a_text"])+str(k["b_text"])))
 				}
 			}
 			t.Logf("CASES\t%s\t%s\t%d/%d\twrong %q", p.Name, c.Name, len(cases)-len(wrong), len(cases), wrong)

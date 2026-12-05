@@ -105,5 +105,14 @@ functions:
       candidates:
         - {own: true, cases: 42/42, lang: go}
         - {name: abbreviations（Python）, project: https://github.com/philgooch/abbreviation-extraction, version: 0.2.5, lang: python, license: MIT, why: 同一算法的 Python 移植，从文本里抽取简称与全称而不是比较给定的一对；要 Python 宿主，没有跑}
-  "实体对齐：公司名、地址、人名的不同写法": []
+  "实体对齐：公司名、地址、人名的不同写法":
+    - part: 实体对齐
+      status: 进行中
+      note: "compareEntities：大小写折叠后切词（汉字、假名、谚文一字一词），按 kind 去掉或写全数据包 entityforms 里的词再比。公司：两端的组织形式（GLEIF ISO 20275 代码表的本地名称、转写与缩写；S.A. 与 SA 这类连着的单字母算同一个），核心部分按 token_sort_ratio 比，forms_match 看两边的组织形式是否同一种。人：称谓在前、后缀与学位在后，有逗号时“姓, 名”倒回来；逐词配对按 Jaro-Winkler 从高到低取，首字母与以它开头的词算 1，没配上的首字母不计入分母。地址：libpostal 的街道类型、方位、单元、楼层、邮政信箱写全，连写后缀拆开（Hauptstr. → haupt straße），歧义缩写（St、单字母）对方有某个全称才写全，numbers_match 比带数字的词。用例 52 个：英、德、法、西、中、日、韩的写法，核心部分与去掉的词按契约的规则手算，相似度由 RapidFuzz 3.14.7 在核心部分上算出（bench/results/2026-12-05-entities/）。Go 里没有做这件事的库"
+      refs: [{title: libpostal v1.1.4 dictionaries, url: https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries}, {title: "GLEIF, ISO 20275 Entity Legal Forms code list v1.6", url: https://www.gleif.org/en/about-lei/code-lists/iso-20275-entity-legal-forms-code-list}, {title: "A. E. Monge, C. P. Elkan, The field matching problem: algorithms and applications, KDD (1996)"}]
+      candidates:
+        - {own: true, cases: 52/52, lang: go, uses: [golang.org/x/text v0.44.0]}
+        - {name: openvenues/gopostal, project: https://github.com/openvenues/gopostal, version: v0.0.0-20240426055609-4fe3a773f519, lang: go, license: MIT, why: "libpostal 的 cgo 绑定，expand_address 给地址的全部展开写法；要装 libpostal 的 C 库与约 2 GB 的模型数据，只管地址，不管公司名与人名，没有跑"}
+        - {name: cleanco（Python）, project: https://github.com/psolin/cleanco, version: v1.0, lang: python, license: MIT, why: 去掉公司名的组织形式，自带的表只有几十个国家；要 Python 宿主，没有跑}
+
   "多字段记录去重（阈值）": []

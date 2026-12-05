@@ -81,6 +81,20 @@ func (s *AbbreviationResult) SetLongForm(val OptString) {
 	s.LongForm = val
 }
 
+type CompareEntitiesOK struct {
+	Results []EntityResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CompareEntitiesOK) GetResults() []EntityResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CompareEntitiesOK) SetResults(val []EntityResult) {
+	s.Results = val
+}
+
 // Ref: #/components/schemas/CompareRequest
 type CompareRequest struct {
 	Metric     Metric        `json:"metric"`
@@ -183,6 +197,171 @@ func (s *EncodePhoneticOK) GetResults() []PhoneticResult {
 // SetResults sets the value of Results.
 func (s *EncodePhoneticOK) SetResults(val []PhoneticResult) {
 	s.Results = val
+}
+
+// Ref: #/components/schemas/EntityForm
+type EntityForm struct {
+	// The words compared, folded, joined by spaces (none between Han characters, kana and Hangul).
+	Core string `json:"core"`
+	// The legal forms (company), or titles, suffixes and degrees (person) taken off, as folded words in
+	// text order.
+	Forms []string `json:"forms"`
+}
+
+// GetCore returns the value of Core.
+func (s *EntityForm) GetCore() string {
+	return s.Core
+}
+
+// GetForms returns the value of Forms.
+func (s *EntityForm) GetForms() []string {
+	return s.Forms
+}
+
+// SetCore sets the value of Core.
+func (s *EntityForm) SetCore(val string) {
+	s.Core = val
+}
+
+// SetForms sets the value of Forms.
+func (s *EntityForm) SetForms(val []string) {
+	s.Forms = val
+}
+
+// Ref: #/components/schemas/EntityKind
+type EntityKind string
+
+const (
+	EntityKindCompany EntityKind = "company"
+	EntityKindPerson  EntityKind = "person"
+	EntityKindAddress EntityKind = "address"
+)
+
+// AllValues returns all EntityKind values.
+func (EntityKind) AllValues() []EntityKind {
+	return []EntityKind{
+		EntityKindCompany,
+		EntityKindPerson,
+		EntityKindAddress,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s EntityKind) MarshalText() ([]byte, error) {
+	switch s {
+	case EntityKindCompany:
+		return []byte(s), nil
+	case EntityKindPerson:
+		return []byte(s), nil
+	case EntityKindAddress:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *EntityKind) UnmarshalText(data []byte) error {
+	switch EntityKind(data) {
+	case EntityKindCompany:
+		*s = EntityKindCompany
+		return nil
+	case EntityKindPerson:
+		*s = EntityKindPerson
+		return nil
+	case EntityKindAddress:
+		*s = EntityKindAddress
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/EntityRequest
+type EntityRequest struct {
+	Kind  EntityKind `json:"kind"`
+	Pairs []Pair     `json:"pairs"`
+}
+
+// GetKind returns the value of Kind.
+func (s *EntityRequest) GetKind() EntityKind {
+	return s.Kind
+}
+
+// GetPairs returns the value of Pairs.
+func (s *EntityRequest) GetPairs() []Pair {
+	return s.Pairs
+}
+
+// SetKind sets the value of Kind.
+func (s *EntityRequest) SetKind(val EntityKind) {
+	s.Kind = val
+}
+
+// SetPairs sets the value of Pairs.
+func (s *EntityRequest) SetPairs(val []Pair) {
+	s.Pairs = val
+}
+
+// Ref: #/components/schemas/EntityResult
+type EntityResult struct {
+	Similarity float64    `json:"similarity"`
+	A          EntityForm `json:"a"`
+	B          EntityForm `json:"b"`
+	// Company only, when both names have legal forms; one of each stands for the same form.
+	FormsMatch OptBool `json:"forms_match"`
+	// Address only; the words with digits are the same, in any order.
+	NumbersMatch OptBool `json:"numbers_match"`
+}
+
+// GetSimilarity returns the value of Similarity.
+func (s *EntityResult) GetSimilarity() float64 {
+	return s.Similarity
+}
+
+// GetA returns the value of A.
+func (s *EntityResult) GetA() EntityForm {
+	return s.A
+}
+
+// GetB returns the value of B.
+func (s *EntityResult) GetB() EntityForm {
+	return s.B
+}
+
+// GetFormsMatch returns the value of FormsMatch.
+func (s *EntityResult) GetFormsMatch() OptBool {
+	return s.FormsMatch
+}
+
+// GetNumbersMatch returns the value of NumbersMatch.
+func (s *EntityResult) GetNumbersMatch() OptBool {
+	return s.NumbersMatch
+}
+
+// SetSimilarity sets the value of Similarity.
+func (s *EntityResult) SetSimilarity(val float64) {
+	s.Similarity = val
+}
+
+// SetA sets the value of A.
+func (s *EntityResult) SetA(val EntityForm) {
+	s.A = val
+}
+
+// SetB sets the value of B.
+func (s *EntityResult) SetB(val EntityForm) {
+	s.B = val
+}
+
+// SetFormsMatch sets the value of FormsMatch.
+func (s *EntityResult) SetFormsMatch(val OptBool) {
+	s.FormsMatch = val
+}
+
+// SetNumbersMatch sets the value of NumbersMatch.
+func (s *EntityResult) SetNumbersMatch(val OptBool) {
+	s.NumbersMatch = val
 }
 
 // Ref: #/components/schemas/Match
@@ -498,6 +677,52 @@ func (s *Metric) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// NewOptBool returns new OptBool with value set to v.
+func NewOptBool(v bool) OptBool {
+	return OptBool{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptBool is optional bool.
+type OptBool struct {
+	Value bool
+	Set   bool
+}
+
+// IsSet returns true if OptBool was set.
+func (o OptBool) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptBool) Reset() {
+	var v bool
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptBool) SetTo(v bool) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptBool) Get() (v bool, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptBool) Or(d bool) bool {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
 }
 
 // NewOptFloat64 returns new OptFloat64 with value set to v.

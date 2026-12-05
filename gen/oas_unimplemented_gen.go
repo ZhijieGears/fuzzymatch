@@ -13,6 +13,34 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
+// CompareEntities implements compareEntities operation.
+//
+// Both texts are case folded (Unicode full case folding) and split into words: runs of letters, marks
+// and digits, '&' on its own, and every Han character, kana and Hangul syllable on its own; everything
+// else separates words. Then by kind: company: legal forms at the end and at the start of the name are
+// taken off, repeatedly, keeping at least one word; similarity is token_sort_ratio of what remains
+// (the core). forms_match tells, when both names have legal forms, whether one of each stands for the
+// same form (GmbH and Gesellschaft mit beschränkter Haftung). person: when the name has commas,
+// trailing parts that are only suffixes or degrees are taken off, and two parts left are read as
+// "family, given" and turned round; then titles at the start and suffixes and degrees at the end are
+// taken off, keeping at least one word. Similarity pairs the words of the two names, best pairs first
+// (Jaro-Winkler; a single letter and a word starting with it score 1), and divides the sum by the word
+// count of the longer name. address: street types, directionals, unit, level and post office words are
+// written in full wherever they occur, and a word ending in a joined suffix (Hauptstr.) is split into
+// its stem and the suffix in full (haupt straße), or rewritten in one word when the suffix never
+// stands apart; an abbreviation that has several full forms (tr: terrace, trail, track) takes the one
+// the other address has, else the first in code point order. Abbreviations listed as ambiguous (St:
+// street or saint) and single letters stay as written. Similarity is token_sort_ratio of the result.
+// numbers_match tells whether the words with digits agree. The forms are the data package entityforms:
+// libpostal's dictionaries (a line of variants, the first one in full) and GLEIF's ISO 20275 entity
+// legal forms (a local name, its transliteration and abbreviations). Without the data package the
+// operation fails with gear.data_missing.
+//
+// POST /entities/compare
+func (UnimplementedHandler) CompareEntities(ctx context.Context, req *EntityRequest) (r *CompareEntitiesOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CompareStrings implements compareStrings operation.
 //
 // Distance and similarity of pairs of strings by one metric.
