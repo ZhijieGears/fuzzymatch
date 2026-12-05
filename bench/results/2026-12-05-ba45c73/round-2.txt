@@ -1,0 +1,176 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit ba45c73; 2026-12-05T08:25:33Z
+# parts: Levenshtein 距离, Damerau–Levenshtein 与 OSA 距离, Hamming、LCS 与 Indel 距离, Jaro 与 Jaro-Winkler, RapidFuzz 的比率, 按字素簇与预处理后比较, 一对多的匹配, Soundex 与 Refined Soundex, Metaphone 与 Double Metaphone, Kölner Phonetik, NYSIIS、Match Rating 与 Caverphone 2, Daitch–Mokotoff Soundex; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/fuzzymatch/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkStrings/Levenshtein_距离/c0-12          	   15607	       596.8 B/value	        12.99 allocs/value	      1382 cpu-ns/value	      1261 ns/value
+BenchmarkStrings/Levenshtein_距离/c0-12          	   14904	       596.8 B/value	        12.99 allocs/value	      1551 cpu-ns/value	      1421 ns/value
+BenchmarkStrings/Levenshtein_距离/c0-12          	   13842	       596.8 B/value	        12.99 allocs/value	      1487 cpu-ns/value	      1333 ns/value
+BenchmarkStrings/Levenshtein_距离/c0-12          	   15285	       596.8 B/value	        12.99 allocs/value	      1367 cpu-ns/value	      1240 ns/value
+BenchmarkStrings/Levenshtein_距离/c0-12          	   15638	       596.8 B/value	        12.99 allocs/value	      1334 cpu-ns/value	      1205 ns/value
+BenchmarkStrings/Levenshtein_距离/c1-12          	   14083	       563.6 B/value	        13.99 allocs/value	      1489 cpu-ns/value	      1365 ns/value
+BenchmarkStrings/Levenshtein_距离/c1-12          	   14043	       563.6 B/value	        13.99 allocs/value	      1504 cpu-ns/value	      1379 ns/value
+BenchmarkStrings/Levenshtein_距离/c1-12          	   14044	       563.6 B/value	        13.99 allocs/value	      1474 cpu-ns/value	      1349 ns/value
+BenchmarkStrings/Levenshtein_距离/c1-12          	   12841	       563.6 B/value	        13.99 allocs/value	      1607 cpu-ns/value	      1468 ns/value
+BenchmarkStrings/Levenshtein_距离/c1-12          	   13606	       563.6 B/value	        13.99 allocs/value	      1529 cpu-ns/value	      1400 ns/value
+BenchmarkStrings/Levenshtein_距离/c2-12          	    9342	       641.7 B/value	        14.65 allocs/value	      2122 cpu-ns/value	      1974 ns/value
+BenchmarkStrings/Levenshtein_距离/c2-12          	    9474	       641.7 B/value	        14.65 allocs/value	      2134 cpu-ns/value	      1989 ns/value
+BenchmarkStrings/Levenshtein_距离/c2-12          	    9711	       641.7 B/value	        14.65 allocs/value	      2173 cpu-ns/value	      2018 ns/value
+BenchmarkStrings/Levenshtein_距离/c2-12          	    9100	       641.7 B/value	        14.65 allocs/value	      2166 cpu-ns/value	      2012 ns/value
+BenchmarkStrings/Levenshtein_距离/c2-12          	    8229	       641.7 B/value	        14.65 allocs/value	      2200 cpu-ns/value	      2045 ns/value
+BenchmarkStrings/Levenshtein_距离/c3-12          	    7060	       746.8 B/value	        15.40 allocs/value	      3028 cpu-ns/value	      2830 ns/value
+BenchmarkStrings/Levenshtein_距离/c3-12          	    5568	       746.8 B/value	        15.40 allocs/value	      3503 cpu-ns/value	      3361 ns/value
+BenchmarkStrings/Levenshtein_距离/c3-12          	    6235	       746.8 B/value	        15.40 allocs/value	      3082 cpu-ns/value	      2876 ns/value
+BenchmarkStrings/Levenshtein_距离/c3-12          	    6307	       746.8 B/value	        15.40 allocs/value	      3022 cpu-ns/value	      2833 ns/value
+BenchmarkStrings/Levenshtein_距离/c3-12          	    6734	       746.7 B/value	        15.40 allocs/value	      3021 cpu-ns/value	      2826 ns/value
+BenchmarkStrings/Levenshtein_距离/c4-12          	   10407	       737.6 B/value	        15.34 allocs/value	      1975 cpu-ns/value	      1799 ns/value
+BenchmarkStrings/Levenshtein_距离/c4-12          	   10479	       737.6 B/value	        15.34 allocs/value	      2016 cpu-ns/value	      1835 ns/value
+BenchmarkStrings/Levenshtein_距离/c4-12          	    8758	       737.6 B/value	        15.34 allocs/value	      1995 cpu-ns/value	      1814 ns/value
+BenchmarkStrings/Levenshtein_距离/c4-12          	   10000	       737.6 B/value	        15.34 allocs/value	      1972 cpu-ns/value	      1801 ns/value
+BenchmarkStrings/Levenshtein_距离/c4-12          	    9912	       737.6 B/value	        15.34 allocs/value	      2345 cpu-ns/value	      2205 ns/value
+BenchmarkStrings/Damerau–Levenshtein_与_OSA_距离/c0-12              	    2878	      2057 B/value	        13.78 allocs/value	      3407 cpu-ns/value	      2935 ns/value
+BenchmarkStrings/Damerau–Levenshtein_与_OSA_距离/c0-12              	    3483	      2057 B/value	        13.78 allocs/value	      3387 cpu-ns/value	      2934 ns/value
+BenchmarkStrings/Damerau–Levenshtein_与_OSA_距离/c0-12              	    3316	      2057 B/value	        13.78 allocs/value	      3391 cpu-ns/value	      2912 ns/value
+BenchmarkStrings/Damerau–Levenshtein_与_OSA_距离/c0-12              	    3037	      2057 B/value	        13.78 allocs/value	      3320 cpu-ns/value	      2860 ns/value
+BenchmarkStrings/Damerau–Levenshtein_与_OSA_距离/c0-12              	    3099	      2057 B/value	        13.78 allocs/value	      3390 cpu-ns/value	      2934 ns/value
+BenchmarkStrings/Damerau–Levenshtein_与_OSA_距离/c1-12              	    2223	      2948 B/value	        22.21 allocs/value	      4995 cpu-ns/value	      4302 ns/value
+BenchmarkStrings/Damerau–Levenshtein_与_OSA_距离/c1-12              	    2026	      2948 B/value	        22.21 allocs/value	      5138 cpu-ns/value	      4429 ns/value
+BenchmarkStrings/Damerau–Levenshtein_与_OSA_距离/c1-12              	    2038	      2948 B/value	        22.21 allocs/value	      5097 cpu-ns/value	      4397 ns/value
+BenchmarkStrings/Damerau–Levenshtein_与_OSA_距离/c1-12              	    2248	      2948 B/value	        22.21 allocs/value	      5555 cpu-ns/value	      4770 ns/value
+BenchmarkStrings/Damerau–Levenshtein_与_OSA_距离/c1-12              	    1827	      2948 B/value	        22.21 allocs/value	      5467 cpu-ns/value	      4703 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c0-12                    	    5416	       610.7 B/value	        12.98 allocs/value	      1328 cpu-ns/value	      1168 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c0-12                    	    5838	       610.7 B/value	        12.98 allocs/value	      1282 cpu-ns/value	      1126 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c0-12                    	    5908	       610.7 B/value	        12.97 allocs/value	      1299 cpu-ns/value	      1151 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c0-12                    	    5258	       610.7 B/value	        12.98 allocs/value	      1296 cpu-ns/value	      1144 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c0-12                    	    6016	       610.7 B/value	        12.98 allocs/value	      1291 cpu-ns/value	      1139 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c1-12                    	    3021	      3211 B/value	        18.74 allocs/value	      3133 cpu-ns/value	      2216 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c1-12                    	    2839	      3211 B/value	        18.74 allocs/value	      3157 cpu-ns/value	      2241 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c1-12                    	    2776	      3211 B/value	        18.74 allocs/value	      3217 cpu-ns/value	      2263 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c1-12                    	    2448	      3211 B/value	        18.74 allocs/value	      3739 cpu-ns/value	      2810 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c1-12                    	    2535	      3211 B/value	        18.74 allocs/value	      3152 cpu-ns/value	      2221 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c2-12                    	   14935	       185.1 B/value	         4.630 allocs/value	       465.6 cpu-ns/value	       419.2 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c2-12                    	   14119	       185.1 B/value	         4.630 allocs/value	       495.7 cpu-ns/value	       444.7 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c2-12                    	   14284	       185.1 B/value	         4.630 allocs/value	       497.3 cpu-ns/value	       446.5 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c2-12                    	   14881	       185.1 B/value	         4.630 allocs/value	       476.7 cpu-ns/value	       427.9 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c2-12                    	   13843	       185.1 B/value	         4.630 allocs/value	       504.3 cpu-ns/value	       452.9 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c3-12                    	   25650	        79.91 B/value	         2.170 allocs/value	       251.0 cpu-ns/value	       228.7 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c3-12                    	   26878	        79.91 B/value	         2.170 allocs/value	       247.2 cpu-ns/value	       225.7 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c3-12                    	   30133	        79.90 B/value	         2.170 allocs/value	       235.7 cpu-ns/value	       215.1 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c3-12                    	   29166	        79.91 B/value	         2.170 allocs/value	       237.7 cpu-ns/value	       216.6 ns/value
+BenchmarkStrings/Hamming、LCS_与_Indel_距离/c3-12                    	   28815	        79.91 B/value	         2.170 allocs/value	       244.2 cpu-ns/value	       223.3 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c0-12                       	   10000	       500.4 B/value	         9.017 allocs/value	      1054 cpu-ns/value	       930.6 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c0-12                       	    9110	       500.4 B/value	         9.017 allocs/value	      1039 cpu-ns/value	       919.0 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c0-12                       	    9889	       500.4 B/value	         9.017 allocs/value	      1034 cpu-ns/value	       916.3 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c0-12                       	   10000	       500.4 B/value	         9.017 allocs/value	      1046 cpu-ns/value	       922.2 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c0-12                       	    9980	       500.4 B/value	         9.017 allocs/value	      1032 cpu-ns/value	       914.2 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c1-12                       	    8457	       642.7 B/value	        11.09 allocs/value	      1234 cpu-ns/value	      1076 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c1-12                       	    8625	       642.8 B/value	        11.09 allocs/value	      1344 cpu-ns/value	      1184 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c1-12                       	    6823	       642.8 B/value	        11.09 allocs/value	      1516 cpu-ns/value	      1346 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c1-12                       	    8515	       642.7 B/value	        11.09 allocs/value	      1253 cpu-ns/value	      1098 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c1-12                       	    9512	       642.7 B/value	        11.09 allocs/value	      1283 cpu-ns/value	      1117 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c2-12                       	    6927	       653.0 B/value	        12.14 allocs/value	      1522 cpu-ns/value	      1360 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c2-12                       	    5986	       653.0 B/value	        12.14 allocs/value	      1558 cpu-ns/value	      1395 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c2-12                       	    6114	       653.0 B/value	        12.14 allocs/value	      1543 cpu-ns/value	      1389 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c2-12                       	    5798	       653.0 B/value	        12.14 allocs/value	      1530 cpu-ns/value	      1372 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c2-12                       	    6914	       653.0 B/value	        12.14 allocs/value	      1547 cpu-ns/value	      1389 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c3-12                       	    9510	       452.2 B/value	         9.953 allocs/value	      1115 cpu-ns/value	      1002 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c3-12                       	    7872	       452.2 B/value	         9.953 allocs/value	      1127 cpu-ns/value	      1014 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c3-12                       	    9601	       452.2 B/value	         9.953 allocs/value	      1121 cpu-ns/value	      1007 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c3-12                       	   10000	       452.2 B/value	         9.953 allocs/value	      1093 cpu-ns/value	       983.9 ns/value
+BenchmarkStrings/Jaro_与_Jaro-Winkler/c3-12                       	   10000	       452.2 B/value	         9.953 allocs/value	      1106 cpu-ns/value	       997.9 ns/value
+BenchmarkStrings/RapidFuzz_的比率/c0-12                             	     727	      1039 B/value	        18.97 allocs/value	      3157 cpu-ns/value	      2806 ns/value
+BenchmarkStrings/RapidFuzz_的比率/c0-12                             	     735	      1039 B/value	        18.97 allocs/value	      3130 cpu-ns/value	      2758 ns/value
+BenchmarkStrings/RapidFuzz_的比率/c0-12                             	     709	      1039 B/value	        18.97 allocs/value	      3165 cpu-ns/value	      2797 ns/value
+BenchmarkStrings/RapidFuzz_的比率/c0-12                             	     781	      1039 B/value	        18.97 allocs/value	      3155 cpu-ns/value	      2786 ns/value
+BenchmarkStrings/RapidFuzz_的比率/c0-12                             	     792	      1039 B/value	        18.97 allocs/value	      3189 cpu-ns/value	      2812 ns/value
+BenchmarkStrings/RapidFuzz_的比率/c1-12                             	    1504	       440.2 B/value	         8.855 allocs/value	      1400 cpu-ns/value	      1249 ns/value
+BenchmarkStrings/RapidFuzz_的比率/c1-12                             	    1729	       440.2 B/value	         8.855 allocs/value	      1452 cpu-ns/value	      1291 ns/value
+BenchmarkStrings/RapidFuzz_的比率/c1-12                             	    1658	       440.2 B/value	         8.855 allocs/value	      1431 cpu-ns/value	      1276 ns/value
+BenchmarkStrings/RapidFuzz_的比率/c1-12                             	    1644	       440.2 B/value	         8.855 allocs/value	      1406 cpu-ns/value	      1253 ns/value
+BenchmarkStrings/RapidFuzz_的比率/c1-12                             	    1600	       440.2 B/value	         8.855 allocs/value	      1599 cpu-ns/value	      1436 ns/value
+BenchmarkStrings/按字素簇与预处理后比较/c0-12                               	   10000	       822.8 B/value	        16.95 allocs/value	      2230 cpu-ns/value	      2031 ns/value
+BenchmarkStrings/按字素簇与预处理后比较/c0-12                               	   10000	       822.8 B/value	        16.95 allocs/value	      2241 cpu-ns/value	      2043 ns/value
+BenchmarkStrings/按字素簇与预处理后比较/c0-12                               	   10000	       822.8 B/value	        16.95 allocs/value	      2198 cpu-ns/value	      2003 ns/value
+BenchmarkStrings/按字素簇与预处理后比较/c0-12                               	   10000	       822.8 B/value	        16.95 allocs/value	      2211 cpu-ns/value	      2006 ns/value
+BenchmarkStrings/按字素簇与预处理后比较/c0-12                               	   10000	       822.8 B/value	        16.95 allocs/value	      2198 cpu-ns/value	      1982 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                                    	    6256	      4713 B/value	       113.7 allocs/value	      9463 cpu-ns/value	      8288 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                                    	    8035	      4713 B/value	       113.7 allocs/value	     10824 cpu-ns/value	      9446 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                                    	    5920	      4713 B/value	       113.7 allocs/value	     11710 cpu-ns/value	     10461 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                                    	    6228	      4713 B/value	       113.7 allocs/value	      9707 cpu-ns/value	      8349 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                                    	    6498	      4713 B/value	       113.7 allocs/value	      9308 cpu-ns/value	      8156 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c0-12                 	   25004	       132.6 B/value	         6.683 allocs/value	       378.1 cpu-ns/value	       345.1 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c0-12                 	   24567	       132.6 B/value	         6.683 allocs/value	       380.1 cpu-ns/value	       346.4 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c0-12                 	   24560	       132.6 B/value	         6.683 allocs/value	       377.2 cpu-ns/value	       344.0 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c0-12                 	   24169	       132.6 B/value	         6.683 allocs/value	       379.7 cpu-ns/value	       346.3 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c0-12                 	   23184	       132.6 B/value	         6.683 allocs/value	       414.4 cpu-ns/value	       378.1 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c1-12                 	   25376	        84.85 B/value	         7.310 allocs/value	       356.2 cpu-ns/value	       333.2 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c1-12                 	   26148	        84.85 B/value	         7.310 allocs/value	       343.4 cpu-ns/value	       320.2 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c1-12                 	   26036	        84.85 B/value	         7.310 allocs/value	       345.7 cpu-ns/value	       322.8 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c1-12                 	   26397	        84.85 B/value	         7.310 allocs/value	       343.6 cpu-ns/value	       320.6 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c1-12                 	   25952	        84.85 B/value	         7.310 allocs/value	       348.7 cpu-ns/value	       326.3 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c2-12                 	   28612	        79.55 B/value	         5.965 allocs/value	       311.1 cpu-ns/value	       291.1 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c2-12                 	   29215	        79.55 B/value	         5.965 allocs/value	       309.6 cpu-ns/value	       289.1 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c2-12                 	   28377	        79.55 B/value	         5.965 allocs/value	       312.0 cpu-ns/value	       290.4 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c2-12                 	   28826	        79.55 B/value	         5.965 allocs/value	       311.8 cpu-ns/value	       290.7 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c2-12                 	   28387	        79.55 B/value	         5.965 allocs/value	       311.3 cpu-ns/value	       290.3 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c3-12                 	   35928	        68.78 B/value	         4.747 allocs/value	       250.1 cpu-ns/value	       232.6 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c3-12                 	   36220	        68.78 B/value	         4.747 allocs/value	       249.0 cpu-ns/value	       230.7 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c3-12                 	   35715	        68.78 B/value	         4.747 allocs/value	       251.8 cpu-ns/value	       233.5 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c3-12                 	   36541	        68.78 B/value	         4.747 allocs/value	       251.4 cpu-ns/value	       233.7 ns/value
+BenchmarkStrings/Soundex_与_Refined_Soundex/c3-12                 	   35220	        68.78 B/value	         4.747 allocs/value	       256.3 cpu-ns/value	       238.1 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c0-12              	    8516	       138.8 B/value	         8.786 allocs/value	       564.8 cpu-ns/value	       526.0 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c0-12              	    8160	       138.8 B/value	         8.786 allocs/value	       569.1 cpu-ns/value	       528.9 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c0-12              	    8212	       138.8 B/value	         8.786 allocs/value	       563.5 cpu-ns/value	       523.7 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c0-12              	    7605	       138.8 B/value	         8.786 allocs/value	       574.9 cpu-ns/value	       535.2 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c0-12              	    8330	       138.8 B/value	         8.786 allocs/value	       679.9 cpu-ns/value	       636.3 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c1-12              	   13492	        80.65 B/value	         7.619 allocs/value	       365.3 cpu-ns/value	       342.3 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c1-12              	   13597	        80.65 B/value	         7.619 allocs/value	       364.4 cpu-ns/value	       341.1 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c1-12              	   13848	        80.65 B/value	         7.619 allocs/value	       360.7 cpu-ns/value	       337.8 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c1-12              	   13893	        80.65 B/value	         7.619 allocs/value	       359.6 cpu-ns/value	       336.2 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c1-12              	   13066	        80.65 B/value	         7.619 allocs/value	       384.5 cpu-ns/value	       359.9 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c2-12              	   15547	        66.79 B/value	         4.868 allocs/value	       312.6 cpu-ns/value	       292.5 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c2-12              	   17072	        66.79 B/value	         4.868 allocs/value	       294.2 cpu-ns/value	       275.2 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c2-12              	   16842	        66.79 B/value	         4.868 allocs/value	       298.4 cpu-ns/value	       279.5 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c2-12              	   17114	        66.79 B/value	         4.868 allocs/value	       297.2 cpu-ns/value	       277.4 ns/value
+BenchmarkStrings/Metaphone_与_Double_Metaphone/c2-12              	   16676	        66.79 B/value	         4.868 allocs/value	       300.2 cpu-ns/value	       281.0 ns/value
+BenchmarkStrings/Kölner_Phonetik/c0-12                           	   27651	       148.5 B/value	         7.842 allocs/value	       523.1 cpu-ns/value	       483.1 ns/value
+BenchmarkStrings/Kölner_Phonetik/c0-12                           	   25825	       148.5 B/value	         7.842 allocs/value	       509.2 cpu-ns/value	       470.8 ns/value
+BenchmarkStrings/Kölner_Phonetik/c0-12                           	   27825	       148.5 B/value	         7.842 allocs/value	       499.5 cpu-ns/value	       461.1 ns/value
+BenchmarkStrings/Kölner_Phonetik/c0-12                           	   27655	       148.5 B/value	         7.842 allocs/value	       496.5 cpu-ns/value	       458.6 ns/value
+BenchmarkStrings/Kölner_Phonetik/c0-12                           	   27139	       148.5 B/value	         7.842 allocs/value	       542.4 cpu-ns/value	       508.6 ns/value
+BenchmarkStrings/Kölner_Phonetik/c1-12                           	   14984	       446.8 B/value	         9.918 allocs/value	       967.8 cpu-ns/value	       856.8 ns/value
+BenchmarkStrings/Kölner_Phonetik/c1-12                           	   14890	       446.8 B/value	         9.918 allocs/value	       990.0 cpu-ns/value	       874.6 ns/value
+BenchmarkStrings/Kölner_Phonetik/c1-12                           	   14044	       447.1 B/value	         9.918 allocs/value	      1033 cpu-ns/value	       897.8 ns/value
+BenchmarkStrings/Kölner_Phonetik/c1-12                           	   13992	       447.1 B/value	         9.918 allocs/value	      1032 cpu-ns/value	       896.9 ns/value
+BenchmarkStrings/Kölner_Phonetik/c1-12                           	   14906	       446.5 B/value	         9.917 allocs/value	       964.4 cpu-ns/value	       854.8 ns/value
+BenchmarkStrings/Kölner_Phonetik/c2-12                           	    2378	     14706 B/value	        41.86 allocs/value	      9528 cpu-ns/value	      5056 ns/value
+BenchmarkStrings/Kölner_Phonetik/c2-12                           	    2446	     14707 B/value	        41.86 allocs/value	      9617 cpu-ns/value	      5107 ns/value
+BenchmarkStrings/Kölner_Phonetik/c2-12                           	    2539	     14708 B/value	        41.86 allocs/value	      9582 cpu-ns/value	      5103 ns/value
+BenchmarkStrings/Kölner_Phonetik/c2-12                           	    2467	     14701 B/value	        41.86 allocs/value	      9517 cpu-ns/value	      5014 ns/value
+BenchmarkStrings/Kölner_Phonetik/c2-12                           	    2390	     14701 B/value	        41.86 allocs/value	      9522 cpu-ns/value	      5031 ns/value
+BenchmarkStrings/NYSIIS、Match_Rating_与_Caverphone_2/c0-12        	    4026	       162.4 B/value	         9.800 allocs/value	       952.6 cpu-ns/value	       899.9 ns/value
+BenchmarkStrings/NYSIIS、Match_Rating_与_Caverphone_2/c0-12        	    3523	       162.4 B/value	         9.800 allocs/value	       941.1 cpu-ns/value	       888.7 ns/value
+BenchmarkStrings/NYSIIS、Match_Rating_与_Caverphone_2/c0-12        	    4207	       162.4 B/value	         9.800 allocs/value	       926.4 cpu-ns/value	       874.7 ns/value
+BenchmarkStrings/NYSIIS、Match_Rating_与_Caverphone_2/c0-12        	    4209	       162.4 B/value	         9.800 allocs/value	       930.3 cpu-ns/value	       876.8 ns/value
+BenchmarkStrings/NYSIIS、Match_Rating_与_Caverphone_2/c0-12        	    3502	       162.4 B/value	         9.800 allocs/value	       942.6 cpu-ns/value	       888.9 ns/value
+BenchmarkStrings/Daitch–Mokotoff_Soundex/c0-12                   	   15234	       390.0 B/value	        10.53 allocs/value	      1141 cpu-ns/value	      1030 ns/value
+BenchmarkStrings/Daitch–Mokotoff_Soundex/c0-12                   	   15320	       390.0 B/value	        10.53 allocs/value	      1112 cpu-ns/value	      1001 ns/value
+BenchmarkStrings/Daitch–Mokotoff_Soundex/c0-12                   	   14958	       390.1 B/value	        10.53 allocs/value	      1116 cpu-ns/value	      1006 ns/value
+BenchmarkStrings/Daitch–Mokotoff_Soundex/c0-12                   	   15552	       390.0 B/value	        10.53 allocs/value	      1106 cpu-ns/value	       999.8 ns/value
+BenchmarkStrings/Daitch–Mokotoff_Soundex/c0-12                   	   15271	       390.0 B/value	        10.53 allocs/value	      1126 cpu-ns/value	      1012 ns/value
+PASS
+ok  	github.com/ZhijieGears/fuzzymatch/bench/compare	183.964s
+footprint baseline heap_bytes 620040
+footprint own heap_bytes 687608
+footprint agnivade-levenshtein heap_bytes 625888
+footprint go-edlib heap_bytes 654432
+footprint strutil heap_bytes 637264
+footprint smetrics heap_bytes 631464
+footprint fuzmatch heap_bytes 643400
+footprint dotcypress-phonetics heap_bytes 631240
+footprint tilotech-phonetics heap_bytes 680264
+footprint regis24-phonetics heap_bytes 694968
+# other programs used 1.13 cores during the round (limit 12.00)
