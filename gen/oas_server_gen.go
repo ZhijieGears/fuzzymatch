@@ -2,8 +2,29 @@
 
 package gen
 
+import (
+	"context"
+)
+
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// CompareStrings implements compareStrings operation.
+	//
+	// Distance and similarity of pairs of strings by one metric.
+	//
+	// POST /strings/compare
+	CompareStrings(ctx context.Context, req *CompareRequest) (*CompareStringsOK, error)
+	// MatchStrings implements matchStrings operation.
+	//
+	// Scores every choice against each query with the metric's similarity and returns those at or above
+	// cutoff, the most similar first; equal similarities keep the order of the choices.
+	//
+	// POST /strings/match
+	MatchStrings(ctx context.Context, req *MatchRequest) (*MatchStringsOK, error)
+	// NewError creates *ProblemStatusCode from error returned by handler.
+	//
+	// Used for common default response.
+	NewError(ctx context.Context, err error) *ProblemStatusCode
 }
 
 // Server implements http server based on OpenAPI v3 specification and

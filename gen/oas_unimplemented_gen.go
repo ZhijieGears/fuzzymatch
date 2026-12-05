@@ -2,5 +2,40 @@
 
 package gen
 
+import (
+	"context"
+
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // UnimplementedHandler is no-op Handler which returns http.ErrNotImplemented.
 type UnimplementedHandler struct{}
+
+var _ Handler = UnimplementedHandler{}
+
+// CompareStrings implements compareStrings operation.
+//
+// Distance and similarity of pairs of strings by one metric.
+//
+// POST /strings/compare
+func (UnimplementedHandler) CompareStrings(ctx context.Context, req *CompareRequest) (r *CompareStringsOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// MatchStrings implements matchStrings operation.
+//
+// Scores every choice against each query with the metric's similarity and returns those at or above
+// cutoff, the most similar first; equal similarities keep the order of the choices.
+//
+// POST /strings/match
+func (UnimplementedHandler) MatchStrings(ctx context.Context, req *MatchRequest) (r *MatchStringsOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *ProblemStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *ProblemStatusCode) {
+	r = new(ProblemStatusCode)
+	return r
+}

@@ -1,66 +1,205 @@
 package fuzzymatch
 
 import (
-	"errors"
+	"bytes"
+	"encoding/json"
 	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 )
 
-func operations(t *testing.T) []string {
+func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join("contract", "openapi.yaml"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	var out []string
-	for _, line := range strings.Split(string(b), "\n") {
-		if id, ok := strings.CutPrefix(strings.TrimSpace(line), "operationId: "); ok {
-			out = append(out, id)
-		}
-	}
-	return out
-}
-
-func TestManifestListsEveryOperation(t *testing.T) {
-	if !strings.Contains(string(Manifest), "name: fuzzymatch\n") {
-		t.Fatalf("manifest: %s", Manifest)
-	}
-	for _, op := range operations(t) {
-		if !strings.Contains(string(Manifest), "  "+op+":") {
-			t.Errorf("gear.yaml does not list %s", op)
-		}
-	}
-}
-
-func TestServes(t *testing.T) {
 	h, err := Handler(New())
-	if len(operations(t)) == 0 {
-		if !errors.Is(err, ErrNoOperations) {
-			t.Fatalf("a contract without operations: err = %v", err)
-		}
-		return
-	}
 	if err != nil {
 		t.Fatal(err)
 	}
 	s := httptest.NewServer(gearkit.Mux(gearkit.Gear{Name: "fuzzymatch", Version: "test", Manifest: Manifest, Handler: h},
 		false, slog.New(slog.NewJSONHandler(io.Discard, nil))))
 	t.Cleanup(s.Close)
-	resp, err := http.Post(s.URL+"/nope", "application/json", strings.NewReader("{}"))
+	return s
+}
+
+func paths(t *testing.T) map[string]string {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("contract", "openapi.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := map[string]string{}
+	path := ""
+	for _, line := range strings.Split(string(b), "\n") {
+		if strings.HasPrefix(line, "  /") && strings.HasSuffix(line, ":") {
+			path = strings.TrimSuffix(strings.TrimSpace(line), ":")
+		} else if id, ok := strings.CutPrefix(strings.TrimSpace(line), "operationId: "); ok {
+			out[id] = path
+		}
+	}
+	return out
+}
+
+var batch = map[string]struct {
+	field string
+	item  []string
+}{
+	"compareStrings": {"pairs", []string{"a", "b"}},
+	"matchStrings":   {"queries", []string{"query"}},
+}
+
+func item(c map[string]any, keys []string) any {
+	if len(keys) == 1 {
+		return c[keys[0]]
+	}
+	m := map[string]any{}
+	for _, k := range keys {
+		m[k] = c[k]
+	}
+	return m
+}
+
+func results(c map[string]any, keys []string) map[string]any {
+	r := map[string]any{}
+	for k, v := range c {
+		if k != "params" && !strings.Contains(" "+strings.Join(keys, " ")+" ", " "+k+" ") {
+			r[k] = v
+		}
+	}
+	return r
+}
+
+func post(t *testing.T, url string, body any) (int, string, []byte) {
+	t.Helper()
+	b, _ := json.Marshal(body)
+	resp, err := http.Post(url, "application/json", bytes.NewReader(b))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	out, _ := io.ReadAll(resp.Body)
+	return resp.StatusCode, resp.Header.Get("Content-Type"), out
+}
+
+func TestManifestListsEveryOperation(t *testing.T) {
+	if !strings.Contains(string(Manifest), "name: fuzzymatch\n") {
+		t.Fatalf("manifest: %s", Manifest)
+	}
+	for op := range paths(t) {
+		if !strings.Contains(string(Manifest), "  "+op+":") {
+			t.Errorf("gear.yaml does not list %s", op)
+		}
+	}
+}
+
+func TestCasesOverHTTP(t *testing.T) {
+	s := testServer(t)
+	paths := paths(t)
+	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
+	if len(files) != len(paths) {
+		t.Fatalf("%d case files for %d operations", len(files), len(paths))
+	}
+	for _, path := range files {
+		raw, _ := os.ReadFile(path)
+		var f struct {
+			Operation string           `json:"operation"`
+			Cases     []map[string]any `json:"cases"`
+		}
+		if err := json.Unmarshal(raw, &f); err != nil {
+			t.Fatal(err)
+		}
+		in, ok := batch[f.Operation]
+		if !ok {
+			t.Fatalf("%s: no batch field for %s", path, f.Operation)
+		}
+		batches := map[string][]map[string]any{}
+		var order []string
+		for _, c := range f.Cases {
+			key, _ := json.Marshal(c["params"])
+			if _, ok := batches[string(key)]; !ok {
+				order = append(order, string(key))
+			}
+			batches[string(key)] = append(batches[string(key)], c)
+		}
+		for _, key := range order {
+			cases := batches[key]
+			req := map[string]any{}
+			if p, ok := cases[0]["params"].(map[string]any); ok {
+				for k, v := range p {
+					req[k] = v
+				}
+			}
+			items := []any{}
+			for _, c := range cases {
+				items = append(items, item(c, in.item))
+			}
+			req[in.field] = items
+			code, _, body := post(t, s.URL+paths[f.Operation], req)
+			if code != 200 {
+				t.Fatalf("%s: status %d %s", f.Operation, code, body)
+			}
+			var got struct{ Results []map[string]any }
+			if err := json.Unmarshal(body, &got); err != nil {
+				t.Fatal(err)
+			}
+			for i, c := range cases {
+				if want := results(c, in.item); !reflect.DeepEqual(got.Results[i], want) {
+					t.Errorf("%s %v %v:\n got  %v\n want %v", f.Operation, item(c, in.item), c["params"], got.Results[i], want)
+				}
+			}
+		}
+	}
+}
+
+func TestRejectedRequests(t *testing.T) {
+	s := testServer(t)
+	pair := map[string]string{"a": "x", "b": "y"}
+	cases := []struct {
+		name, path string
+		body       any
+	}{
+		{"no pairs", "/strings/compare", map[string]any{"metric": "ratio"}},
+		{"empty batch", "/strings/compare", map[string]any{"metric": "ratio", "pairs": []any{}}},
+		{"too many pairs", "/strings/compare", map[string]any{"metric": "ratio", "pairs": make([]map[string]string, 1001)}},
+		{"string too long", "/strings/compare", map[string]any{"metric": "ratio", "pairs": []any{map[string]string{"a": strings.Repeat("字", 257), "b": ""}}}},
+		{"no metric", "/strings/compare", map[string]any{"pairs": []any{pair}}},
+		{"unknown metric", "/strings/compare", map[string]any{"metric": "cosine", "pairs": []any{pair}}},
+		{"unknown unit", "/strings/compare", map[string]any{"metric": "ratio", "unit": "byte", "pairs": []any{pair}}},
+		{"no choices", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}}},
+		{"too many choices", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": make([]string, 10001)}},
+		{"limit 0", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": []string{"y"}, "limit": 0}},
+		{"cutoff above 1", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": []string{"y"}, "cutoff": 1.5}},
+		{"not json", "/strings/compare", "{"},
+	}
+	for _, c := range cases {
+		code, ct, body := post(t, s.URL+c.path, c.body)
+		var p map[string]any
+		_ = json.Unmarshal(body, &p)
+		if code != 400 || ct != "application/problem+json" || p["code"] != gearkit.CodeInvalidRequest || p["retryable"] != false {
+			t.Errorf("%s: %d %s %s", c.name, code, ct, body)
+		}
+	}
+	code, _, body := post(t, s.URL+"/nope", map[string]any{})
+	if code != 404 || !strings.Contains(string(body), gearkit.CodeNotFound) {
+		t.Errorf("unknown path: %d %s", code, body)
+	}
+}
+
+func TestManifest(t *testing.T) {
+	s := testServer(t)
+	resp, err := http.Get(s.URL + "/manifest")
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer func() { _ = resp.Body.Close() }()
 	b, _ := io.ReadAll(resp.Body)
-	if resp.StatusCode != http.StatusNotFound || !strings.Contains(string(b), gearkit.CodeNotFound) {
-		t.Errorf("unknown path: %d %s", resp.StatusCode, b)
+	if !bytes.Equal(b, Manifest) {
+		t.Fatalf("manifest: %s", b)
 	}
 }

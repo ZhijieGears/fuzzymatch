@@ -1,0 +1,9473 @@
+{
+ "operation": "compareStrings",
+ "note": "Expected values from RapidFuzz 3.14.7 (rapidfuzz.distance, and the pure-Python rapidfuzz.fuzz_py divided by 100, rounded to 6 places). Pairs: the testdata CSVs of jellyfish v1.3.0 (levenshtein, damerau_levenshtein, hamming, jaro_distance, jaro_winkler; https://github.com/jamesturk/jellyfish/tree/v1.3.0/testdata), the examples of RapidFuzz's tests/test_fuzz.py and tests/distance/ (https://github.com/rapidfuzz/RapidFuzz/tree/v3.14.7/tests), and own pairs in CJK, Hangul, Greek, Cyrillic, with combining marks and flags. grapheme: RapidFuzz on the lists of extended grapheme clusters that the regex module's \\X gives. preprocess default: RapidFuzz's utils.default_process. fuzz_py rather than the C++ fuzz: the C++ scorers do not split tokens at U+0085 and U+00A0 (jellyfish's 'Hello,Â\\u00a0world!'), and for needles over 64 symbols try only some alignments of partial_ratio.",
+ "cases": [
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "",
+   "b": "",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "abc",
+   "b": "",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "",
+   "b": "abc",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "bc",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "distance": 3,
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "distance": 3,
+   "similarity": 0.625
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "fuor",
+   "b": "four",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "distance": 17,
+   "similarity": 0.15
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "distance": 3,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "distance": 3,
+   "similarity": 0.25
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "distance": 2,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "abc",
+   "b": "abc",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "acc",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "distance": 11,
+   "similarity": 0.214286
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "distance": 4,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "distance": 2,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "distance": 2,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "distance": 26,
+   "similarity": 0.133333
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "William",
+   "b": "Williams",
+   "distance": 1,
+   "similarity": 0.875
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "",
+   "b": "foo",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "a",
+   "b": "a",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "distance": 1,
+   "similarity": 0.941176
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "@",
+   "b": "@@",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "0",
+   "b": "0@",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "a",
+   "b": "ab",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "distance": 2,
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "distance": 1,
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "distance": 2,
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "distance": 14,
+   "similarity": 0.481481
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "distance": 24,
+   "similarity": 0.225806
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "js",
+   "b": "vue js",
+   "distance": 4,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "distance": 14,
+   "similarity": 0.391304
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "distance": 6,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "distance": 2,
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "distance": 10,
+   "similarity": 0.090909
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "distance": 35,
+   "similarity": 0.125
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "CA",
+   "b": "AC",
+   "distance": 2,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "distance": 4,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "distance": 4,
+   "similarity": 0.969697
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "distance": 1,
+   "similarity": 0.984615
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "distance": 3,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "distance": 4,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "distance": 2,
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "distance": 5,
+   "similarity": 0.583333
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "café",
+   "b": "café",
+   "distance": 2,
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "distance": 2,
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "distance": 1,
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "levenshtein"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "distance": 3,
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "",
+   "b": "",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "abc",
+   "b": "",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "",
+   "b": "abc",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "bc",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "distance": 3,
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "distance": 3,
+   "similarity": 0.625
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "fuor",
+   "b": "four",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "distance": 17,
+   "similarity": 0.15
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "distance": 2,
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "distance": 2,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "abc",
+   "b": "abc",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "acc",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "distance": 11,
+   "similarity": 0.214286
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "distance": 4,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "distance": 2,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "distance": 26,
+   "similarity": 0.133333
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "William",
+   "b": "Williams",
+   "distance": 1,
+   "similarity": 0.875
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "",
+   "b": "foo",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "a",
+   "b": "a",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "distance": 1,
+   "similarity": 0.941176
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "@",
+   "b": "@@",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "0",
+   "b": "0@",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "a",
+   "b": "ab",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "distance": 2,
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "distance": 1,
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "distance": 2,
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "distance": 14,
+   "similarity": 0.481481
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "distance": 24,
+   "similarity": 0.225806
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "js",
+   "b": "vue js",
+   "distance": 4,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "distance": 14,
+   "similarity": 0.391304
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "distance": 6,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "distance": 2,
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "distance": 10,
+   "similarity": 0.090909
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "distance": 35,
+   "similarity": 0.125
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "distance": 2,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "CA",
+   "b": "AC",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "distance": 4,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "distance": 3,
+   "similarity": 0.977273
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "distance": 1,
+   "similarity": 0.984615
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "distance": 3,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "distance": 4,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "distance": 2,
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "distance": 5,
+   "similarity": 0.583333
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "café",
+   "b": "café",
+   "distance": 2,
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "distance": 2,
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "distance": 1,
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "damerau_levenshtein"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "distance": 3,
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "",
+   "b": "",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "abc",
+   "b": "",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "",
+   "b": "abc",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "bc",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "distance": 3,
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "distance": 3,
+   "similarity": 0.625
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "fuor",
+   "b": "four",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "distance": 17,
+   "similarity": 0.15
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "distance": 2,
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "distance": 2,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "abc",
+   "b": "abc",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "acc",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "distance": 11,
+   "similarity": 0.214286
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "distance": 4,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "distance": 2,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "distance": 26,
+   "similarity": 0.133333
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "William",
+   "b": "Williams",
+   "distance": 1,
+   "similarity": 0.875
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "",
+   "b": "foo",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "a",
+   "b": "a",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "distance": 1,
+   "similarity": 0.941176
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "@",
+   "b": "@@",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "0",
+   "b": "0@",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "a",
+   "b": "ab",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "distance": 2,
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "distance": 1,
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "distance": 2,
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "distance": 14,
+   "similarity": 0.481481
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "distance": 24,
+   "similarity": 0.225806
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "js",
+   "b": "vue js",
+   "distance": 4,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "distance": 14,
+   "similarity": 0.391304
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "distance": 6,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "distance": 2,
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "distance": 10,
+   "similarity": 0.090909
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "distance": 35,
+   "similarity": 0.125
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "CA",
+   "b": "AC",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "distance": 4,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "distance": 3,
+   "similarity": 0.977273
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "distance": 1,
+   "similarity": 0.984615
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "distance": 3,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "distance": 4,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "distance": 2,
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "distance": 5,
+   "similarity": 0.583333
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "café",
+   "b": "café",
+   "distance": 2,
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "distance": 2,
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "distance": 1,
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "osa"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "distance": 3,
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "",
+   "b": "",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "abc",
+   "b": "",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "",
+   "b": "abc",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "bc",
+   "b": "abc",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "distance": 3,
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "distance": 7,
+   "similarity": 0.125
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "fuor",
+   "b": "four",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "distance": 3,
+   "similarity": 0.25
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "distance": 17,
+   "similarity": 0.15
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "distance": 4,
+   "similarity": 0.555556
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "distance": 4,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "distance": 8,
+   "similarity": 0.428571
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "abc",
+   "b": "abc",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "acc",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "distance": 13,
+   "similarity": 0.071429
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "distance": 6,
+   "similarity": 0.25
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "distance": 2,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "distance": 4,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "distance": 29,
+   "similarity": 0.033333
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "William",
+   "b": "Williams",
+   "distance": 1,
+   "similarity": 0.875
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "",
+   "b": "foo",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "a",
+   "b": "a",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "distance": 1,
+   "similarity": 0.941176
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "@",
+   "b": "@@",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "0",
+   "b": "0@",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "a",
+   "b": "ab",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "distance": 2,
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "distance": 1,
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "distance": 2,
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "distance": 25,
+   "similarity": 0.074074
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "distance": 30,
+   "similarity": 0.032258
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "js",
+   "b": "vue js",
+   "distance": 6,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "distance": 23,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "distance": 8,
+   "similarity": 0.111111
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "distance": 2,
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "distance": 11,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "distance": 35,
+   "similarity": 0.125
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "CA",
+   "b": "AC",
+   "distance": 2,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "distance": 4,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "distance": 4,
+   "similarity": 0.969697
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "distance": 1,
+   "similarity": 0.984615
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "distance": 3,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "distance": 3,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "distance": 9,
+   "similarity": 0.25
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "distance": 3,
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "distance": 8,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "café",
+   "b": "café",
+   "distance": 2,
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "distance": 5,
+   "similarity": 0.285714
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "distance": 1,
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "hamming"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "distance": 3,
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "",
+   "b": "",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "abc",
+   "b": "",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "",
+   "b": "abc",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "bc",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "distance": 3,
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "distance": 3,
+   "similarity": 0.625
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "fuor",
+   "b": "four",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "distance": 14,
+   "similarity": 0.3
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "distance": 2,
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "distance": 2,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "abc",
+   "b": "abc",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "acc",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "distance": 10,
+   "similarity": 0.285714
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "distance": 4,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "distance": 2,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "distance": 21,
+   "similarity": 0.3
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "William",
+   "b": "Williams",
+   "distance": 1,
+   "similarity": 0.875
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "",
+   "b": "foo",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "a",
+   "b": "a",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "distance": 1,
+   "similarity": 0.941176
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "@",
+   "b": "@@",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "0",
+   "b": "0@",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "a",
+   "b": "ab",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "distance": 2,
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "distance": 1,
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "distance": 2,
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "distance": 14,
+   "similarity": 0.481481
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "distance": 17,
+   "similarity": 0.451613
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "js",
+   "b": "vue js",
+   "distance": 4,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "distance": 14,
+   "similarity": 0.391304
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "distance": 6,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "distance": 2,
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "distance": 10,
+   "similarity": 0.090909
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "distance": 35,
+   "similarity": 0.125
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "distance": 2,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "CA",
+   "b": "AC",
+   "distance": 1,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "distance": 4,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "distance": 3,
+   "similarity": 0.977273
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "distance": 1,
+   "similarity": 0.984615
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "distance": 3,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "distance": 4,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "distance": 2,
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "distance": 1,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "distance": 3,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "café",
+   "b": "café",
+   "distance": 2,
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "distance": 2,
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "distance": 1,
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "lcs"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "distance": 3,
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "",
+   "b": "",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "abc",
+   "b": "",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "",
+   "b": "abc",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "bc",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "distance": 5,
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "distance": 4,
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "fuor",
+   "b": "four",
+   "distance": 2,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "distance": 3,
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "distance": 24,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "distance": 4,
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "distance": 4,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "distance": 3,
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "abc",
+   "b": "abc",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "acc",
+   "b": "abc",
+   "distance": 2,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "distance": 1,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "distance": 13,
+   "similarity": 0.380952
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "distance": 5,
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "distance": 2,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "distance": 3,
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "distance": 33,
+   "similarity": 0.352941
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "William",
+   "b": "Williams",
+   "distance": 1,
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "",
+   "b": "foo",
+   "distance": 3,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "a",
+   "b": "a",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "distance": 6,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "distance": 1,
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "distance": 2,
+   "similarity": 0.941176
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "distance": 2,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "@",
+   "b": "@@",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "0",
+   "b": "0@",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "a",
+   "b": "ab",
+   "distance": 1,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "distance": 1,
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "distance": 1,
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "distance": 3,
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "distance": 2,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "distance": 1,
+   "similarity": 0.965517
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "distance": 4,
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "distance": 14,
+   "similarity": 0.65
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "distance": 34,
+   "similarity": 0.451613
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "js",
+   "b": "vue js",
+   "distance": 4,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "distance": 18,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "distance": 7,
+   "similarity": 0.461538
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "distance": 4,
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "distance": 10,
+   "similarity": 0.166667
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "distance": 35,
+   "similarity": 0.222222
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "distance": 3,
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "CA",
+   "b": "AC",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "distance": 8,
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "distance": 6,
+   "similarity": 0.977273
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "distance": 1,
+   "similarity": 0.992248
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "distance": 3,
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "distance": 2,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "distance": 1,
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "distance": 4,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "distance": 2,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "distance": 2,
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "distance": 5,
+   "similarity": 0.782609
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "café",
+   "b": "café",
+   "distance": 3,
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "distance": 3,
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "distance": 2,
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "distance": 2,
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "indel"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "distance": 4,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.746032
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.752778
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.916667
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.805556
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.608333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.925926
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 0.92674
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 0.916667
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 0.916667
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.436508
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.766667
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.944444
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.822222
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.518254
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 0.958333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.960784
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 0.952381
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 0.952381
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.849206
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 0.977778
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 0.984848
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 0.564103
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 0.697522
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 0.653593
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 0.694444
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 0.878788
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 0.69697
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 0.708333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.987335
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 0.994872
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 0.916667
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.944444
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.688889
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.822222
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 0.881313
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.783333
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.78254
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.925926
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.866667
+  },
+  {
+   "params": {
+    "metric": "jaro"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.688889
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.746032
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.7775
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.925
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.825
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.608333
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.955556
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 0.956044
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 0.941667
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 0.941667
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.436508
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.813333
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.961111
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.84
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.518254
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 0.975
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 0.96
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.976471
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.822222
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 0.85
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 0.85
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 0.85
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 0.971429
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 0.971429
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.879365
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.883333
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 0.986667
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 0.984848
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 0.564103
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 0.697522
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 0.653593
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 0.694444
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 0.878788
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 0.69697
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 0.825
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.987335
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 0.996923
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 0.95
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.883333
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.961111
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.922222
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.688889
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.875556
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 0.928788
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.848333
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.804286
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.92
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.688889
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.380952
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.352941
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.941176
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 0.965517
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 0.65
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 0.451613
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 0.461538
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 0.166667
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 0.222222
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.977273
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 0.992248
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 0.782609
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "ratio"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.444444
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.823529
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 0.846154
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.432432
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.941176
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 0.930233
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 0.622222
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.980989
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 0.9
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "partial_ratio"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.342857
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 0.962963
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.47619
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.352941
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.529412
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 0.965517
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 0.65
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 0.461538
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 0.181818
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 0.222222
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.977273
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 0.992248
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 0.956522
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.342857
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 0.962963
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.47619
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.352941
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.529412
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 0.965517
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 0.222222
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.977273
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 0.992248
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 0.956522
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.342857
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 0.962963
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.47619
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.352941
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.529412
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 0.965517
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 0.222222
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.977273
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 0.992248
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 0.956522
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "token_ratio"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.375
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.823529
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.428571
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.692308
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 0.928571
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 0.869565
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.980989
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.941176
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "partial_token_sort_ratio"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.375
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.823529
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.428571
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.692308
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.980989
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "partial_token_set_ratio"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.375
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.823529
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.428571
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.692308
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.980989
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "partial_token_ratio"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "abc",
+   "b": "",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "",
+   "b": "abc",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "bc",
+   "b": "abc",
+   "similarity": 0.9
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "kitten",
+   "b": "sitting",
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "Saturday",
+   "b": "Sunday",
+   "similarity": 0.714286
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "fuor",
+   "b": "four",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "abcd",
+   "b": "acb",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "cape sand recycling ",
+   "b": "edith ann graham",
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "jellyifhs",
+   "b": "jellyfish",
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "ifhs",
+   "b": "fish",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "Hello, world!",
+   "b": "Hello,Â world!",
+   "similarity": 0.914815
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "abc",
+   "b": "abc",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "acc",
+   "b": "abc",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "abcd",
+   "b": "abc",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "abc",
+   "b": "abcd",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "testing",
+   "b": "this is a test",
+   "similarity": 0.654545
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "dixon",
+   "b": "dicksonx",
+   "similarity": 0.615385
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "martha",
+   "b": "marhta",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "dwayne",
+   "b": "duane",
+   "similarity": 0.727273
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "0ð00",
+   "b": "0ð00",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "Sint-Pietersplein 6, 9000 Gent",
+   "b": "Test 10, 1010 Brussel",
+   "similarity": 0.352941
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "William",
+   "b": "Williams",
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "",
+   "b": "foo",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "a",
+   "b": "a",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "abc",
+   "b": "xyz",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "aaaa",
+   "b": "aaaaa",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "orangutan-kumquat",
+   "b": "orangutan kumquat",
+   "similarity": 0.941176
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "jaz",
+   "b": "jal",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "@",
+   "b": "@@",
+   "similarity": 0.9
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "0",
+   "b": "0@",
+   "similarity": 0.9
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "a",
+   "b": "ab",
+   "similarity": 0.9
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "012345",
+   "b": "0123456",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "012abc",
+   "b": "012abcd",
+   "similarity": 0.923077
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "012abc",
+   "b": "013abcd",
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "a1bc",
+   "b": "a1be",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "this is a test",
+   "b": "this is a test!",
+   "similarity": 0.965517
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "fuzzy wuzzy was a bear",
+   "b": "wuzzy fuzzy was a bear",
+   "similarity": 0.95
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "new york mets",
+   "b": "the wonderful new york mets",
+   "similarity": 0.9
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "new york mets vs atlanta braves",
+   "b": "atlanta braves vs new york mets",
+   "similarity": 0.95
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "js",
+   "b": "vue js",
+   "similarity": 0.9
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "physics 2 vid",
+   "b": "study physics physics 2",
+   "similarity": 0.855
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "ax b",
+   "b": "a b a c b",
+   "similarity": 0.855
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "South Korea",
+   "b": "North Korea",
+   "similarity": 0.818182
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "b",
+   "b": " b daadabbb",
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "hello",
+   "b": "helloabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+   "similarity": 0.9
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "CA",
+   "b": "ABC",
+   "similarity": 0.6
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "CA",
+   "b": "AC",
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "aaaa",
+   "b": "bbbb",
+   "similarity": 0.0
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "b": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "similarity": 0.977273
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "0000000000000000000000000000000000000000000000000000000000000000",
+   "b": "00000000000000000000000000000000000000000000000000000000000000000",
+   "similarity": 0.992248
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "milyarder",
+   "b": "milyarderlik",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "北京大学",
+   "b": "北京大學",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "東京都港区",
+   "b": "東京都 港区",
+   "similarity": 0.909091
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "中国石油化工集团有限公司",
+   "b": "中国石化集团公司",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "서울특별시",
+   "b": "서울시",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "Ελλάδα",
+   "b": "Ελλαδα",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "Иванов Иван",
+   "b": "Иван Иванова",
+   "similarity": 0.908696
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.666667
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "Müller",
+   "b": "Mueller",
+   "similarity": 0.769231
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.888889
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "こんにちは",
+   "b": "こんにちわ",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "wratio"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.72
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "unit": "grapheme"
+   },
+   "a": "café",
+   "b": "café",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "unit": "grapheme"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "distance": 1,
+   "similarity": 0.875
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "unit": "grapheme"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "unit": "grapheme"
+   },
+   "a": "👨‍👩‍👧 family",
+   "b": "family 👨‍👩‍👦",
+   "distance": 4,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "unit": "grapheme"
+   },
+   "a": "नमस्ते",
+   "b": "नमस्कार",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "unit": "grapheme"
+   },
+   "a": "été",
+   "b": "ete",
+   "distance": 2,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "osa",
+    "unit": "grapheme"
+   },
+   "a": "café",
+   "b": "café",
+   "distance": 1,
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "osa",
+    "unit": "grapheme"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "distance": 1,
+   "similarity": 0.875
+  },
+  {
+   "params": {
+    "metric": "osa",
+    "unit": "grapheme"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "osa",
+    "unit": "grapheme"
+   },
+   "a": "👨‍👩‍👧 family",
+   "b": "family 👨‍👩‍👦",
+   "distance": 4,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "osa",
+    "unit": "grapheme"
+   },
+   "a": "नमस्ते",
+   "b": "नमस्कार",
+   "distance": 2,
+   "similarity": 0.5
+  },
+  {
+   "params": {
+    "metric": "osa",
+    "unit": "grapheme"
+   },
+   "a": "été",
+   "b": "ete",
+   "distance": 2,
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler",
+    "unit": "grapheme"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.883333
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler",
+    "unit": "grapheme"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.916667
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler",
+    "unit": "grapheme"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler",
+    "unit": "grapheme"
+   },
+   "a": "👨‍👩‍👧 family",
+   "b": "family 👨‍👩‍👦",
+   "similarity": 0.833333
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler",
+    "unit": "grapheme"
+   },
+   "a": "नमस्ते",
+   "b": "नमस्कार",
+   "similarity": 0.777778
+  },
+  {
+   "params": {
+    "metric": "jaro_winkler",
+    "unit": "grapheme"
+   },
+   "a": "été",
+   "b": "ete",
+   "similarity": 0.555556
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "unit": "grapheme"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "unit": "grapheme"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.875
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "unit": "grapheme"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "unit": "grapheme"
+   },
+   "a": "👨‍👩‍👧 family",
+   "b": "family 👨‍👩‍👦",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "unit": "grapheme"
+   },
+   "a": "नमस्ते",
+   "b": "नमस्कार",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "unit": "grapheme"
+   },
+   "a": "été",
+   "b": "ete",
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio",
+    "unit": "grapheme"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.75
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio",
+    "unit": "grapheme"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.875
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio",
+    "unit": "grapheme"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio",
+    "unit": "grapheme"
+   },
+   "a": "👨‍👩‍👧 family",
+   "b": "family 👨‍👩‍👦",
+   "similarity": 0.875
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio",
+    "unit": "grapheme"
+   },
+   "a": "नमस्ते",
+   "b": "नमस्कार",
+   "similarity": 0.571429
+  },
+  {
+   "params": {
+    "metric": "token_sort_ratio",
+    "unit": "grapheme"
+   },
+   "a": "été",
+   "b": "ete",
+   "similarity": 0.333333
+  },
+  {
+   "params": {
+    "metric": "partial_ratio",
+    "unit": "grapheme"
+   },
+   "a": "café",
+   "b": "café",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_ratio",
+    "unit": "grapheme"
+   },
+   "a": "🇩🇪 Berlin",
+   "b": "🇩🇰 Berlin",
+   "similarity": 0.933333
+  },
+  {
+   "params": {
+    "metric": "partial_ratio",
+    "unit": "grapheme"
+   },
+   "a": "Zoë",
+   "b": "Zoëy",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_ratio",
+    "unit": "grapheme"
+   },
+   "a": "👨‍👩‍👧 family",
+   "b": "family 👨‍👩‍👦",
+   "similarity": 0.857143
+  },
+  {
+   "params": {
+    "metric": "partial_ratio",
+    "unit": "grapheme"
+   },
+   "a": "नमस्ते",
+   "b": "नमस्कार",
+   "similarity": 0.8
+  },
+  {
+   "params": {
+    "metric": "partial_ratio",
+    "unit": "grapheme"
+   },
+   "a": "été",
+   "b": "ete",
+   "similarity": 0.4
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "preprocess": "default"
+   },
+   "a": "new york mets",
+   "b": "new YORK mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "preprocess": "default"
+   },
+   "a": "  Hello, World!  ",
+   "b": "hello world",
+   "similarity": 0.956522
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "preprocess": "default"
+   },
+   "a": "İstanbul",
+   "b": "istanbul",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "preprocess": "default"
+   },
+   "a": "a_b-c",
+   "b": "A B C",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "ratio",
+    "preprocess": "default"
+   },
+   "a": "Ⅻ ½",
+   "b": "ⅻ ½",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio",
+    "preprocess": "default"
+   },
+   "a": "new york mets",
+   "b": "new YORK mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio",
+    "preprocess": "default"
+   },
+   "a": "  Hello, World!  ",
+   "b": "hello world",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio",
+    "preprocess": "default"
+   },
+   "a": "İstanbul",
+   "b": "istanbul",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio",
+    "preprocess": "default"
+   },
+   "a": "a_b-c",
+   "b": "A B C",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "token_set_ratio",
+    "preprocess": "default"
+   },
+   "a": "Ⅻ ½",
+   "b": "ⅻ ½",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "wratio",
+    "preprocess": "default"
+   },
+   "a": "new york mets",
+   "b": "new YORK mets",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "wratio",
+    "preprocess": "default"
+   },
+   "a": "  Hello, World!  ",
+   "b": "hello world",
+   "similarity": 0.956522
+  },
+  {
+   "params": {
+    "metric": "wratio",
+    "preprocess": "default"
+   },
+   "a": "İstanbul",
+   "b": "istanbul",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "wratio",
+    "preprocess": "default"
+   },
+   "a": "a_b-c",
+   "b": "A B C",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "wratio",
+    "preprocess": "default"
+   },
+   "a": "Ⅻ ½",
+   "b": "ⅻ ½",
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "preprocess": "default"
+   },
+   "a": "new york mets",
+   "b": "new YORK mets",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "preprocess": "default"
+   },
+   "a": "  Hello, World!  ",
+   "b": "hello world",
+   "distance": 1,
+   "similarity": 0.916667
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "preprocess": "default"
+   },
+   "a": "İstanbul",
+   "b": "istanbul",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "preprocess": "default"
+   },
+   "a": "a_b-c",
+   "b": "A B C",
+   "distance": 0,
+   "similarity": 1.0
+  },
+  {
+   "params": {
+    "metric": "levenshtein",
+    "preprocess": "default"
+   },
+   "a": "Ⅻ ½",
+   "b": "ⅻ ½",
+   "distance": 0,
+   "similarity": 1.0
+  }
+ ]
+}

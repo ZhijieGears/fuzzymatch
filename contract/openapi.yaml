@@ -2,6 +2,193 @@ openapi: 3.0.3
 info:
   title: fuzzymatch
   version: 0.1.0
+  description: |
+    Fuzzy matching of strings and records. Every operation takes a batch and returns one result per item, in the
+    same order; errors are only for requests that cannot be processed at all.
+
+    Strings are compared as given: unit says whether a symbol is a Unicode code point or an extended grapheme
+    cluster (UAX #29). Unicode normalization (NFC, width, case) and transliteration (pinyin, romanization) are not
+    done here: the caller applies lexical's normalizeText, toPinyin or romanize first when the texts need them.
+    Similarities are between 0 and 1, rounded to 6 decimal places.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /strings/compare:
+    post:
+      operationId: compareStrings
+      summary: Distance and similarity of pairs of strings by one metric
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CompareRequest'}
+      responses:
+        '200':
+          description: One result per pair
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/CompareResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /strings/match:
+    post:
+      operationId: matchStrings
+      summary: The choices most similar to each query
+      description: |
+        Scores every choice against each query with the metric's similarity and returns those at or above cutoff,
+        the most similar first; equal similarities keep the order of the choices.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/MatchRequest'}
+      responses:
+        '200':
+          description: One result per query
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/MatchResult'}
+        default: {$ref: '#/components/responses/Problem'}
+components:
+  responses:
+    Problem:
+      description: The request could not be processed (RFC 9457)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+  schemas:
+    Problem:
+      type: object
+      required: [type, status, code, retryable]
+      properties:
+        type: {type: string}
+        status: {type: integer}
+        code:
+          type: string
+          description: Reason code, for example gear.invalid_request
+        retryable:
+          type: boolean
+          description: True when the same request may succeed later (unavailable, timed out); false when it never will
+        detail: {type: string}
+    Metric:
+      type: string
+      enum: [levenshtein, damerau_levenshtein, osa, hamming, lcs, indel, jaro, jaro_winkler, ratio, partial_ratio,
+        token_sort_ratio, token_set_ratio, token_ratio, partial_token_sort_ratio, partial_token_set_ratio,
+        partial_token_ratio, wratio]
+      description: |
+        The edit distances count symbols; their similarity is 1 - distance / the largest possible distance.
+        levenshtein: insertions, deletions and substitutions.
+        damerau_levenshtein: also transpositions of adjacent symbols, with no limit on later edits (Lowrance and
+          Wagner 1975).
+        osa: optimal string alignment, transpositions of adjacent symbols that are not edited again.
+        hamming: substitutions at the same position; each symbol of the longer string past the shorter counts as one.
+        lcs: the longest common subsequence; distance is the longer length minus its length.
+        indel: insertions and deletions only (twice the substitutions of levenshtein).
+        jaro, jaro_winkler: Jaro (1989) and Winkler (1990) with prefix weight 0.1 over at most 4 symbols, applied
+          above 0.7; no distance.
+        The rest are RapidFuzz 3.14's fuzz scorers, divided by 100, with no distance: ratio is the indel
+        similarity; partial_ratio the best ratio of the shorter string against any part of the longer; the token
+        scorers split at Unicode white space (Python's str.split; RapidFuzz's C++ scorers do not split at
+        U+0085 and U+00A0), sort the tokens (token_sort), or compare their intersection and differences
+        (token_set); token_ratio is the larger of the two; the partial_ variants use partial_ratio; wratio weighs
+        them by the length ratio. partial_ratio considers every alignment, so for strings over 64 symbols it can
+        be higher than RapidFuzz, which then only tries alignments at long common substrings.
+    Unit:
+      type: string
+      enum: [code_point, grapheme]
+      default: code_point
+      description: |
+        What counts as one symbol: a Unicode code point, or an extended grapheme cluster (UAX #29 of Unicode 18.0),
+        so that a letter with combining marks, a flag or an emoji sequence is one symbol.
+    Preprocess:
+      type: string
+      enum: [none, default]
+      default: none
+      description: |
+        none: compare the strings as given.
+        default: as RapidFuzz's utils.default_process: lower case (simple case mapping), every code point that is
+        not a letter or a number (general categories L and N) becomes a space, and spaces at both ends go.
+    Pair:
+      type: object
+      required: [a, b]
+      properties:
+        a: {type: string, maxLength: 256}
+        b: {type: string, maxLength: 256}
+    CompareRequest:
+      type: object
+      required: [metric, pairs]
+      properties:
+        metric: {$ref: '#/components/schemas/Metric'}
+        unit: {$ref: '#/components/schemas/Unit'}
+        preprocess: {$ref: '#/components/schemas/Preprocess'}
+        pairs:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/Pair'}
+    CompareResult:
+      type: object
+      required: [similarity]
+      properties:
+        distance:
+          type: integer
+          description: The edit distance in symbols; present for levenshtein, damerau_levenshtein, osa, hamming, lcs and indel
+        similarity:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+    MatchRequest:
+      type: object
+      required: [metric, queries, choices]
+      properties:
+        metric: {$ref: '#/components/schemas/Metric'}
+        unit: {$ref: '#/components/schemas/Unit'}
+        preprocess: {$ref: '#/components/schemas/Preprocess'}
+        queries:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {type: string, maxLength: 256}
+        choices:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          items: {type: string, maxLength: 256}
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 5
+          description: At most this many matches per query
+        cutoff:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          default: 0
+          description: Only choices with at least this similarity are returned
+    MatchResult:
+      type: object
+      required: [matches]
+      properties:
+        matches:
+          type: array
+          items: {$ref: '#/components/schemas/Match'}
+    Match:
+      type: object
+      required: [index, similarity]
+      properties:
+        index: {type: integer, description: Position of the choice in choices, from 0}
+        similarity: {type: number, format: double, minimum: 0, maximum: 1}

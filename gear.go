@@ -1,6 +1,7 @@
 package fuzzymatch
 
 import (
+	"context"
 	_ "embed"
 	"errors"
 	"net/http"
@@ -8,6 +9,7 @@ import (
 	gearkit "github.com/ZhijieGears/gearkit/go"
 
 	"github.com/ZhijieGears/fuzzymatch/gen"
+	"github.com/ZhijieGears/fuzzymatch/ops"
 )
 
 //go:embed gear.yaml
@@ -18,6 +20,29 @@ type Gear struct{}
 var _ gen.Handler = (*Gear)(nil)
 
 func New() *Gear { return &Gear{} }
+
+func (g *Gear) CompareStrings(_ context.Context, req *gen.CompareRequest) (*gen.CompareStringsOK, error) {
+	e := ops.NewEncoder(req.Unit.Or(gen.UnitCodePoint), req.Preprocess.Or(gen.PreprocessNone))
+	out := make([]gen.CompareResult, len(req.Pairs))
+	for i, p := range req.Pairs {
+		out[i] = e.Compare(req.Metric, p.A, p.B)
+	}
+	return &gen.CompareStringsOK{Results: out}, nil
+}
+
+func (g *Gear) MatchStrings(_ context.Context, req *gen.MatchRequest) (*gen.MatchStringsOK, error) {
+	e := ops.NewEncoder(req.Unit.Or(gen.UnitCodePoint), req.Preprocess.Or(gen.PreprocessNone))
+	o := ops.MatchOptions{Metric: req.Metric, Limit: req.Limit.Or(5), Cutoff: req.Cutoff.Or(0)}
+	return &gen.MatchStringsOK{Results: e.Match(o, req.Queries, req.Choices)}, nil
+}
+
+func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
+	p := gearkit.ProblemFor(ctx, err)
+	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{
+		Type: "about:blank", Status: p.Status, Code: p.Code, Retryable: p.Retryable,
+		Detail: gen.NewOptString(p.Detail),
+	}}
+}
 
 var ErrNoOperations = errors.New("contract/openapi.yaml has no operations yet")
 
