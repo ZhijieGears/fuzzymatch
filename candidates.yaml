@@ -266,18 +266,12 @@ functions:
     - part: 一对多的匹配
       status: 已发布
       note: "matchStrings：每个查询对全部候选算相似度，留下不低于 cutoff 的，按相似度从高到低、相同时按候选的次序，取前 limit 个；与 rapidfuzz.process.extract 的次序相同。用例 24 个：5 个查询 × 4 组参数对 11 个候选，2 个查询 × 2 组参数对 1000 个候选（由固定的词表拼成）；照 RapidFuzz 的 cached scorer：每个查询的位向量（Myers 1999、Hyyrö 2004 的位并行算法，超过 64 个符号按 64 位一段）与切好排好的词只建一次，对每个候选重用；token 类的度量把每个候选的词也留给后面的查询；cutoff 由两边的长度就能排除的候选不算（Levenshtein、LCS、Indel、ratio、Hamming、Jaro、Jaro-Winkler）"
-      search:
-        standard: [RapidFuzz（Python 与 C++）]
-        complete: [RapidFuzz（Python 与 C++）]
-        used: [RapidFuzz（Python 与 C++）, thefuzz（Python）]
-        best: {go: [paul-mannino/go-fuzzywuzzy, lithammer/fuzzysearch, sahilm/fuzzy], rust: [rapidfuzz-rs, nucleo（Rust）], c_cpp: [rapidfuzz-cpp], python: [RapidFuzz（Python 与 C++）], java: [xdrop/fuzzywuzzy], javascript: [fuzzball（JavaScript）]}
-        new: [rapidfuzz-rs, nucleo（Rust）]
-        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub]
+      strong: 用例全过（24/24），没有硬性缺陷；每个查询约 88 µs（CPU 约 109 µs）、分配约 67 KB，常驻约 73 KB。改成每个查询只建一次位向量与词之后快了约 3.3 倍（原来 263–313 µs），比 RapidFuzz 的原生形态（约 66 µs）只慢约 1.33 倍：对 1000 个候选每个查询差约 22 µs，对项目没有实际差别；交付 RapidFuzz 要一个 Python 服务或 WASM，跨边界与构建的成本比这点差别大
       delivery: {candidate: rapidfuzz-rs, form: wasm, why: 嵌进 Go 先用 WASM（gears.md 2.3 节），cgo 的读数一并记下；它缺核心功能，没有选。领先的 RapidFuzz 不交付：它的做法用 Go 写进了自己的实现（rewrite）}
       rewrite: {condition: slow, why: RapidFuzz 的原生形态比改进前的自己写的快 4–5 倍，原因是每个查询的预先计算（cached scorer）；同样的算法用 Go 写，构建仍是纯 Go，没有跨语言的边界与另一个服务}
       candidates:
         - {own: true, lang: go, cases: 24/24, ns: [88302, 87331], cpu: [109996, 108547], alloc: [67461, 67461], mem: [73104], chosen: true}
-        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [measured, reference, blueprint], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, cases: 24/24, ns: [65357, 65829], cpu: [65333, 65804], alloc: [49, 49], mem: [1403401], why: 原生形态（process.extract）与改进前的自己写的同轮量，快 4–5 倍，差在 1000 个候选的 4 个用例上：它为同一个查询预先建好位向量（cached scorer）。自己写的已照它的做法改进，待重测}
+        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [measured, reference, blueprint], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, cases: 24/24, ns: [65357, 65829], cpu: [65333, 65804], alloc: [49, 49], mem: [1403401], why: 与改进前的自己写的同轮量快 4–5 倍（原始输出 bench/results/2026-12-05-79878d9），差在 1000 个候选的 4 个用例上：它为同一个查询预先建好位向量（cached scorer）。自己写的照它的做法改进后再量（bench/results/2026-12-05-a8e70c0），它约 66 µs、自己写的约 88 µs，只快约 1.33 倍；为这点差别要单独部署 Python 服务或编成 WASM，不值得}
         - {name: rapidfuzz-cpp, project: https://github.com/rapidfuzz/rapidfuzz-cpp, version: v3.3.5, lang: c_cpp, license: MIT, fit: {extras: SIMD 的批量打分, released: "2026-11-28", commits: 10, license_use: project, deploy: 只有头文件的 C++ 库：经 cgo 或编成 WASM；没有 process.extract，一对多的循环要自己写, vulns: none}, why: RapidFuzz 的 C++ 核心，同源；先量 RapidFuzz 本身，它领先时再看这种交付形态}
         - {name: rapidfuzz-rs, project: https://github.com/rapidfuzz/rapidfuzz-rs, version: v0.5.0, lang: rust, license: MIT, roles: [measured], fit: {extras: none, released: "2023-12-01", commits: 1, license_use: project, deploy: Rust crate：经 cgo（主程序要带 C 工具链、按平台构建）或编成 WASM（wazero 运行，模块与运行时常驻约 1.5 MB）, vulns: none}, why: 没有 WRatio、token_* 与 partial_ratio，缺核心功能；读数见交付形态的两行（tried/rust）}
         - {name: rapidfuzz-rs, form: cgo, cases: 10/20, ns: [4107, 3899], cpu: [4452, 4199], alloc: [1106, 1106], mem: [27528, 26984], why: "20 个用例时的读数。rapidfuzz-rs 没有 WRatio、token_* 与 partial_ratio，wratio、token_set_ratio 的 10 个用例不过；读数是在它支持的 ratio 与 jaro_winkler 的 10 个用例上与自己写的同时量的（自己写的 5075、4815 ns），快约 20%，在 25% 的波动以内不算证据；为此要整个主程序打开 cgo 与按平台构建，不值得。代码与原始读数在标签 tried/rust（bench/results/）"}

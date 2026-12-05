@@ -40,9 +40,9 @@
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；RapidFuzz 的原生基准（`bench/native/rapidfuzz_extract.py`，`bench/native.yaml`）要 `uv`。
 
-每个部分都选了自己写的，各候选不选的理由在 `candidates.yaml` 的 `why`。除一对多的匹配、实体对齐外，各部分用例全过、每个值几微秒以内，已经足够强（`strong`），不再找新的候选；现成的 Go 库要么用例不全过，要么更慢，全过且耗时相当的（agnivade/levenshtein）只给码位上的距离。
+每个部分都选了自己写的，各候选不选的理由在 `candidates.yaml` 的 `why`。除实体对齐外，各部分用例全过、耗时已经小到换实现对项目没有实际差别，是足够强的（`strong`），不再找新的候选；现成的 Go 库要么用例不全过，要么更慢，全过且耗时相当的（agnivade/levenshtein）只给码位上的距离。
 
-- 一对多的匹配：rapidfuzz-rs 0.5.0 经 cgo 与 WASM 试过（缺 WRatio、token_* 与 partial_ratio，代码与读数在标签 `tried/rust`）。用例里加了 1000 个候选的查询之后，RapidFuzz 的 `process.extract` 实测快 4–5 倍，原因是它为同一个查询预先建好位向量（cached scorer）；自己写的照同样的做法改进（纯 Go），待重测。
+- 一对多的匹配：rapidfuzz-rs 0.5.0 经 cgo 与 WASM 试过（缺 WRatio、token_* 与 partial_ratio，代码与读数在标签 `tried/rust`）。用例里加了 1000 个候选的查询之后，RapidFuzz 的 `process.extract` 实测比原来的自己写的快 4–5 倍，原因是它为同一个查询预先建好位向量（cached scorer）；自己写的照同样的做法用 Go 改写后快了约 3.3 倍，每个查询约 88 µs 对它的约 66 µs（1000 个候选），差别对项目没有实际影响，交付它反而要一个 Python 服务或 WASM。RapidFuzz 出新的算法、或调用方的候选数常到上万时复测。
 - 实体对齐：没有一个候选比较两个名字并去掉组织形式、称谓与地址用词（libpostal 只管地址，Python 的几个只切分或只去组织形式），都缺核心功能，没有测。
 
 ## 版本
