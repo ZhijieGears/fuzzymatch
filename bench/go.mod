@@ -6,7 +6,7 @@ replace github.com/ZhijieGears/fuzzymatch => ../
 
 require (
 	github.com/ZhijieGears/fuzzymatch v0.0.0
-	github.com/ZhijieGears/gearkit/go v0.2.1
+	github.com/ZhijieGears/gearkit/go v0.3.0
 	github.com/adrg/strutil v0.3.1
 	github.com/agnivade/levenshtein v1.2.2
 	github.com/charlesvdv/fuzmatch v0.0.0-20171019155025-32679cde6ae8

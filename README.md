@@ -24,7 +24,13 @@
 
 字符串按给出的样子比较：Unicode 规范形式、全半角、大小写、繁简与转写（拼音、罗马字）都不在这里做，调用方先用 lexical 的 `normalizeText`、`convertChinese`、`toPinyin`、`romanize`。
 
-组织形式、称谓与地址用词是数据包 `entityforms`，按国家与语言拆开，同一个标签发布（launchpad 的 Gear 规范 3.3 节）：`entityforms-country-<国家>` 是这个国家的组织形式，取自 GLEIF 发布的 ISO 20275 组织形式代码表 v1.6（CC0，本地名称、转写与缩写），中国另加国家统计局与市场监管总局的《关于市场主体统计分类的划分规定》（2023）里的登记类型、《公司法》第七条的“有限公司”“股份公司”与《合伙企业登记管理办法》第七条的“普通合伙”“特殊普通合伙”“有限合伙”（法律、法规与规范性文件不受著作权保护，《著作权法》第五条）；`entityforms-lang-<语言>` 是这种语言的称谓、后缀、学位与地址用词，取自 libpostal v1.1.4 的词表（MIT，按语言的 `personal_titles`、`personal_suffixes`、`academic_degrees`、`street_types`、`directionals`、单元、楼层、邮政信箱与连写后缀）。来源原文按包放在 `data/entityforms/countries/sources/` 与 `data/entityforms/<语言>/sources/`，随包带上；`go run ./data/manifest` 从它们构建全部包并重写 `gear.yaml` 的 `data` 列表；中国的每个名称构建时都核对在存档的原文里。它们是快照：只在需要时重取来源、发新的一版，不用发 Gear 的新版本。`compareEntities` 的公司比较用请求里 `country` 那一国的组织形式，没给就用装上的全部国家；人名与地址用 `languages` 的词，没给就用装上的全部语言。请求的国家或语言没装、或者一份都没装时报 `data_missing`（503），不退回到不去组织形式的比较：结果会悄悄变差，调用方看不出来。每个装上的包是一个加载单位，Daitch–Mokotoff 的规则表也是一个；加载单位时打开包、建出词表后关掉包。默认启动时加载全部单位；不指定国家或语言时依次查装上的每个单位，不另存合并的副本；配置 `lazy`（`gear.yaml` 的 `config`，现在经环境变量 `FUZZYMATCH_CONFIG` 以 JSON 给出，例如 `{"lazy":["entityforms-*"]}`）列出的单位第一次用到时才加载（launchpad 性能规范第 2 节）。测试在两种方式下各跑一遍。其余操作照常。libpostal 的 `company_types` 没有用：其中有 group、chartered 这类不是组织形式的词。代码表里有的词都算组织形式，Bank 在一些国家是组织形式，所以没给国家时 Bank of America 的核心部分是 of america（两边一样去掉，不影响比较）。
+组织形式、称谓与地址用词是数据包 `entityforms`，按国家与语言拆开，同一个标签发布（launchpad 的 Gear 规范 3.3 节）：
+
+- **`entityforms-country-<国家>`**：这个国家的组织形式，取自 GLEIF 发布的 ISO 20275 组织形式代码表 v1.6（CC0，本地名称、转写与缩写）。中国另加国家统计局与市场监管总局的《关于市场主体统计分类的划分规定》（2023）里的登记类型、《公司法》第七条的“有限公司”“股份公司”与《合伙企业登记管理办法》第七条的“普通合伙”“特殊普通合伙”“有限合伙”（法律、法规与规范性文件不受著作权保护，《著作权法》第五条）；每个名称构建时都核对在存档的原文里。代码表里有的词都算组织形式，Bank 在一些国家是组织形式，所以没给国家时 Bank of America 的核心部分是 of america（两边一样去掉，不影响比较）。libpostal 的 `company_types` 没有用：其中有 group、chartered 这类不是组织形式的词。
+- **`entityforms-lang-<语言>`**：这种语言的称谓、后缀、学位与地址用词，取自 libpostal v1.1.4 的词表（MIT，按语言的 `personal_titles`、`personal_suffixes`、`academic_degrees`、`street_types`、`directionals`、单元、楼层、邮政信箱与连写后缀）。
+- **构建与发布**：来源原文整张表一个存档 `data/entityforms/sources/`，每个包只列它读的文件，随包带上。`go run ./data/build build entityforms data/entityforms/sources <目录>` 一次建出全部包，`go run ./data/build list entityforms <目录> https://github.com/ZhijieGears/fuzzymatch gear.yaml` 写好 `gear.yaml` 的条目（gearkit go/v0.3.0）。它们是快照：只在需要时重取来源、发新的一版，不用发 Gear 的新版本。
+- **请求用哪些**：`compareEntities` 的公司比较用请求里 `country` 那一国的组织形式，没给就用装上的全部国家；人名与地址用 `languages` 的词，没给就用装上的全部语言，依次查装上的每个包，不另存合并的副本。请求的国家或语言没装、或者一份都没装时报 `data_missing`（503），不退回到不去组织形式的比较：结果会悄悄变差，调用方看不出来。其余操作照常。
+- **加载**（launchpad 性能规范第 2 节）：每个装上的包是一个加载单位，Daitch–Mokotoff 的规则表也是一个；加载一个包时映射（mmap）它、建出词表。默认启动时加载全部单位；配置 `lazy`（gearkit 的共用配置，`serve --config FILE`，例如 `{"lazy":["entityforms-*"]}`）列出的单位第一次用到时才加载。测试在两种方式下各跑一遍。
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 

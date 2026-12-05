@@ -26,13 +26,18 @@ func dataDir(t *testing.T, packages ...string) string {
 	t.Helper()
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	dir := t.TempDir()
-	if len(packages) == 0 {
-		packages = slices.Sorted(maps.Keys(data.Recipes()))
+	args := []string{"build", data.EntityformsTable, filepath.Join("data", data.EntityformsTable, "sources"), dir}
+	if err := build.Run(Manifest, data.Recipes(), args, io.Discard); err != nil {
+		t.Fatal(err)
 	}
-	for _, p := range packages {
-		args := []string{"build", p, filepath.Join("data", data.EntityformsSources(p)), dir}
-		if err := build.Run(Manifest, data.Recipes(), args, io.Discard); err != nil {
-			t.Fatal(err)
+	if len(packages) > 0 {
+		files, _ := filepath.Glob(filepath.Join(dir, "*.gpk"))
+		for _, f := range files {
+			if !slices.Contains(packages, strings.TrimSuffix(filepath.Base(f), ".gpk")) {
+				if err := os.Remove(f); err != nil {
+					t.Fatal(err)
+				}
+			}
 		}
 	}
 	return dir
@@ -40,12 +45,10 @@ func dataDir(t *testing.T, packages ...string) string {
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	return serverWith(t, dataDir(t), Config{})
+	return serverWith(t, dataDir(t), gearkit.Config{})
 }
 
-var loadModes = map[string]Config{"eager": {}, "lazy": {Lazy: []string{"*"}}}
-
-func serverWith(t *testing.T, dir string, c Config) *httptest.Server {
+func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
 	t.Helper()
 	g, err := New(dir, c)
 	if err != nil {
@@ -141,7 +144,7 @@ func TestManifestListsEveryOperation(t *testing.T) {
 
 func TestCasesOverHTTP(t *testing.T) {
 	dir := dataDir(t)
-	for mode, c := range loadModes {
+	for mode, c := range gearkit.LoadModes() {
 		t.Run(mode, func(t *testing.T) { casesOverHTTP(t, serverWith(t, dir, c)) })
 	}
 }
@@ -272,7 +275,7 @@ func TestManifest(t *testing.T) {
 }
 
 func TestWithoutEntityData(t *testing.T) {
-	s := serverWith(t, t.TempDir(), Config{})
+	s := serverWith(t, t.TempDir(), gearkit.Config{})
 	pair := []map[string]string{{"a": "Acme Inc.", "b": "Acme Incorporated"}}
 	code, _, body := post(t, s.URL+"/entities/compare", map[string]any{"kind": "company", "pairs": pair})
 	if code != 503 || !strings.Contains(string(body), gearkit.CodeDataMissing) {
@@ -285,17 +288,14 @@ func TestWithoutEntityData(t *testing.T) {
 }
 
 func TestManifestListsTheBuiltPackages(t *testing.T) {
-	dir := dataDir(t)
-	for p := range data.Recipes() {
-		if err := build.Run(Manifest, data.Recipes(), []string{"release", p, filepath.Join(dir, p+".gpk")}, io.Discard); err != nil {
-			t.Error(err)
-		}
+	if err := build.Run(Manifest, data.Recipes(), []string{"release", data.EntityformsTable, dataDir(t)}, io.Discard); err != nil {
+		t.Error(err)
 	}
 }
 
 func TestEntitiesOfPackagesNotInstalled(t *testing.T) {
 	dir := dataDir(t, "entityforms-country-DE", "entityforms-lang-de")
-	for mode, c := range loadModes {
+	for mode, c := range gearkit.LoadModes() {
 		t.Run(mode, func(t *testing.T) { entitiesNotInstalled(t, serverWith(t, dir, c)) })
 	}
 }
@@ -346,24 +346,12 @@ func TestDamagedPackage(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "entityforms-lang-de.gpk"), []byte("damaged"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := New(dir, Config{}); err == nil {
+	if _, err := New(dir, gearkit.Config{}); err == nil {
 		t.Error("eager: start-up accepted a damaged package")
 	}
-	s := serverWith(t, dir, loadModes["lazy"])
+	s := serverWith(t, dir, gearkit.LoadModes()["lazy"])
 	pair := []map[string]string{{"a": "Hans Müller", "b": "Hans Mueller"}}
 	if code, _, body := post(t, s.URL+"/entities/compare", map[string]any{"kind": "person", "pairs": pair}); code != 500 {
 		t.Errorf("lazy: %d %s", code, body)
-	}
-}
-
-func TestConfigFromEnv(t *testing.T) {
-	for v, ok := range map[string]bool{"": true, `{"lazy":["entityforms-*"]}`: true, `{"lazy":["["]}`: false, `{"eager":true}`: false} {
-		t.Setenv(ConfigEnv, v)
-		if _, err := ConfigFromEnv(); (err == nil) != ok {
-			t.Errorf("%q: %v", v, err)
-		}
-	}
-	if !(Config{Lazy: []string{"entityforms-lang-*"}}).lazy("entityforms-lang-de") || (Config{}).lazy(DaitchMokotoffUnit) {
-		t.Error("lazy patterns")
 	}
 }

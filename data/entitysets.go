@@ -1,15 +1,10 @@
 package data
 
 import (
-	"errors"
 	"fmt"
-	"maps"
-	"os"
-	"path/filepath"
 	"slices"
-	"strings"
-	"sync"
 
+	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
 
 	"github.com/ZhijieGears/fuzzymatch/gen"
@@ -17,61 +12,46 @@ import (
 )
 
 type EntitySets struct {
-	dir   string
-	units map[string]func() (*ops.EntityForms, error)
-	names map[string][]string
+	units     map[string]func() (*ops.EntityForms, error)
+	countries []string
+	languages []string
 }
 
-func NewEntitySets(dir string, manifest []byte, lazy func(unit string) bool) (*EntitySets, error) {
-	m, err := datapack.ParseManifest(manifest)
-	if err != nil {
-		return nil, err
+func NewEntitySets(s *datapack.Set, units *gearkit.Units) *EntitySets {
+	e := &EntitySets{
+		units:     map[string]func() (*ops.EntityForms, error){},
+		countries: s.Installed(datapack.CountryPackage(EntityformsTable, "")),
+		languages: s.Installed(datapack.LangPackage(EntityformsTable, "")),
 	}
-	e := &EntitySets{dir: dir, units: map[string]func() (*ops.EntityForms, error){}, names: map[string][]string{}}
-	for _, d := range m.Data {
-		if !strings.HasPrefix(d.Name, EntityformsTable+"-") || dir == "" {
-			continue
-		}
-		switch _, err := os.Stat(filepath.Join(dir, d.Name+".gpk")); {
-		case errors.Is(err, os.ErrNotExist):
-			continue
-		case err != nil:
-			return nil, err
-		}
-		e.units[d.Name] = sync.OnceValues(func() (*ops.EntityForms, error) { return e.load(d.Name) })
-	}
-	for _, name := range slices.Sorted(maps.Keys(e.units)) {
-		for _, prefix := range []string{EntityformsCountry, EntityformsLang} {
-			if strings.HasPrefix(name, prefix) {
-				e.names[prefix] = append(e.names[prefix], name)
+	for _, name := range slices.Concat(e.countries, e.languages) {
+		e.units[name] = gearkit.Unit(units, name, func() (*ops.EntityForms, error) {
+			p, err := s.Get(name)
+			if err != nil {
+				return nil, err
 			}
-		}
-		if lazy(name) {
-			continue
-		}
-		if _, err := e.units[name](); err != nil {
-			return nil, err
-		}
+			f := ops.NewEntityForms()
+			addEntityForms(f, p, map[string]string{})
+			return f, nil
+		})
 	}
-	return e, nil
+	return e
 }
 
 func (e *EntitySets) Forms(kind gen.EntityKind, country string, languages []string) (ops.FormSet, error) {
-	prefix, codes := EntityformsLang, languages
-	if kind == gen.EntityKindCompany {
-		prefix, codes = EntityformsCountry, nil
-		if country != "" {
-			codes = []string{country}
+	names := e.languages
+	switch {
+	case kind == gen.EntityKindCompany && country != "":
+		names = []string{datapack.CountryPackage(EntityformsTable, country)}
+	case kind == gen.EntityKindCompany:
+		names = e.countries
+	case len(languages) > 0:
+		names = make([]string, len(languages))
+		for i, l := range languages {
+			names[i] = datapack.LangPackage(EntityformsTable, l)
 		}
 	}
-	names := e.names[prefix]
-	if len(codes) > 0 {
-		names = make([]string, len(codes))
-		for i, c := range codes {
-			names[i] = prefix + c
-		}
-	} else if len(names) == 0 {
-		return nil, fmt.Errorf("%w: no %s*", datapack.ErrMissing, prefix)
+	if len(names) == 0 {
+		return nil, fmt.Errorf("%w: no %s package for %s", datapack.ErrMissing, EntityformsTable, kind)
 	}
 	set := make(ops.FormSet, 0, len(names))
 	for _, name := range names {
@@ -88,18 +68,4 @@ func (e *EntitySets) Forms(kind gen.EntityKind, country string, languages []stri
 		}
 	}
 	return set, nil
-}
-
-func (e *EntitySets) load(name string) (*ops.EntityForms, error) {
-	p, err := datapack.Open(e.dir, name+".gpk")
-	if err != nil {
-		return nil, fmt.Errorf("data package %s: %w", name, err)
-	}
-	defer func() { _ = p.Close() }()
-	if p.Meta.Name != name {
-		return nil, fmt.Errorf("data package %s.gpk holds %s", name, p.Meta.Name)
-	}
-	f := ops.NewEntityForms()
-	addEntityForms(f, p, map[string]string{})
-	return f, nil
 }

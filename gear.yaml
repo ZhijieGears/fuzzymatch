@@ -19,7 +19,7 @@ config:
       items: {type: string}
       description: >-
         Units loaded on first use instead of at start-up, as path.Match patterns: data package names
-        (entityforms-country-CN, entityforms-lang-*) and daitch_mokotoff. Given as JSON in FUZZYMATCH_CONFIG.
+        (entityforms-country-CN, entityforms-lang-*) and daitch_mokotoff (gearkit's serve --config FILE).
 health: /healthz
 models: []
 data:
@@ -27,208 +27,208 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-AE.gpk
-    size: 2772
-    sha256: 80225d8df692d95ce9d9596df767dc2df66716d569e5e60c48738456240f124e
+    size: 2144
+    sha256: 330166c034102d359e7b6b33d9f144fddd1c26b62d85cc40909f50e3be653e66
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-AG
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-AG.gpk
-    size: 1233
-    sha256: 85a09f4a4a150d2f458d91a4d282ed44f64f2a82633cae7b7141ec5d84c905c9
+    size: 605
+    sha256: f438bdab9e48629d04ebfb1932580b950e08993f52ccbf66bfdddd95a01cc006
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-AM
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-AM.gpk
-    size: 3167
-    sha256: 9c741fafa84a8a87706ad8322ae6eef9177a7c9140ca0ac6ad8efae2a5213090
+    size: 2539
+    sha256: 8d126a227ad23697dbd7d2b61a18656aeb53cc6e2fa5fff2f9bddee3d2cb457d
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-AR
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-AR.gpk
-    size: 2166
-    sha256: 6db8d7ee891930ce420f01e1f020b1b5a479439e57021b8e831785a163164f7d
+    size: 1538
+    sha256: b35fccaf491557804fde358264e3ba45c0c0a6c14bafc25f2c3fafeed8675b6c
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-AT
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-AT.gpk
-    size: 2738
-    sha256: 5492d09500fe4aabf19a166be4a7228d268edfb80343f1ec105dff4978696651
+    size: 2110
+    sha256: 1a5b012b9ea0383aa32866b75ff96957ae878cd6a1e61d703cc3c14563eaf175
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-AU
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-AU.gpk
-    size: 2695
-    sha256: 7f88347bf8c7d66a48e7c0652dd331f30c76b30a8f5cf714e079c5c39ca23856
+    size: 2067
+    sha256: ee7244f5a1fa7b407984bdbb399b951cf305fb162d0e8fa103d04407a53dca2f
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-AW
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-AW.gpk
-    size: 1997
-    sha256: 3217b55f9decd97bb452cf9075235d699d5afa43b82b6eaecb75dbc465e1700b
+    size: 1369
+    sha256: 7f91cb96d305d49448c1e9992d62445f68fef35f040d4cfc778f70b79314c9f5
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-AZ
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-AZ.gpk
-    size: 1839
-    sha256: 5bdc604de828dfe573fa75f7d5514799b3b540e247ea1e883b1ab9077eeaf3fc
+    size: 1211
+    sha256: 9f79aaa2fe9a00784e863734ef23749485878720b60fc3e1c348de4c1f58fa5a
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BB
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BB.gpk
-    size: 1758
-    sha256: 118eb9eaa57e7bbbda1437625fe645db98ca589b1136bc870e10d07a06f92366
+    size: 1130
+    sha256: b945390491d826ad049aeedbc1bfd192cc93742ddcd4f8a7b3d2927583131b91
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BE
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BE.gpk
-    size: 16916
-    sha256: 1f73d017440b456be6cd3f9a5e3faaac6540d236940f858bae2a2557fc9349c2
+    size: 16288
+    sha256: cfd26451993bde8ff1329d2bb58ec8ab8e41de37a000693ec73fa6e51a983b38
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BG
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BG.gpk
-    size: 5487
-    sha256: 08a399fb7fb54c7cdd1f916c9a2004afaf21c2968e60ab705ad8be4e3023a4ad
+    size: 4859
+    sha256: ec61035f97ddf01d0808ee0f9a3fd0d8335da1a33b1cb05698cfe93a71af3e7a
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BH
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BH.gpk
-    size: 1916
-    sha256: 3fbe2d62994f3004f31c63f41f32e717274cff8bfc26247e84829c17c37c9664
+    size: 1288
+    sha256: d70f7e990a69e0a6993156b0d465d171f66a973cdbdd3658b18a00a6b903892e
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BJ
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BJ.gpk
-    size: 1811
-    sha256: f23b581da40fedf6817f4e9a9230e6331851ec5573a470dc041c132871b852c4
+    size: 1183
+    sha256: 76c698e78b85d2b6e831cba9eb40a7fc2bd47dc8005b318c138abf8392a37936
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BM
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BM.gpk
-    size: 1859
-    sha256: 4c876702fb0ab8b10c8ba8ab7d37d14f667277ba8fbff08d08f3b9e40a7abd53
+    size: 1231
+    sha256: 293db6df2b1bf36f8a5105eb94691f827c944e1064be580caadd65d40af70499
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BN
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BN.gpk
-    size: 1436
-    sha256: 4c8db547ec9a1573d64c4943f6c149f81e564e8e5e32e30a4fc27446f6acf95a
+    size: 808
+    sha256: 6fc8948b8c2ce1a13e053b36c90fded3b18027e3306e5f00565cbbdef212f88c
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BO
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BO.gpk
-    size: 1982
-    sha256: 76793a617df3348a8516565a8f2d8b1e34187cf8eef44d664a2d0b13628cf10c
+    size: 1354
+    sha256: ab28fd4ee8b4073b7a86824c8b53a42d5c1bc572b440e787e7db9559c36eec95
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BQ
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BQ.gpk
-    size: 2249
-    sha256: d070ead882be92d86dab96ad565219eff288e1a7e8318180da9b0c205c44cc07
+    size: 1621
+    sha256: e314f83dbcbef860e1c9a2618a8b52cc3c25d4b15d463541d52d77388ad9ecc0
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BR
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BR.gpk
-    size: 2279
-    sha256: 402842db32b75d55e5b20b1c0916af4c0965a2223ace4700fdad18148d495880
+    size: 1651
+    sha256: a5c8d89da49a083b07b44b8290ff0f0ce5347e34891721b83ad12070c83c319e
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BS
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BS.gpk
-    size: 1952
-    sha256: f6c975da09e2d7d0bf58850f68003dd30fd228939cf6866b35ce9ff9f52cd96a
+    size: 1324
+    sha256: 1e89f098c292ff08097bb62fe8af4578fef38a71ffb2df513bfb9b343a803c92
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BW
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BW.gpk
-    size: 1385
-    sha256: 13b1f226f6c44579a47e2bcf6e7dbd392907fcf3fffb26a27e406e1a3f971c76
+    size: 757
+    sha256: 9c23beda91bb78e167a78b13f502b6d6181164b4a69d712d97dae51b65734d62
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BY
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BY.gpk
-    size: 3339
-    sha256: 6ad8ee897608768c9f99fc983ef34dfda258acb7011758cce0072384bf3f39a9
+    size: 2711
+    sha256: 7fd54551f9f3fad8addb5911ec200f185895131c74db628085d23b784203a0a1
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-BZ
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-BZ.gpk
-    size: 1441
-    sha256: 11b603cda17dd64d1e4d1cd679fdf68b578c7110444ae4f1a9f8b4bd83bd0143
+    size: 813
+    sha256: b5bff4218b988bc35d4af950eaf0d5e4605bbea8d80ca4bfa8873d2bf091ef60
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-CA
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-CA.gpk
-    size: 24681
-    sha256: 994571d6dbe04077b6997374ae8fccda7d8f68c6133974ee28069170bfb382d9
+    size: 24053
+    sha256: df26ba60ea5aaedf3f3890fa5825e34ad3343e4717f4c4aa6686eb4b0846ed68
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-CH
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-CH.gpk
-    size: 12675
-    sha256: 207708ad75163a1c48b667f338f3412e8a5168a38cfad22dee19db0b4e8774cd
+    size: 12047
+    sha256: 2aa0bbe15b8e2a34ec8c8c09e1eea5966ab89e4a30e806616b86606a04828908
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-CK
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-CK.gpk
-    size: 1434
-    sha256: 9fbfde4cca3ce7bca163a3683be92dcc16639f5e358557cb4f9a778d8c5affa9
+    size: 806
+    sha256: a34477585eca15462f0f8133d44fcd52750a042a17a6df02ba43f77ed5db200e
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-CL
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-CL.gpk
-    size: 2227
-    sha256: 63af096727304de68b13e1f6df0d28e8225ba7e9f1f92fe72ef85ad69619c788
+    size: 1599
+    sha256: 751220f02b5f995e1aebd60663d4967feb1b00101df92efd6d2f04d5d7fabdbb
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-CN
@@ -243,816 +243,816 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-CO.gpk
-    size: 2006
-    sha256: 2200653fd37960cee58ca8857a75fb527617ec494cb398e855bf79a03def0ca7
+    size: 1378
+    sha256: cc15465992a8b619a85681e6df17b24c620df6682e9ee0653c29154d53def721
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-CR
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-CR.gpk
-    size: 2503
-    sha256: fd7b11fa09836d8f762568ac801bbacaefb40f5f5066f3f35071c9ccb16de420
+    size: 1875
+    sha256: c4ef89d9cba0f1dc164317eb955a3d2d92addfee2852809cd8016e2c0092b093
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-CW
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-CW.gpk
-    size: 1706
-    sha256: 1bcfeb9a93afc4d71a1d4416c165088159b97570442747060c783eca7710fac9
+    size: 1078
+    sha256: 5946ec6f77db0553769f5c001a536b7cda667e3e8ca7fd2d711013841229851b
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-CY
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-CY.gpk
-    size: 3627
-    sha256: ef3de4be90c6116645e754468020d3eefb3607ed6ed2fa47d0bf7e63d185a105
+    size: 2999
+    sha256: 0eb05cd3e46155da2f314668ffecd2be3da5383130696c641f97b6dff0594e9a
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-CZ
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-CZ.gpk
-    size: 7400
-    sha256: 78b45887a1ac91bf640438ce1b22b7ac4c4f7cf8a283d9108bbe4fe74ffca681
+    size: 6772
+    sha256: 5988637b614b312c679bd158a88c354486dfc5d028d082eaa9c37496644ba98f
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-DE
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-DE.gpk
-    size: 4051
-    sha256: 107a1138c46ffee0e68f43586e17bd73b5c7922ac7e93ddd009ffce9683b6af7
+    size: 3423
+    sha256: 5fa8470382222fae87519c1d303d62f657e52f52a730db4ae04408808a43a9ca
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-DK
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-DK.gpk
-    size: 2590
-    sha256: ed2a551bced63815d5a24cc46b6e2616bb3b304e6dbe7e9a9e2a53aa8f983697
+    size: 1962
+    sha256: 4c74793c10be16adb0e2249ffd71bbb2506c90a9c1df7a8b40a080bb934e1353
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-DO
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-DO.gpk
-    size: 1781
-    sha256: 6312efd1b0f1412ce2265816df05bf54334919a9070a2b466a816fbb8a2ce995
+    size: 1153
+    sha256: 875364e8c29d980d0165847545028eaf600b329bb34b1b9f693c57cd2c7f9dca
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-EC
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-EC.gpk
-    size: 1763
-    sha256: 51ee7617f6240fd6898228633e109dc0541a0d7a87d9e3210f12324897b7cc20
+    size: 1135
+    sha256: 2c6e02bedd7260b4752ec10404ea95dacfd68efd9cbd34d4abe11d28d944de67
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-EE
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-EE.gpk
-    size: 2267
-    sha256: 0c12efca67080c47e1fd0ecaf04fa555068368d234f1e9d64da2dcf48e768d6c
+    size: 1639
+    sha256: 5f504a2d0709d645d9ea27b33a106613e3d4cc9c59a65d833dcd682aa8840871
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-ES
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-ES.gpk
-    size: 5160
-    sha256: dfd5691a3f6c16f949b2910c28af9f54dc8684d5814588fe2e502795bf64cd4e
+    size: 4532
+    sha256: eeccd20ff9c0aa28f179156c906bd05dc670a4fb1d310d1006cecb0d1aa9324b
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-FI
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-FI.gpk
-    size: 7804
-    sha256: e3c6170e9aa16eb2d2ca1b243273e6c2499727f9c776d930bacff2519c4ec13a
+    size: 7176
+    sha256: a424e68ab044473a3ab2ecb47dd7f0b2797da3287de64f60642dc07fd355f88e
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-FJ
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-FJ.gpk
-    size: 1611
-    sha256: 3d39b0e85143f2cfdeb9e80aea3ed5c59fe36b3eaa88611eabffd9328e0a6731
+    size: 983
+    sha256: 4a10556c207a8bcf404e82d9f9d5aac8f8542666d97ff2b5a3cac80e3beaef95
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-FO
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-FO.gpk
-    size: 1373
-    sha256: 7356193b4e1cd7e9294b18328f57213f8d3e3ff91114240233717c1d346e14c3
+    size: 745
+    sha256: 65315b24583a46fd41d801949ec45071de69a8a44c03eeecd096d2c2456c46fe
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-FR
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-FR.gpk
-    size: 19304
-    sha256: 1c34dfe6ecc9850478cc1d67eb33d4ba5371411e11897ac626fde1578f30f82f
+    size: 18676
+    sha256: 74bb3618a22cd5e2e60293fd5e1d99eefffaf581ccefe2b8ed0f88e4526116ef
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-GB
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-GB.gpk
-    size: 4231
-    sha256: 883b0450e119c480d762319508cde691876b79e2433edc6f826f5c3497bc0d88
+    size: 3603
+    sha256: 94fbc8a0e27587764d5c21cd109952788c31499679ae88eef2394e747660356a
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-GG
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-GG.gpk
-    size: 2194
-    sha256: 31d827f0e02c66689a05c2f1d0a4d84d99a0ac7a23815fd2d333cb7e42c5f548
+    size: 1566
+    sha256: 5929e00cafb8c830e95e88d8294a9f007fc531dfcfbd52f8afb3aa7156fa99dd
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-GH
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-GH.gpk
-    size: 1636
-    sha256: d8b956babb918de20d1dfcdb2451740d49bd787aee948cd080c4b66c48231350
+    size: 1008
+    sha256: 844941654ebad70f11a71262121d42eb073eb33d8d6b4c10776d9fb74eea3944
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-GI
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-GI.gpk
-    size: 1952
-    sha256: 63ce56b64fa362c539422ed5e8a89b0c129c99ae37d59894eb8f27d0d1d28cef
+    size: 1324
+    sha256: aed00f9a437d5d42a9396440fbe125551ed5a2246fa6706f8d7bf0d7a4aff145
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-GR
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-GR.gpk
-    size: 3647
-    sha256: 8d37e291e651ec227e8f45f151214c0017e928a0c1a2aaf6957413043f0fd74e
+    size: 3019
+    sha256: ac12bddf48679ac2356e7c073294f573575f16e7cb37d851ac825df117740d88
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-GT
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-GT.gpk
-    size: 1788
-    sha256: e480033df964716b79712c084aa7f61d0681ffe3ebfd2e93ed5c203c325f9dee
+    size: 1160
+    sha256: 9c50bdd00844110508f7d491bbd9e84b43efd9e74ecf1da23585858c1df75bfb
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-GU
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-GU.gpk
-    size: 1481
-    sha256: f4f6cf390e80cc6f6e8712dc75009a62858eacf7c7fe7d031d4ffc3e7bdb0f39
+    size: 853
+    sha256: 5540bf107820c08ad47cb9e2aab5be512bd278dd4d1a7e93871da82763186887
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-HK
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-HK.gpk
-    size: 3318
-    sha256: fb4644105c40031fa4107c9e3d287ba9c436c9999340d24aa719f419be40ca1b
+    size: 2690
+    sha256: 1414a79e174792543affbd7563423c657470f9911af0df69ccbc5d26723b945f
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-HN
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-HN.gpk
-    size: 1667
-    sha256: 0ae5a832a3b6d3d83da7d23a83d3132f13701c2993b58c1c974f2a1d137a4bf1
+    size: 1039
+    sha256: 7eaf9412e42152a520574d19f20eb5d94e066ff592adc26337611d8340ae1d12
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-HR
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-HR.gpk
-    size: 2707
-    sha256: 443507dfbb68a3298f46cd28d171f51644cad47a1cf558dc388d6400f2c9bbf7
+    size: 2079
+    sha256: cbfc4266d0632e3417e73cb97946b72efe51786eae34d997e341084dbc70b72b
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-HU
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-HU.gpk
-    size: 3433
-    sha256: 690168f247f6ac256b3a69b6f3a515f73df30b7954d1774ca20b8fab9c82c4c9
+    size: 2805
+    sha256: 6da1f7866e7970428d36ca120750914e4ce05755ad597966b39cba7db2404f04
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-ID
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-ID.gpk
-    size: 1921
-    sha256: 492262ef0e541572083d5c571965b9dbcc0fcd4336705c2e608fa9736009cd80
+    size: 1293
+    sha256: 3d6ccb2aacc8560a72c017303abd9fe7362fd8ac403c16cdfd7b4bb9167cc37e
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-IE
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-IE.gpk
-    size: 3148
-    sha256: 9ef3319bb70dca9ae50791cf206148f6e859cfa43c68ccc7723fb0f0a291fa1e
+    size: 2520
+    sha256: 4894b5a65c89bfaa15f9465f3e54ef04684c8f6d3370a0a08af14a6e43fe503b
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-IL
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-IL.gpk
-    size: 1793
-    sha256: fb90205c010c3e644c24bb0effed7b048049fdc2d6e93df14981d569e95cc2ed
+    size: 1165
+    sha256: 83513ed9ce08ea75a322db5cb27dcd25366510132dad9e6b1c70257491fd2df5
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-IM
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-IM.gpk
-    size: 2355
-    sha256: 4e083f98d88ec409221cac85b41e34859441cdecb82f1779e02d427bdbf062ca
+    size: 1727
+    sha256: d636af75d917bc95a757c5fa9bb2492b85701046de448b2c58f60dedc7a443d6
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-IN
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-IN.gpk
-    size: 2908
-    sha256: c91c23bf3c93e2fadb7d8b84fd26ed3c5995e7a24dd02b7748389af75bb6fcfc
+    size: 2280
+    sha256: 7340f8d7f4daa19167f2d71fe799edf579db5c62bbcac174e602358b1d1be81b
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-IS
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-IS.gpk
-    size: 1500
-    sha256: 175e0b4d52646b41d29314195f2883f80dab72bff9dcf4e468b23b0d54bdfc53
+    size: 872
+    sha256: 42b83325c9540bbc47a4b9f3f650e148dce804de1a5469ce20f6e24c4d37aaca
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-IT
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-IT.gpk
-    size: 4741
-    sha256: 5df29411865b19f584706d00b127ebef75bfbc992127dcae7673e5c3b73dd7aa
+    size: 4113
+    sha256: c3493122316d73af6574caee678197aa93af0634329360becd0b279354d9a36f
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-JE
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-JE.gpk
-    size: 2150
-    sha256: 0f8191df8855defd74992b39c01fdc8ec32e63399d738c9dabe9283be633c412
+    size: 1522
+    sha256: 2798a0dae70ce7256efb404d25957fbd15319a3f198f384eef3fee637300bde3
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-JM
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-JM.gpk
-    size: 1489
-    sha256: d5fdbc453680afbf178b2ffa615de39965accbf7eaf210333699fb570516db72
+    size: 861
+    sha256: 7d95946e59d5b4d2161834bd234e0998284551f38d46236b48ba6d30dca17e22
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-JO
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-JO.gpk
-    size: 2331
-    sha256: 49a8a6c999a979dd67752b25c7c8db13e32e6fdff4045cb229b255820b91ad3e
+    size: 1703
+    sha256: b031d5a50f9acbb1d930828f9e4321cb56f5c0a65b6c69bb7a16b6f8ff62a646
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-JP
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-JP.gpk
-    size: 2156
-    sha256: 15f3783206d58d143322ac48e0726ed2c63efe4cff5fc8f66843eb32bb4aae80
+    size: 1528
+    sha256: e2134ef07ab38b0b2c07b6052e2dc3760a627d4e495bc2e3af71daa313c13db9
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-KH
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-KH.gpk
-    size: 2371
-    sha256: 33ab37bb0585ab18053ccca76ab581db5e072cc41e978fb57e0dc2ffc0f35023
+    size: 1743
+    sha256: c1d5d67c93f175684365c6c394071356d27b6bdd806bf179ca306c936104f536
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-KN
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-KN.gpk
-    size: 1702
-    sha256: 43d0ce718862bc60d22ccd8e5759b93c98ecd82460cc238e2d0247ee695e19d6
+    size: 1074
+    sha256: b930f2bb4d9c89de7517d325a6d77b3ced6177eb2fd5bb166f04f2c06f38eae4
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-KR
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-KR.gpk
-    size: 2908
-    sha256: 11032b7b838225ca0ebced069b8c3ffa7101185be3cfd18eaf3a8ed7d91dfda3
+    size: 2280
+    sha256: 78e6e05cad177e693289869764458491d99fdb8bb0bcd7859b4462ae2286c2ad
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-KW
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-KW.gpk
-    size: 2245
-    sha256: 32099ce8aa94efbc32a9a6546abbaca642b0f1aec89362afe7820a3298d4745c
+    size: 1617
+    sha256: bb46408519c4cddaaa03b2b105a7477ebee1a95a8798419c4f11414e849a7a5c
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-KY
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-KY.gpk
-    size: 1947
-    sha256: cb1d86ab443e7d0394cd62b6d25d1a9c3be458d907601f6b65a0f41941ad91c5
+    size: 1319
+    sha256: 114a72f5c2e52f6fb2675157ed0959e7dd7b549a5d3da9a15f500afcbc4e1324
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-LI
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-LI.gpk
-    size: 2473
-    sha256: a13df11c37ebbf0a35abc29d2f9c7b1667a2706a8b18ba25a4fe2ab4fcde451f
+    size: 1845
+    sha256: a9788751ee7e60d370d668ea90a2e924267cbc10743e0ed8cdb163748a1c8c57
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-LS
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-LS.gpk
-    size: 1334
-    sha256: bb1b059716670e40a92aa7ba64d786e0febfbddf94dc4349f3c96bae4d7dd79d
+    size: 706
+    sha256: bc2032d86a4ac0fc19958444ed06cd4b8ab7151d943877ed5875cc1bcc7d28cf
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-LT
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-LT.gpk
-    size: 3634
-    sha256: 7fccea0bfe01fb61dab9e67a555b2694a4a79248eb731f67880e8c040a300d97
+    size: 3006
+    sha256: a48d6f405a9e7bfd2a884cefa345dae135e2d41e660db16a5a1522b28730817e
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-LU
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-LU.gpk
-    size: 3701
-    sha256: 09890260f77004036c0d08ca19dece7c3afebc3b969be9183697c46f8924edc1
+    size: 3073
+    sha256: a4ad866006373a5525171290514165268593e29b0f432f9a69c2b27cbd3adae2
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-LV
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-LV.gpk
-    size: 1702
-    sha256: e2a822487f2c76ca28ba49b2d95dc8fdb70805c267d1a1cc29f98c6b44354ae5
+    size: 1074
+    sha256: acc9a701a8fbfc7e9b34f188a1c2df9e4754853dab8f584c85f913772dd239bb
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-MC
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-MC.gpk
-    size: 1858
-    sha256: e7ccafdea3a93796a6e72a96b21ba4ef52f15aef69ee8bafa7676ddb349c7bf6
+    size: 1230
+    sha256: cf2ef90f06805c6a22affc26a77470621e1d0de0c00010060b42b44d6b3d1d1b
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-MH
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-MH.gpk
-    size: 1337
-    sha256: 133d0983856b5227ee1f18e7992a52b017ebfddec9fae24a34635d0d9db5859f
+    size: 709
+    sha256: 463e4fcdca5aa243ddb01ec46d0d101b86d9cfec1a7b72e725a190cfe1d3ece0
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-MK
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-MK.gpk
-    size: 2440
-    sha256: 62d71914bc3e96503bab0feb7432efa520cb07af2aec994b9c856366dfa0a597
+    size: 1812
+    sha256: b145df882ccf749d04f667a8580959100d8b45902499ba3ecbd7f42a5b1c25d2
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-MM
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-MM.gpk
-    size: 3283
-    sha256: e1a8e50cfa11195c9679f21124f3509232a068a076e1f1b8741327e9662b8673
+    size: 2655
+    sha256: b781f3096c3387e1d46d5ac7300d31d94102d6e76e82d0c6698108b677a85b08
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-MT
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-MT.gpk
-    size: 2360
-    sha256: bc9ee38cc5ba6bec52032e74b1b810ef68e455214fb81820a849b9925b97757e
+    size: 1732
+    sha256: ea6b0e23efe809d5a579afce49e93ce71c3922f98f20222ccb84969f2c5766cc
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-MU
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-MU.gpk
-    size: 2348
-    sha256: 224aa47d2307bb65d72904954691f06817b956341270ca051afedbb3098e4654
+    size: 1720
+    sha256: 49546abd25abed1087e80d09ee05b44238ab590348ca954e1274ee751a2b20c0
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-MX
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-MX.gpk
-    size: 11421
-    sha256: 8f4a9894963b109159bfb2c12cb85e63386313500d457401d3ede4b155033272
+    size: 10793
+    sha256: 7e53499f906883f4b9080ae60a0f0c93e3e247a48a9fc286ca0c9f00edd957e5
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-MY
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-MY.gpk
-    size: 3078
-    sha256: e94e8f50cacdd6b55c87b99effb06b392911b373a777d3920e329fcc313a2f12
+    size: 2450
+    sha256: ff3b9b3a905bfa0b09e198d5c24f3deeca1122ab3004186b72724f9c50d4998a
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-NE
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-NE.gpk
-    size: 2399
-    sha256: 02f48f986f9fe2b203fc22ce7a6661498c5f7b6f4dba1ab36047f4bfdfe4ebd1
+    size: 1771
+    sha256: e1fac00da94ff4710fa328a124181c6e91e741d5d0b37e802e37ce4955282239
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-NG
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-NG.gpk
-    size: 1643
-    sha256: d09be11893af3477bffd1d3e332368b5f733cf69f2fa8759ebebaf2d3ecd82f0
+    size: 1015
+    sha256: 93c495d0558e26368a37a93c0633bc76168e27d52f4b1755b66c2be792c0ffc6
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-NL
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-NL.gpk
-    size: 2827
-    sha256: b9b5840ee88b7f543707fc62f021cd698d9916d1a4ea2d052c199c7ac83d8c64
+    size: 2199
+    sha256: 96d1b16b4d443553d61a64b4c4ce1759e4dad8f52f839ed38de232f077eae8ae
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-NO
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-NO.gpk
-    size: 2898
-    sha256: 3e3808bf168c3182388968535df11182e4c9c4de2b9eb889a23343eee57304e2
+    size: 2270
+    sha256: 1c2675a3b39e847cfc2fa77e098550fc0a8e4884d9fd697a23c8acec7613fc33
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-NP
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-NP.gpk
-    size: 2335
-    sha256: 01315eebab4f3d13c7488946b96ddc6cee74b1540ce16231ef56c2908e2b0ea9
+    size: 1707
+    sha256: 5a96cbdde82acf96b39380c0cac836c9ed44042f2d329e7eeb0b4065f207f9cf
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-NZ
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-NZ.gpk
-    size: 2051
-    sha256: 72ede66fa8d28b61a9f346781ee88aca7e5086c71e62b21549e4dcf365bae2b3
+    size: 1423
+    sha256: 16435e3e4777d63bb2f1a55471801b2871d1982188648fe518b549f2e0f0f05d
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-OM
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-OM.gpk
-    size: 1978
-    sha256: 3d1772e16e00a54c0f2d279ab495b36ac78d589a18848df10edd1a5635c07339
+    size: 1350
+    sha256: d03381bd5f02526d28ead89f634e67b3fc273996f68f4f840a9f7c58c74b5ac6
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-PA
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-PA.gpk
-    size: 1752
-    sha256: e4fd3230a717d3e902a94fbdc704122bef951fc12f1fe770e4bf1d49d6f991b9
+    size: 1124
+    sha256: babad358b5215dfa1f278884105580170e33f3dfc2b9c4f5530a0efcbc6cd7da
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-PE
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-PE.gpk
-    size: 2275
-    sha256: b208d14e492053720b894a4447da1a4084c09e5045fa558299399d3b7da3c768
+    size: 1647
+    sha256: dcbcac9787197aed07b4322e23cb63010f8dd475336761aefdface74288d1e9e
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-PG
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-PG.gpk
-    size: 1294
-    sha256: 78080507ac69ac7660bfc4b995b41b3e3784c1efa504b5d7630c5a16d46b4a72
+    size: 666
+    sha256: f388cc6d3ea5913162701e7ec2ec7cdc160e0eae941a9ba873052be06a44b0be
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-PH
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-PH.gpk
-    size: 1493
-    sha256: 22c55148d56e0214633a69c3c293c178596ba2a52915b3c7474d5ffac001e285
+    size: 865
+    sha256: 87635d6fd0466cd4027a535360c623da02b2d19bfc5b4fff58853dd18a431af7
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-PK
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-PK.gpk
-    size: 2077
-    sha256: 2387d627d36e6a0e05cfe1ef08e721f21b5067f055506cd4cdf28db41826fa33
+    size: 1449
+    sha256: 5e9f607bcbfbfe743309cb5d361701a67cc1267ef6a36dc66e1f2e2805825eae
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-PL
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-PL.gpk
-    size: 3891
-    sha256: 53d2e32c20f2a6e8ed56d6e8e0681ecab4c812928fe7e10769c7a15b2f86ce9d
+    size: 3263
+    sha256: 9feb7a6395459102d24a7832833e231b5cb6483f39acffbcdc0d58fb70719457
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-PR
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-PR.gpk
-    size: 3760
-    sha256: 82d55b7fd92f8c23346dca65589a9fc3a3510a5d15651a3d80789961d0e0a6bf
+    size: 3132
+    sha256: 163eb26b9deb2c7bdf7114f56e438aa05fcb810d71a1e4a9f7c30353631762d1
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-PT
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-PT.gpk
-    size: 2988
-    sha256: f00799ba0bc0d1f1d7fa2834e501a683a8834181cda35939305e222be4254f41
+    size: 2360
+    sha256: e4bc15de1a99095b620f870858717a0f7104edd842aebd3c64ea402b48868330
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-PY
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-PY.gpk
-    size: 1669
-    sha256: a25af1d0bd6400f940567c8b6638328a265fa1109165e91131a12728f47a89e5
+    size: 1041
+    sha256: 4b6cddd005be01367cd65cd2d053eb7e06982b0751757214c342ce599e6fc271
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-QA
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-QA.gpk
-    size: 2036
-    sha256: f997fe548daca2cf6e80535147d26f5737940f8fe1708d5e9f8c0c5a3888df50
+    size: 1408
+    sha256: 8638ee7aa0a5d357eb6c0a87ae52da41618e04cbf8c00fccf5895d28e48a567c
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-RO
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-RO.gpk
-    size: 3074
-    sha256: 343acdb46dd0420a1ef2510e8644d85f424ae0c51d1c8a72c79866aa4c6781c5
+    size: 2446
+    sha256: a5184b559554ae21543a274019cfaa58d9162fb34a40ac22343acc563ceeccfe
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-RS
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-RS.gpk
-    size: 2679
-    sha256: 3950c5c5c6ea1aa6d47458ebe709e03f5ba603132621a61ee6454b581aa9480d
+    size: 2051
+    sha256: b45a881d36802e3078e7671a355602fced548ebe2e0fc0e85e3e6a848d2dc8b7
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-RU
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-RU.gpk
-    size: 24091
-    sha256: f0780d604e52ef7f5f7dbdb03b35f17e8da1b82e16fe60b78af16c035e376400
+    size: 23463
+    sha256: 3288adbe0841790c0c5abef87a057ef191507247afb99082f87dfb74213f8d22
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-SA
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-SA.gpk
-    size: 2161
-    sha256: acb1f67e29b8f5cd0a99cfdaa8be526c4846cbc1527b749c974f1c6805f3419f
+    size: 1533
+    sha256: 827db824a5397ec3d260ff3fe116c3dd2793ca63d1b8dde214fc0bbb77d3d520
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-SB
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-SB.gpk
-    size: 1333
-    sha256: f285a4fdac0c5088ef16cc2f0daf2023c9826b5f33e45a8d31c8d9052772b1c4
+    size: 705
+    sha256: 931b00372a6c931bf664885078efcbae90f6b74071945f22f607b08ea7e22774
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-SC
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-SC.gpk
-    size: 2270
-    sha256: cea6b9d37d9de61b4c26509960f6e4fb534ba7cd044470968b899f0eb837f374
+    size: 1642
+    sha256: cadca9293aad54e11083202b0edfd1eedc01d6758937224c19ef5761b164b43d
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-SE
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-SE.gpk
-    size: 2834
-    sha256: 9a285120080e2da2522a8d00cd52fc479724e73c7ae202a7e2eb50aad51f56d7
+    size: 2206
+    sha256: e04a919e8af79ec8a42f93e04d21c6b58066b8fca7487f33de817f604323faaa
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-SG
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-SG.gpk
-    size: 1977
-    sha256: 43398e204737c839756cb8a2afecadd65a94c890e9629e8f384c5a3ccc051108
+    size: 1349
+    sha256: 5eea58119bbef706ba1e3733e9f11145aa52e8585cfba745e2750184f0dc0e77
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-SI
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-SI.gpk
-    size: 3081
-    sha256: 5205d4324ac394c3923759ff9f37925beff4d9feaf1e9754a9333c83fc641923
+    size: 2453
+    sha256: 15c51f9cecfe11af987e4f8474766bab63ea29c6aa3f53793163f50f9aead272
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-SK
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-SK.gpk
-    size: 11333
-    sha256: bcd0aa5f3b2c46b0b48eb14875b3d94494f9cf7b086c994e6fd580f211a26459
+    size: 10705
+    sha256: eb39648aaedd10026854508e39c6d0a038836e723c91d59f6102d3103d408894
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-SM
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-SM.gpk
-    size: 1475
-    sha256: 957abf124743815a78e1aee1ddbe183622ac059c3fe7126c9cd80f31c4029133
+    size: 847
+    sha256: d4eab45c6f2b2d783129ce5ffd78337bd0c7e600fb27d5f8a63eb2d9e2400c3a
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-SR
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-SR.gpk
-    size: 1879
-    sha256: ae1534fe76729d26f613c51d71c6d84b0abc26a33aa531c81477f4f21250b16b
+    size: 1251
+    sha256: b04e250de4fbe9b15e218d8c6b70e9354aaa890127672f7d69d2f6333e1438bf
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-SX
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-SX.gpk
-    size: 1884
-    sha256: b1719f1326451793f1f2ed1c198050a1a43833b9ada1a8b14e86123b7b4787b3
+    size: 1256
+    sha256: e77263fc0d7be49ff0178c9e90cd6c0084265e47ad979c02a6a7816879dfa445
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-TH
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-TH.gpk
-    size: 2371
-    sha256: ba583f4492c24e5b961fcd600155d293f9b39037f203e0243befaac436e2b354
+    size: 1743
+    sha256: 32d824a4a59192403d7939a1286035f962d7655132676b519c82fee0d196172d
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-TN
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-TN.gpk
-    size: 1483
-    sha256: 84e3e1fa05765890df3f401fa2f8f8d8d2eb5dafff6a9cc0bb460776449fae12
+    size: 855
+    sha256: 5b0b979d708f25b9deaaf987c3c9614869f096928ea620ba5c7d21f0b0f859a0
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-TO
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-TO.gpk
-    size: 1252
-    sha256: f8f6888e690b90be1a6e6f2e52e6f37b5a53ff36ea7ef16bf390776914e8e335
+    size: 624
+    sha256: ca648fa48aca1793a78e407f7e3039c16876bc01430700c14f42cfb651297ee1
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-TR
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-TR.gpk
-    size: 1757
-    sha256: 42e9b41d50f286a57a8e9ebebe0994474a053df5fbafd0a5c6284680e1ffdc9a
+    size: 1129
+    sha256: 35459ce7274b88c767a08655960b6743373c55779a88f689f7c92160a4718383
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-TV
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-TV.gpk
-    size: 1469
-    sha256: 094858bd002d7bce6e1722c0524ea8ba88e4248932c433da9272f159ed8d472b
+    size: 841
+    sha256: 95d2735c1ba40a2547ebd457fc9979e96b2c7ef4b4d67242b0dc956398acaaea
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-TW
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-TW.gpk
-    size: 2179
-    sha256: cc69313e638565e896400c0c45b0ed9c4227af68e7a77ca829b4f21d56189641
+    size: 1551
+    sha256: 8188a3ecd86dc3cdc1aca137c56172935f92c6dcb1801dec1d609ac4c2753f69
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-TZ
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-TZ.gpk
-    size: 1600
-    sha256: cfe56526ea06fea4c9eaccbafa7e544c06b62f0feef8d7b3fce0838174f087c6
+    size: 972
+    sha256: 529c9772ba055a4a3caa0eb057df10eae783be580b3218b4c1c3e3051162bd43
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-US
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-US.gpk
-    size: 25452
-    sha256: 723afa3738658820e7164f0d572b08ea242d2f29701973ea14a711119835874f
+    size: 24824
+    sha256: 8573584f45f064f3915a502e193a30e1cd187cef735f0b53f7284b3d45f22fb7
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-UY
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-UY.gpk
-    size: 1718
-    sha256: 2d510f76203aa648c4ef702939d3be0700b652e9a1688976c23d2bd316a38207
+    size: 1090
+    sha256: 26f252e2e0c9225d1a7b990b59414b076c0fdb7b4928a97a434a802618b28887
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-VC
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-VC.gpk
-    size: 2672
-    sha256: 04b1c52c91cfa1cafbe2bbc7c2d4a4ee643ebc50ef53a7b4eeae8c7bce467e93
+    size: 2044
+    sha256: 96b00903f3d931a680203e5071df25e5b980be0099b315c46f35c6cbfeb4ea11
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-VG
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-VG.gpk
-    size: 2253
-    sha256: 36234197e991d668f7b1d8a7975edcc4b21fea1d04882d0ecfaca0fe9c4487ef
+    size: 1625
+    sha256: 705826868b414b2b126700b2715b8dc355606dbb6e59271b7a795d80510490d7
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-VI
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-VI.gpk
-    size: 1956
-    sha256: cfa2c4b6001ae828b21c20a85d9a157516ee90c1d1c53ce7a153c9465843e696
+    size: 1328
+    sha256: 4936e700558ba205bac5ca0df94ee44f2427773303fafef43ddcc1b66f5d85af
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-VN
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-VN.gpk
-    size: 1569
-    sha256: 852bbf842e3bffc979750f7240e6596defaa36ef6ea26abceb67d64e95e4ee05
+    size: 941
+    sha256: 71cc73cfc06e1367d9882c2a5f733e645408d98b0f8490f5f90ebaadca70eead
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-VU
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-VU.gpk
-    size: 1331
-    sha256: 87b9a2b1977d4413e80836f35bcebaa15dcdc797c912e53fe4fdc5ba6ab70cf7
+    size: 703
+    sha256: 0ce0fb4b033064f9d4b6114775f0927ac3dd7b913852814223ed23eb4d2bac01
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-WS
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-WS.gpk
-    size: 1472
-    sha256: 6ce01d321859072750ef31e3afe5913e837b07f221c2c369045157909e9b8c5e
+    size: 844
+    sha256: dddbba210ac74b484c665d5e7491c0ecfb4b016aed73e85ec0311770274d3fe9
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-XK
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-XK.gpk
-    size: 2069
-    sha256: 6df0643a6118843f194384e6084596b8373e0870c511139ac2c53e90bf8128e4
+    size: 1441
+    sha256: a004ec709a710dfe65c695857aba50b4d2da106721666aa0aceb693d2d0e3625
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-country-ZA
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/fuzzymatch/releases/download/data/entityforms/2026.12.05/entityforms-country-ZA.gpk
-    size: 1838
-    sha256: 91602ad691ed2b32c78e93ec994c1c4ab2222c8931fba65aee4e0a249fac7777
+    size: 1210
+    sha256: d7f533d979b89a82b6992488bd25a0b91c9f3267ff587c79e4365b7ed7f27e6a
     license: CC0-1.0
     attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
   - name: entityforms-lang-af

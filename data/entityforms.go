@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"maps"
 	"os"
-	"path/filepath"
 	"slices"
 	"strings"
 	"time"
@@ -89,36 +88,29 @@ var cnForms = [][]string{
 	{"个体工商户"},
 }
 
-func countrySources(time.Time) map[string]string {
+var cnFiles = []string{"cn-company-law.html", "cn-entity-types.doc", "cn-partnership-registration.html"}
+
+func countrySources() map[string]string {
 	return map[string]string{
 		"elf-code-list.csv": elfURL, "cn-entity-types.doc": cnTypesURL, "cn-company-law.html": cnLawURL,
 		"cn-partnership-registration.html": cnPartnershipURL,
 	}
 }
 
-func languageSources(lang string) func(time.Time) map[string]string {
-	return func(time.Time) map[string]string {
-		base := "https://raw.githubusercontent.com/openvenues/libpostal/" + libpostalTag + "/"
-		out := map[string]string{"libpostal-LICENSE": base + "LICENSE"}
-		for _, l := range libpostalLists {
-			if slices.Contains(strings.Fields(l.langs), lang) {
-				out[sourceName(lang, l.name)] = base + "resources/dictionaries/" + lang + "/" + l.name + ".txt"
-			}
+func languageSources(lang string) map[string]string {
+	base := "https://raw.githubusercontent.com/openvenues/libpostal/" + libpostalTag + "/"
+	out := map[string]string{"libpostal-LICENSE": base + "LICENSE"}
+	for _, l := range libpostalLists {
+		if slices.Contains(strings.Fields(l.langs), lang) {
+			out[sourceName(lang, l.name)] = base + "resources/dictionaries/" + lang + "/" + l.name + ".txt"
 		}
-		for _, l := range []string{"all", lang} {
-			if slices.Contains(strings.Fields(ambiguousLanguages), l) {
-				out[sourceName(l, "ambiguous_expansions")] = base + "resources/dictionaries/" + l + "/ambiguous_expansions.txt"
-			}
+	}
+	for _, l := range []string{"all", lang} {
+		if slices.Contains(strings.Fields(ambiguousLanguages), l) {
+			out[sourceName(l, "ambiguous_expansions")] = base + "resources/dictionaries/" + l + "/ambiguous_expansions.txt"
 		}
-		return out
 	}
-}
-
-func EntityformsSources(pkg string) string {
-	if lang, ok := strings.CutPrefix(pkg, EntityformsLang); ok {
-		return filepath.Join(EntityformsTable, lang, "sources")
-	}
-	return filepath.Join(EntityformsTable, "countries", "sources")
+	return out
 }
 
 func entityLanguages() []string {
@@ -131,39 +123,56 @@ func entityLanguages() []string {
 	return slices.Sorted(maps.Keys(set))
 }
 
-const (
-	EntityformsTable   = "entityforms"
-	EntityformsCountry = EntityformsTable + "-country-"
-	EntityformsLang    = EntityformsTable + "-lang-"
-)
+const EntityformsTable = "entityforms"
 
 func Recipes() map[string]build.Recipe {
-	out := map[string]build.Recipe{}
+	var units []string
 	for _, cc := range strings.Fields(elfCountries) {
-		attribution := "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)"
-		if cc == "CN" {
-			attribution += "; 关于市场主体统计分类的划分规定 (2023, " + cnTypesURL + "), 中华人民共和国公司法 (2023) article 7 (" +
-				cnLawURL + ") and 中华人民共和国合伙企业登记管理办法 (2019) article 7 (" + cnPartnershipURL + ")"
-		}
-		out[EntityformsCountry+cc] = build.Recipe{
-			License: "CC0-1.0", Attribution: attribution, Snapshot: true, Sources: countrySources,
-			Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
-				return countryForms(sources, cc)
-			},
-		}
+		units = append(units, datapack.CountryUnit+cc)
 	}
 	for _, lang := range entityLanguages() {
-		out[EntityformsLang+lang] = build.Recipe{
+		units = append(units, datapack.LangUnit+lang)
+	}
+	return map[string]build.Recipe{EntityformsTable: {
+		Snapshot: true,
+		Sources: func(time.Time) map[string]string {
+			out := countrySources()
+			for _, lang := range entityLanguages() {
+				maps.Copy(out, languageSources(lang))
+			}
+			return out
+		},
+		Units: units,
+		Unit:  entityformsUnit,
+	}}
+}
+
+func entityformsUnit(unit string) build.Package {
+	if lang, ok := strings.CutPrefix(unit, datapack.LangUnit); ok {
+		return build.Package{
 			License: "MIT",
 			Attribution: "libpostal " + libpostalTag + " dictionaries, Copyright (c) 2015 openvenues, licensed " +
 				"under the MIT License, whose text is included in the package (https://github.com/openvenues/libpostal)",
-			Snapshot: true, Sources: languageSources(lang),
+			Files: slices.Collect(maps.Keys(languageSources(lang))),
 			Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
 				return languageForms(sources, lang)
 			},
 		}
 	}
-	return out
+	cc := strings.TrimPrefix(unit, datapack.CountryUnit)
+	p := build.Package{
+		License: "CC0-1.0", Attribution: "ISO 20275 entity legal forms code list v1.6 by GLEIF, CC0 (https://www.gleif.org)",
+		Files: []string{"elf-code-list.csv"},
+		Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
+			return countryForms(sources, cc)
+		},
+	}
+	if cc == "CN" {
+		p.Attribution += "; 关于市场主体统计分类的划分规定 (2023, " + cnTypesURL + "), 中华人民共和国公司法 (2023) article 7 (" +
+			cnLawURL + ") and 中华人民共和国合伙企业登记管理办法 (2019) article 7 (" + cnPartnershipURL + ")"
+		p.Files = append(p.Files, cnFiles...)
+	}
+	return p
 }
 
 func sourceName(lang, list string) string { return "libpostal-" + lang + "-" + list + ".txt" }

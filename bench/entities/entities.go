@@ -2,12 +2,12 @@ package entities
 
 import (
 	"io"
-	"maps"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 
+	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 
 	"github.com/ZhijieGears/fuzzymatch"
@@ -19,22 +19,39 @@ func Load(bench string, packages ...string) *data.EntitySets {
 	if err != nil {
 		panic(err)
 	}
-	dir := filepath.Join(cache, "fuzzymatch-bench", "entityforms", strings.Join(packages, ","))
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	dir := filepath.Join(cache, "fuzzymatch-bench", data.EntityformsTable)
+	args := []string{"build", data.EntityformsTable, filepath.Join(bench, "..", "data", data.EntityformsTable, "sources"), dir}
+	if err := build.Run(fuzzymatch.Manifest, data.Recipes(), args, io.Discard); err != nil {
 		panic(err)
 	}
-	recipes := data.Recipes()
-	if len(packages) == 0 {
-		packages = slices.Sorted(maps.Keys(recipes))
-	}
-	for _, p := range packages {
-		sources := filepath.Join(bench, "..", "data", data.EntityformsSources(p))
-		if err := build.Run(fuzzymatch.Manifest, recipes, []string{"build", p, sources, dir}, io.Discard); err != nil {
+	if len(packages) > 0 {
+		sub := filepath.Join(dir, strings.Join(packages, ","))
+		if err := os.MkdirAll(sub, 0o750); err != nil {
 			panic(err)
 		}
+		for _, p := range packages {
+			b, err := os.ReadFile(filepath.Join(dir, p+".gpk"))
+			if err != nil {
+				panic(err)
+			}
+			root, err := os.OpenRoot(sub)
+			if err != nil {
+				panic(err)
+			}
+			if err := datapack.WriteFile(root, p+".gpk", b); err != nil {
+				panic(err)
+			}
+			_ = root.Close()
+		}
+		dir = sub
 	}
-	e, err := data.NewEntitySets(dir, fuzzymatch.Manifest, func(string) bool { return false })
+	s, err := datapack.Load(dir, fuzzymatch.Manifest, nil)
 	if err != nil {
+		panic(err)
+	}
+	units := gearkit.NewUnits(gearkit.Config{})
+	e := data.NewEntitySets(s, units)
+	if err := units.Start(); err != nil {
 		panic(err)
 	}
 	return e
