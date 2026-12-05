@@ -9,6 +9,7 @@ operations:
   encodePhonetic: {call: request}
   matchAbbreviations: {call: request}
   compareEntities: {call: request}
+  dedupRecords: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

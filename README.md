@@ -20,6 +20,7 @@
 - `encodePhonetic`：名字的读音码，码相同就算读音相近：Soundex、Refined Soundex、Metaphone、Double Metaphone、NYSIIS、Match Rating、Kölner Phonetik、Caverphone 2 与 Daitch–Mokotoff，照 Apache Commons Codec 1.23.0 的默认设置。除了 Daitch–Mokotoff，值先转成大写、去掉变音符号，A–Z 以外的字母不读。拉丁字母以外的名字先转写（lexical 的 `toPinyin`、`romanize`）再编码：读音的比较就是“转写后比”。
 - `matchAbbreviations`：简称是不是全称的缩写（IBM 与 International Business Machines，北大 与 北京大学），照 Schwartz 与 Hearst（2003）的算法；汉字、假名与谚文音节都算词首。对上时给出简称对应的那一段全称。
 - `compareEntities`：同一家公司、同一个人、同一个地址的两种写法有多像（`kind`: `company`、`person`、`address`）。两边先做大小写折叠、切成词（汉字、假名与谚文音节一字一词）。公司名去掉两端的组织形式（GmbH、Inc.、S.A.、株式会社、有限公司）再按 `token_sort_ratio` 比，两边都有组织形式时 `forms_match` 说它们是不是同一种；人名去掉称谓（Dr.、Mr）、后缀与学位（Jr.、PhD），“姓, 名”倒回来，再逐词配对（Jaro-Winkler，首字母与以它开头的词算相同，没配上的首字母不扣分）；地址把街道类型、方位、单元、楼层与邮政信箱的缩写写全（St. → street，Hauptstr. → haupt straße），有几种全称的缩写（Tr：terrace、trail）取对方有的那一种，再按 `token_sort_ratio` 比，`numbers_match` 说门牌这类带数字的词是不是一样。结果带两边比较的核心部分与去掉的词，调用方看得到依据。
+- `dedupRecords`：一批记录（最多 10000 条）里哪些是同一个：每个字段一种度量与权重，两边都有值的字段加权平均，不低于阈值的成对，按传递关系并成簇。分块规则（完整值、前几个字、读音码）决定哪些记录要比；不分块时两两都比，记录多时会用完时间预算而报 `gear.timeout`。
 
 字符串按给出的样子比较：Unicode 规范形式、全半角、大小写、繁简与转写（拼音、罗马字）都不在这里做，调用方先用 lexical 的 `normalizeText`、`convertChinese`、`toPinyin`、`romanize`。
 

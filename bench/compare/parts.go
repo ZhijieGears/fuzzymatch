@@ -141,6 +141,9 @@ var Parts = []Part{
 	{"实体对齐", "compare-entities.json", all, []string{"similarity", "a", "b", "forms_match", "numbers_match"}, []Candidate{
 		{Own, ownEntity, "own-entities"},
 	}},
+	{"记录去重", "dedup-records.json", all, []string{"pairs", "clusters"}, []Candidate{
+		{Own, ownDedup, "own"},
+	}},
 }
 
 func ownAbbreviation(c map[string]any) string {

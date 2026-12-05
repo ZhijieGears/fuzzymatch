@@ -81,6 +81,109 @@ func (s *AbbreviationResult) SetLongForm(val OptString) {
 	s.LongForm = val
 }
 
+// Ref: #/components/schemas/Blocking
+type Blocking struct {
+	Field  string         `json:"field"`
+	Method BlockingMethod `json:"method"`
+	// Prefix only.
+	Length OptInt `json:"length"`
+	// Phonetic only; soundex when not given.
+	Algorithm OptPhoneticAlgorithm `json:"algorithm"`
+}
+
+// GetField returns the value of Field.
+func (s *Blocking) GetField() string {
+	return s.Field
+}
+
+// GetMethod returns the value of Method.
+func (s *Blocking) GetMethod() BlockingMethod {
+	return s.Method
+}
+
+// GetLength returns the value of Length.
+func (s *Blocking) GetLength() OptInt {
+	return s.Length
+}
+
+// GetAlgorithm returns the value of Algorithm.
+func (s *Blocking) GetAlgorithm() OptPhoneticAlgorithm {
+	return s.Algorithm
+}
+
+// SetField sets the value of Field.
+func (s *Blocking) SetField(val string) {
+	s.Field = val
+}
+
+// SetMethod sets the value of Method.
+func (s *Blocking) SetMethod(val BlockingMethod) {
+	s.Method = val
+}
+
+// SetLength sets the value of Length.
+func (s *Blocking) SetLength(val OptInt) {
+	s.Length = val
+}
+
+// SetAlgorithm sets the value of Algorithm.
+func (s *Blocking) SetAlgorithm(val OptPhoneticAlgorithm) {
+	s.Algorithm = val
+}
+
+// The key of a record under a rule, from its value of field after RapidFuzz's default_process (lower
+// case, letters and numbers only): exact, the whole value; prefix, its first length code points;
+// phonetic, each of the codes of algorithm (on the value as given). Records with an empty value have
+// no key.
+// Ref: #/components/schemas/BlockingMethod
+type BlockingMethod string
+
+const (
+	BlockingMethodExact    BlockingMethod = "exact"
+	BlockingMethodPrefix   BlockingMethod = "prefix"
+	BlockingMethodPhonetic BlockingMethod = "phonetic"
+)
+
+// AllValues returns all BlockingMethod values.
+func (BlockingMethod) AllValues() []BlockingMethod {
+	return []BlockingMethod{
+		BlockingMethodExact,
+		BlockingMethodPrefix,
+		BlockingMethodPhonetic,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s BlockingMethod) MarshalText() ([]byte, error) {
+	switch s {
+	case BlockingMethodExact:
+		return []byte(s), nil
+	case BlockingMethodPrefix:
+		return []byte(s), nil
+	case BlockingMethodPhonetic:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *BlockingMethod) UnmarshalText(data []byte) error {
+	switch BlockingMethod(data) {
+	case BlockingMethodExact:
+		*s = BlockingMethodExact
+		return nil
+	case BlockingMethodPrefix:
+		*s = BlockingMethodPrefix
+		return nil
+	case BlockingMethodPhonetic:
+		*s = BlockingMethodPhonetic
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 type CompareEntitiesOK struct {
 	Results []EntityResult `json:"results"`
 }
@@ -183,6 +286,181 @@ func (s *CompareStringsOK) GetResults() []CompareResult {
 // SetResults sets the value of Results.
 func (s *CompareStringsOK) SetResults(val []CompareResult) {
 	s.Results = val
+}
+
+// Ref: #/components/schemas/DedupField
+type DedupField struct {
+	Name       string        `json:"name"`
+	Metric     Metric        `json:"metric"`
+	Preprocess OptPreprocess `json:"preprocess"`
+	Weight     OptFloat64    `json:"weight"`
+}
+
+// GetName returns the value of Name.
+func (s *DedupField) GetName() string {
+	return s.Name
+}
+
+// GetMetric returns the value of Metric.
+func (s *DedupField) GetMetric() Metric {
+	return s.Metric
+}
+
+// GetPreprocess returns the value of Preprocess.
+func (s *DedupField) GetPreprocess() OptPreprocess {
+	return s.Preprocess
+}
+
+// GetWeight returns the value of Weight.
+func (s *DedupField) GetWeight() OptFloat64 {
+	return s.Weight
+}
+
+// SetName sets the value of Name.
+func (s *DedupField) SetName(val string) {
+	s.Name = val
+}
+
+// SetMetric sets the value of Metric.
+func (s *DedupField) SetMetric(val Metric) {
+	s.Metric = val
+}
+
+// SetPreprocess sets the value of Preprocess.
+func (s *DedupField) SetPreprocess(val OptPreprocess) {
+	s.Preprocess = val
+}
+
+// SetWeight sets the value of Weight.
+func (s *DedupField) SetWeight(val OptFloat64) {
+	s.Weight = val
+}
+
+// Ref: #/components/schemas/DedupPair
+type DedupPair struct {
+	// Position of the first record.
+	A int `json:"a"`
+	// Position of the second record.
+	B          int     `json:"b"`
+	Similarity float64 `json:"similarity"`
+}
+
+// GetA returns the value of A.
+func (s *DedupPair) GetA() int {
+	return s.A
+}
+
+// GetB returns the value of B.
+func (s *DedupPair) GetB() int {
+	return s.B
+}
+
+// GetSimilarity returns the value of Similarity.
+func (s *DedupPair) GetSimilarity() float64 {
+	return s.Similarity
+}
+
+// SetA sets the value of A.
+func (s *DedupPair) SetA(val int) {
+	s.A = val
+}
+
+// SetB sets the value of B.
+func (s *DedupPair) SetB(val int) {
+	s.B = val
+}
+
+// SetSimilarity sets the value of Similarity.
+func (s *DedupPair) SetSimilarity(val float64) {
+	s.Similarity = val
+}
+
+// Ref: #/components/schemas/DedupRequest
+type DedupRequest struct {
+	Fields    []DedupField              `json:"fields"`
+	Blocking  []Blocking                `json:"blocking"`
+	Threshold float64                   `json:"threshold"`
+	Records   []DedupRequestRecordsItem `json:"records"`
+}
+
+// GetFields returns the value of Fields.
+func (s *DedupRequest) GetFields() []DedupField {
+	return s.Fields
+}
+
+// GetBlocking returns the value of Blocking.
+func (s *DedupRequest) GetBlocking() []Blocking {
+	return s.Blocking
+}
+
+// GetThreshold returns the value of Threshold.
+func (s *DedupRequest) GetThreshold() float64 {
+	return s.Threshold
+}
+
+// GetRecords returns the value of Records.
+func (s *DedupRequest) GetRecords() []DedupRequestRecordsItem {
+	return s.Records
+}
+
+// SetFields sets the value of Fields.
+func (s *DedupRequest) SetFields(val []DedupField) {
+	s.Fields = val
+}
+
+// SetBlocking sets the value of Blocking.
+func (s *DedupRequest) SetBlocking(val []Blocking) {
+	s.Blocking = val
+}
+
+// SetThreshold sets the value of Threshold.
+func (s *DedupRequest) SetThreshold(val float64) {
+	s.Threshold = val
+}
+
+// SetRecords sets the value of Records.
+func (s *DedupRequest) SetRecords(val []DedupRequestRecordsItem) {
+	s.Records = val
+}
+
+// Field name to value; fields not named in fields are ignored.
+type DedupRequestRecordsItem map[string]string
+
+func (s *DedupRequestRecordsItem) init() DedupRequestRecordsItem {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+// Ref: #/components/schemas/DedupResult
+type DedupResult struct {
+	// The matching pairs, by a then b.
+	Pairs []DedupPair `json:"pairs"`
+	// Groups of two or more records, each in ascending order, by their first record.
+	Clusters [][]int `json:"clusters"`
+}
+
+// GetPairs returns the value of Pairs.
+func (s *DedupResult) GetPairs() []DedupPair {
+	return s.Pairs
+}
+
+// GetClusters returns the value of Clusters.
+func (s *DedupResult) GetClusters() [][]int {
+	return s.Clusters
+}
+
+// SetPairs sets the value of Pairs.
+func (s *DedupResult) SetPairs(val []DedupPair) {
+	s.Pairs = val
+}
+
+// SetClusters sets the value of Clusters.
+func (s *DedupResult) SetClusters(val [][]int) {
+	s.Clusters = val
 }
 
 type EncodePhoneticOK struct {
@@ -811,6 +1089,52 @@ func (o OptInt) Get() (v int, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptInt) Or(d int) int {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPhoneticAlgorithm returns new OptPhoneticAlgorithm with value set to v.
+func NewOptPhoneticAlgorithm(v PhoneticAlgorithm) OptPhoneticAlgorithm {
+	return OptPhoneticAlgorithm{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPhoneticAlgorithm is optional PhoneticAlgorithm.
+type OptPhoneticAlgorithm struct {
+	Value PhoneticAlgorithm
+	Set   bool
+}
+
+// IsSet returns true if OptPhoneticAlgorithm was set.
+func (o OptPhoneticAlgorithm) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPhoneticAlgorithm) Reset() {
+	var v PhoneticAlgorithm
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPhoneticAlgorithm) SetTo(v PhoneticAlgorithm) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPhoneticAlgorithm) Get() (v PhoneticAlgorithm, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPhoneticAlgorithm) Or(d PhoneticAlgorithm) PhoneticAlgorithm {
 	if v, ok := o.Get(); ok {
 		return v
 	}

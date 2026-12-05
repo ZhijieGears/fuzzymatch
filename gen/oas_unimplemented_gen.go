@@ -50,6 +50,20 @@ func (UnimplementedHandler) CompareStrings(ctx context.Context, req *CompareRequ
 	return r, ht.ErrNotImplemented
 }
 
+// DedupRecords implements dedupRecords operation.
+//
+// Two records are compared when they share a blocking key under some rule, or always when there are no
+// rules. Their similarity is the weighted mean of the similarities of the fields both have (not
+// empty); fields that either lacks do not count, and records with no field in common are not compared.
+// Pairs at or above threshold match; clusters are the connected groups of matching records (a matches
+// b and b matches c puts a, b and c together). With no blocking, n records make n(n-1)/2 comparisons:
+// block large sets, or the time budget (Gear-Timeout) runs out with gear.timeout.
+//
+// POST /records/dedup
+func (UnimplementedHandler) DedupRecords(ctx context.Context, req *DedupRequest) (r *DedupResult, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // EncodePhonetic implements encodePhonetic operation.
 //
 // Two values sound alike when they share a code. The algorithms are defined on the Latin alphabet:

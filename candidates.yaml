@@ -115,4 +115,14 @@ functions:
         - {name: openvenues/gopostal, project: https://github.com/openvenues/gopostal, version: v0.0.0-20240426055609-4fe3a773f519, lang: go, license: MIT, why: "libpostal 的 cgo 绑定，expand_address 给地址的全部展开写法；要装 libpostal 的 C 库与约 2 GB 的模型数据，只管地址，不管公司名与人名，没有跑"}
         - {name: cleanco（Python）, project: https://github.com/psolin/cleanco, version: v1.0, lang: python, license: MIT, why: 去掉公司名的组织形式，自带的表只有几十个国家；要 Python 宿主，没有跑}
 
-  "多字段记录去重（阈值）": []
+  "多字段记录去重（阈值）":
+    - part: 记录去重
+      status: 进行中
+      note: "dedupRecords：每个字段一种 compareStrings 的度量、可选预处理与权重；两条记录的相似度是两边都有值的字段的加权平均（缺值的字段不计，没有共同字段的不比），不低于 threshold 的成对，按传递关系并成簇（并查集）。分块：按字段的完整值、前 length 个码位（都在 default_process 之后）或读音码（encodePhonetic 的算法），共有一个键的才比；不分块时两两都比，n 条比 n(n-1)/2 次，超过时间预算（Gear-Timeout）报 gear.timeout，每比 4096 对查一次。用例 6 组（13 条记录：拼写、顺序、缺值、中文、变音符号），期望值由 RapidFuzz 3.14.7 的打分器与 Apache Commons Codec 1.23.0 的 Soundex 照契约的规则算出（bench/results/2026-12-05-records/）。还没有：按字段学权重（Fellegi–Sunter 的 m/u 概率）、排序邻域法"
+      refs: [{title: "I. P. Fellegi, A. B. Sunter, A theory for record linkage, JASA 64 (1969)"}, {title: "P. Christen, A survey of indexing techniques for scalable record linkage and deduplication, IEEE TKDE 24(9) (2012)"}]
+      candidates:
+        - {own: true, cases: 6/6, lang: go}
+        - {name: dedupe（Python）, project: https://github.com/dedupeio/dedupe, version: v3.0.3, lang: python, license: MIT, why: 靠人工标注的样本学权重与分块规则，用法不同；要 Python 宿主，没有跑}
+        - {name: Splink（Python）, project: https://github.com/moj-analytical-services/splink, version: v5.0.0, lang: python, license: MIT, why: Fellegi–Sunter 的概率模型，跑在 DuckDB、Spark 这类 SQL 引擎上，是批处理而不是一次调用；没有跑}
+        - {name: recordlinkage（Python）, project: https://github.com/J535D165/recordlinkage, version: v0.16, lang: python, license: BSD-3-Clause, why: 要 Python 宿主与 pandas，没有跑}
+

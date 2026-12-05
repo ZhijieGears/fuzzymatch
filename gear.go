@@ -94,6 +94,10 @@ func (g *Gear) CompareEntities(_ context.Context, req *gen.EntityRequest) (*gen.
 	return &gen.CompareEntitiesOK{Results: out}, nil
 }
 
+func (g *Gear) DedupRecords(ctx context.Context, req *gen.DedupRequest) (*gen.DedupResult, error) {
+	return ops.Dedup(ctx, req)
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

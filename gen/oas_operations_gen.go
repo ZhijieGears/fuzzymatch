@@ -8,6 +8,7 @@ type OperationName = string
 const (
 	CompareEntitiesOperation    OperationName = "CompareEntities"
 	CompareStringsOperation     OperationName = "CompareStrings"
+	DedupRecordsOperation       OperationName = "DedupRecords"
 	EncodePhoneticOperation     OperationName = "EncodePhonetic"
 	MatchAbbreviationsOperation OperationName = "MatchAbbreviations"
 	MatchStringsOperation       OperationName = "MatchStrings"

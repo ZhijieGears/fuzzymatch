@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"io"
 	"log/slog"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -13,6 +14,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
@@ -74,6 +76,7 @@ var batch = map[string]struct {
 	"encodePhonetic":     {"values", []string{"value"}},
 	"matchAbbreviations": {"pairs", []string{"short", "long"}},
 	"compareEntities":    {"pairs", []string{"a_text:a", "b_text:b"}},
+	"dedupRecords":       {"", nil},
 }
 
 func item(c map[string]any, keys []string) any {
@@ -144,6 +147,21 @@ func TestCasesOverHTTP(t *testing.T) {
 		if !ok {
 			t.Fatalf("%s: no batch field for %s", path, f.Operation)
 		}
+		if in.field == "" {
+			for _, c := range f.Cases {
+				code, _, body := post(t, s.URL+paths[f.Operation], c["request"])
+				var got map[string]any
+				if code != 200 || json.Unmarshal(body, &got) != nil {
+					t.Fatalf("%s: status %d %s", f.Operation, code, body)
+				}
+				want := maps.Clone(c)
+				delete(want, "request")
+				if !reflect.DeepEqual(got, want) {
+					t.Errorf("%s:\n got  %v\n want %v", f.Operation, got, want)
+				}
+			}
+			continue
+		}
 		batches := map[string][]map[string]any{}
 		var order []string
 		for _, c := range f.Cases {
@@ -202,6 +220,11 @@ func TestRejectedRequests(t *testing.T) {
 		{"limit 0", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": []string{"y"}, "limit": 0}},
 		{"cutoff above 1", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": []string{"y"}, "cutoff": 1.5}},
 		{"not json", "/strings/compare", "{"},
+		{"weight 0", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio", "weight": 0}}, "threshold": 0.5, "records": []any{map[string]string{}}}},
+		{"no threshold", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio"}}, "records": []any{map[string]string{}}}},
+		{"unknown blocking", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio"}}, "blocking": []any{map[string]any{"field": "n", "method": "sorted"}}, "threshold": 0.5, "records": []any{map[string]string{}}}},
+		{"too many records", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio"}}, "threshold": 0.5, "records": make([]map[string]string, 10001)}},
+		{"no kind", "/entities/compare", map[string]any{"pairs": []any{pair}}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)
@@ -247,5 +270,27 @@ func TestManifestListsTheBuiltPackage(t *testing.T) {
 	dir := dataDir(t)
 	if err := build.Run(Manifest, data.Recipes, []string{"release", "entityforms", filepath.Join(dir, "entityforms.gpk")}, io.Discard); err != nil {
 		t.Error(err)
+	}
+}
+
+func TestDedupStopsWhenTheTimeRunsOut(t *testing.T) {
+	s := testServer(t)
+	records := make([]map[string]string, 10000)
+	for i := range records {
+		records[i] = map[string]string{"n": strings.Repeat("ab", i%100+1)}
+	}
+	b, _ := json.Marshal(map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "levenshtein"}}, "threshold": 0.9, "records": records})
+	req, _ := http.NewRequest(http.MethodPost, s.URL+"/records/dedup", bytes.NewReader(b))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set(gearkit.TimeoutHeader, "100")
+	start := time.Now()
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	body, _ := io.ReadAll(resp.Body)
+	if resp.StatusCode != 504 || !strings.Contains(string(body), gearkit.CodeTimeout) || time.Since(start) > 5*time.Second {
+		t.Errorf("dedup past its time budget: %d %s after %v", resp.StatusCode, body, time.Since(start))
 	}
 }

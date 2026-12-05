@@ -161,6 +161,29 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/EntityResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /records/dedup:
+    post:
+      operationId: dedupRecords
+      summary: Pairs and clusters of records that are the same by a weighted similarity of their fields
+      description: |
+        Two records are compared when they share a blocking key under some rule, or always when there are no
+        rules. Their similarity is the weighted mean of the similarities of the fields both have (not empty);
+        fields that either lacks do not count, and records with no field in common are not compared. Pairs at or
+        above threshold match; clusters are the connected groups of matching records (a matches b and b matches
+        c puts a, b and c together). With no blocking, n records make n(n-1)/2 comparisons: block large sets,
+        or the time budget (Gear-Timeout) runs out with gear.timeout.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DedupRequest'}
+      responses:
+        '200':
+          description: The matching pairs and the clusters
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DedupResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -390,3 +413,71 @@ components:
         numbers_match:
           type: boolean
           description: address only; the words with digits are the same, in any order
+    DedupField:
+      type: object
+      required: [name, metric]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 64}
+        metric: {$ref: '#/components/schemas/Metric'}
+        preprocess: {$ref: '#/components/schemas/Preprocess'}
+        weight: {type: number, format: double, exclusiveMinimum: true, minimum: 0, maximum: 1000, default: 1}
+    BlockingMethod:
+      type: string
+      enum: [exact, prefix, phonetic]
+      description: |
+        The key of a record under a rule, from its value of field after RapidFuzz's default_process (lower case,
+        letters and numbers only): exact, the whole value; prefix, its first length code points; phonetic, each of
+        the codes of algorithm (on the value as given). Records with an empty value have no key.
+    Blocking:
+      type: object
+      required: [field, method]
+      properties:
+        field: {type: string, minLength: 1, maxLength: 64}
+        method: {$ref: '#/components/schemas/BlockingMethod'}
+        length: {type: integer, minimum: 1, maximum: 64, default: 3, description: prefix only}
+        algorithm:
+          allOf: [{$ref: '#/components/schemas/PhoneticAlgorithm'}]
+          description: phonetic only; soundex when not given
+    DedupRequest:
+      type: object
+      required: [fields, threshold, records]
+      properties:
+        fields:
+          type: array
+          minItems: 1
+          maxItems: 32
+          items: {$ref: '#/components/schemas/DedupField'}
+        blocking:
+          type: array
+          maxItems: 16
+          items: {$ref: '#/components/schemas/Blocking'}
+        threshold: {type: number, format: double, minimum: 0, maximum: 1}
+        records:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          items:
+            type: object
+            additionalProperties: {type: string, maxLength: 256}
+            description: Field name to value; fields not named in fields are ignored
+    DedupPair:
+      type: object
+      required: [a, b, similarity]
+      properties:
+        a: {type: integer, description: Position of the first record, the smaller}
+        b: {type: integer, description: Position of the second record}
+        similarity: {type: number, format: double, minimum: 0, maximum: 1}
+    DedupResult:
+      type: object
+      required: [pairs, clusters]
+      properties:
+        pairs:
+          type: array
+          items: {$ref: '#/components/schemas/DedupPair'}
+          description: The matching pairs, by a then b
+        clusters:
+          type: array
+          items:
+            type: array
+            items: {type: integer}
+          description: Groups of two or more records, each in ascending order, by their first record

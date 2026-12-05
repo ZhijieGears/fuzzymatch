@@ -3,6 +3,14 @@
 package gen
 
 // setDefaults set default value of fields.
+func (s *Blocking) setDefaults() {
+	{
+		val := int(3)
+		s.Length.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *CompareRequest) setDefaults() {
 	{
 		val := Unit("code_point")
@@ -11,6 +19,18 @@ func (s *CompareRequest) setDefaults() {
 	{
 		val := Preprocess("none")
 		s.Preprocess.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *DedupField) setDefaults() {
+	{
+		val := Preprocess("none")
+		s.Preprocess.SetTo(val)
+	}
+	{
+		val := float64(1)
+		s.Weight.SetTo(val)
 	}
 }
 

@@ -58,6 +58,17 @@ type Invoker interface {
 	//
 	// POST /strings/compare
 	CompareStrings(ctx context.Context, request *CompareRequest) (*CompareStringsOK, error)
+	// DedupRecords invokes dedupRecords operation.
+	//
+	// Two records are compared when they share a blocking key under some rule, or always when there are no
+	// rules. Their similarity is the weighted mean of the similarities of the fields both have (not
+	// empty); fields that either lacks do not count, and records with no field in common are not compared.
+	// Pairs at or above threshold match; clusters are the connected groups of matching records (a matches
+	// b and b matches c puts a, b and c together). With no blocking, n records make n(n-1)/2 comparisons:
+	// block large sets, or the time budget (Gear-Timeout) runs out with gear.timeout.
+	//
+	// POST /records/dedup
+	DedupRecords(ctx context.Context, request *DedupRequest) (*DedupResult, error)
 	// EncodePhonetic invokes encodePhonetic operation.
 	//
 	// Two values sound alike when they share a code. The algorithms are defined on the Latin alphabet:
@@ -305,6 +316,94 @@ func (c *Client) sendCompareStrings(ctx context.Context, request *CompareRequest
 
 	stage = "DecodeResponse"
 	result, err := decodeCompareStringsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DedupRecords invokes dedupRecords operation.
+//
+// Two records are compared when they share a blocking key under some rule, or always when there are no
+// rules. Their similarity is the weighted mean of the similarities of the fields both have (not
+// empty); fields that either lacks do not count, and records with no field in common are not compared.
+// Pairs at or above threshold match; clusters are the connected groups of matching records (a matches
+// b and b matches c puts a, b and c together). With no blocking, n records make n(n-1)/2 comparisons:
+// block large sets, or the time budget (Gear-Timeout) runs out with gear.timeout.
+//
+// POST /records/dedup
+func (c *Client) DedupRecords(ctx context.Context, request *DedupRequest) (*DedupResult, error) {
+	res, err := c.sendDedupRecords(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendDedupRecords(ctx context.Context, request *DedupRequest) (res *DedupResult, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("dedupRecords"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/records/dedup"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DedupRecordsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/records/dedup"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDedupRecordsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDedupRecordsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
