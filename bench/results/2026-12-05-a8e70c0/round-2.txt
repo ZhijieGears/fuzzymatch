@@ -1,0 +1,22 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit a8e70c0; 2026-12-05T14:22:21Z
+# parts: 一对多的匹配; load: false; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/fuzzymatch/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkStrings/一对多的匹配/c0-12                  	     525	     67461 B/value	        62.15 allocs/value	    108547 cpu-ns/value	     87344 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                  	     576	     67461 B/value	        62.16 allocs/value	    108554 cpu-ns/value	     87331 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                  	     564	     67460 B/value	        62.15 allocs/value	    106165 cpu-ns/value	     85734 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                  	     585	     67461 B/value	        62.15 allocs/value	    107769 cpu-ns/value	     86156 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                  	     528	     67463 B/value	        62.16 allocs/value	    122584 cpu-ns/value	     99398 ns/value
+PASS
+ok  	github.com/ZhijieGears/fuzzymatch/bench/compare	5.959s
+native	一对多的匹配	RapidFuzz（Python 与 C++）	cases 24/24
+native	一对多的匹配	RapidFuzz（Python 与 C++）	value 65515 65482 49
+native	一对多的匹配	RapidFuzz（Python 与 C++）	value 65761 65729 49
+native	一对多的匹配	RapidFuzz（Python 与 C++）	value 66678 66647 49
+native	一对多的匹配	RapidFuzz（Python 与 C++）	value 65974 65946 49
+native	一对多的匹配	RapidFuzz（Python 与 C++）	value 65829 65804 49
+# other programs used 1.75 cores during the round
