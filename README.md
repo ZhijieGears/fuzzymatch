@@ -34,8 +34,6 @@
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
-## 性能目标
-
 ## 候选与选择
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；RapidFuzz 的原生基准（`bench/native/rapidfuzz_extract.py`，`bench/native.yaml`）要 `uv`。
