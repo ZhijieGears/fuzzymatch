@@ -104,8 +104,20 @@ for q in ['new york', 'NY Mets', 'braves', '北京大学', 'zzz']:
         params = {'metric': metric, 'choices': choices, 'limit': limit, 'cutoff': cutoff}
         if pre: params['preprocess'] = 'default'
         mcases.append({'params': params, 'query': q, 'matches': extract(q, metric, limit, cutoff, pre)})
+# 1000 choices, where RapidFuzz 3.14.7 scores one query against many with its cached scorers.
+first = ['Acme', 'Northern', 'Global', 'Pacific', 'Atlas', 'Summit', 'Golden', 'Silver', 'Royal', 'United']
+second = ['Star', 'River', 'Bridge', 'Harbor', 'Valley', 'Peak', 'Field', 'Stone', 'Lake', 'Forest']
+third = ['Trading', 'Holdings', 'Logistics', 'Foods', 'Energy', 'Systems', 'Partners', 'Motors', 'Textiles', 'Media']
+many = [f'{a} {b} {c}' for c in third for b in second for a in first]
+for q in ['northern star trading co', 'Acme Hldgs']:
+    for metric, limit, cutoff, pre in [('wratio', 5, 0.6, False), ('ratio', 5, 0, True)]:
+        choices = many
+        params = {'metric': metric, 'choices': choices, 'limit': limit, 'cutoff': cutoff}
+        if pre: params['preprocess'] = 'default'
+        mcases.append({'params': params, 'query': q, 'matches': extract(q, metric, limit, cutoff, pre)})
 for c in mcases:
     p = c['params']
+    choices = p['choices']
     proc = utils.default_process if p.get('preprocess') else None
     sc = {'wratio': fuzz.WRatio, 'ratio': fuzz.ratio, 'token_set_ratio': fuzz.token_set_ratio, 'jaro_winkler': lambda a, b, **k: JaroWinkler.similarity(a, b, **k) * 100}[p['metric']]
     got = process.extract(c['query'], choices, scorer=sc, processor=proc, limit=None)
@@ -115,6 +127,6 @@ for c in mcases:
         print('order differs', c['query'], p['metric'], ref, c['matches'])
 mnote = ("Expected values from RapidFuzz 3.14.7: each choice scored as in compare-strings.json, those at or above cutoff "
          "sorted by similarity, then by position; where no similarities tie the order is the one of "
-         "rapidfuzz.process.extract. Queries and choices are own examples.")
+         "rapidfuzz.process.extract. Queries and choices are own examples; four cases score 1000 choices built from fixed word lists.")
 json.dump({'operation': 'matchStrings', 'note': mnote, 'cases': mcases}, open(os.path.join(out, 'match-strings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(cases), len(mcases))
