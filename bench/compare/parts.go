@@ -71,6 +71,11 @@ func options(c map[string]any) bool {
 
 func all(map[string]any) bool { return true }
 
+func rapidfuzzRsCases(c map[string]any) bool {
+	m := param(c, "metric", "")
+	return m == "ratio" || m == "jaro_winkler"
+}
+
 var (
 	editMetrics  = []string{"levenshtein"}
 	transMetrics = []string{"damerau_levenshtein", "osa"}
@@ -114,6 +119,13 @@ var Parts = []Part{
 		{Own, ownCompare, "own"},
 	}},
 	{"一对多的匹配", "match-strings.json", all, []string{"matches"}, []Candidate{
+		{Own, ownMatch, "own"},
+		{"rapidfuzz-rs（cgo）", rustMatch(rustcall.Cgo), "rust-cgo"},
+		{"rapidfuzz-rs（WASM）", rustMatch(func(ctx context.Context, o rustcall.Options, q string, cs []string) ([]gen.Match, error) {
+			return rustWasm()(ctx, o, q, cs)
+		}), "rust-wasm"},
+	}},
+	{"一对多的匹配（rapidfuzz-rs 支持的用例）", "match-strings.json", rapidfuzzRsCases, []string{"matches"}, []Candidate{
 		{Own, ownMatch, "own"},
 		{"rapidfuzz-rs（cgo）", rustMatch(rustcall.Cgo), "rust-cgo"},
 		{"rapidfuzz-rs（WASM）", rustMatch(func(ctx context.Context, o rustcall.Options, q string, cs []string) ([]gen.Match, error) {

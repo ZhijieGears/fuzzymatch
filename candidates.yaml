@@ -59,6 +59,13 @@ functions:
         - {own: true, lang: go, cases: 20/20, ns: [8658, 8606], cpu: [9810, 9743], alloc: [4713, 4713], mem: [54368, 65504]}
         - {name: rapidfuzz-rs（cgo）, project: https://github.com/maxbachmann/rapidfuzz-rs, version: 0.5.0, lang: rust, license: MIT, cases: 10/20, ns: [1826, 1818], cpu: [1989, 1982], alloc: [641, 641], mem: [22016, 28024], why: "rapidfuzz-rs 只有 ratio 与编辑距离类的度量（含 Jaro-Winkler），没有 WRatio、token_* 与 partial_ratio，也没有 process.extract，所以 wratio、token_set_ratio 的 10 个用例不过，查询、排序与默认预处理在 bench/lang/rust 里照 RapidFuzz 写；0.5.0 的 fuzz::RatioBatchComparator 按较长的长度归一（ratio(“new york”, “new york mets”) 得 0.615，应为 0.762），改用 indel::BatchComparator。不支持的度量立即返回，读数只在 ratio 与 jaro_winkler 的用例上可比"}
         - {name: rapidfuzz-rs（WASM）, project: https://github.com/maxbachmann/rapidfuzz-rs, version: 0.5.0, lang: rust, license: MIT, cases: 10/20, ns: [3156, 3077], cpu: [3365, 3296], alloc: [604, 604], mem: [1598504, 1604192], why: "wazero v1.12.0 运行，同上"}
+    - part: 一对多的匹配（rapidfuzz-rs 支持的用例）
+      status: 进行中
+      note: "与“一对多的匹配”同一个功能，只取 rapidfuzz-rs 支持的 ratio 与 jaro_winkler 的 10 个用例，让自己写的与 rapidfuzz-rs 在同样的用例上比；gearbench 能按候选都通过的用例比较之后去掉这一项"
+      candidates:
+        - {own: true, lang: go, cases: 10/10}
+        - {name: rapidfuzz-rs（cgo）, project: https://github.com/maxbachmann/rapidfuzz-rs, version: 0.5.0, lang: rust, license: MIT, cases: 10/10}
+        - {name: rapidfuzz-rs（WASM）, project: https://github.com/maxbachmann/rapidfuzz-rs, version: 0.5.0, lang: rust, license: MIT, cases: 10/10}
     - part: Soundex 与 Refined Soundex
       status: 进行中
       note: "encodePhonetic 的 soundex（美国国家档案馆的规则：H、W 不隔开相同的码，4 位）与 refined_soundex（不限长度），照 Apache Commons Codec 1.23.0 的默认设置。各算法共用的预处理：转成大写、去掉变音符号（NFD），Æ Œ Ø Ł Đ Þ 写成 AE OE O L D TH，别的字母去掉，别的字符隔开词；Commons Codec 遇到 A–Z 以外的字母会抛异常，这里不会。没有字母的值没有码。用例 142 个：Commons Codec 测试里的字符串、jellyfish v1.3.0 的 soundex testdata 与自己写的带变音符号、别的文字的名字，期望值由 Commons Codec 1.23.0 在预处理后的值上算出；与它在随机的 3000 个名字上逐个一致（bench/results/2026-12-05-commons-codec/）。几个 Go 库都不去掉变音符号，dotcypress 与 tilotech 的 H、W 规则与档案馆的不同，smetrics 把连字符后的部分也算进去"
