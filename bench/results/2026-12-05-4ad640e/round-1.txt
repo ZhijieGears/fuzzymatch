@@ -1,0 +1,30 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 4ad640e; 2026-12-05T08:56:27Z
+# parts: 一对多的匹配; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/fuzzymatch/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkStrings/一对多的匹配/c0-12                  	    6000	      4713 B/value	       113.7 allocs/value	      9857 cpu-ns/value	      8698 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                  	    6878	      4713 B/value	       113.7 allocs/value	      9810 cpu-ns/value	      8658 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                  	    7351	      4713 B/value	       113.7 allocs/value	      9560 cpu-ns/value	      8434 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                  	    6333	      4713 B/value	       113.7 allocs/value	     10117 cpu-ns/value	      8934 ns/value
+BenchmarkStrings/一对多的匹配/c0-12                  	    6756	      4713 B/value	       113.7 allocs/value	      9776 cpu-ns/value	      8640 ns/value
+BenchmarkStrings/一对多的匹配/c1-12                  	   31640	       641.3 B/value	        12.95 allocs/value	      2047 cpu-ns/value	      1889 ns/value
+BenchmarkStrings/一对多的匹配/c1-12                  	   33170	       641.3 B/value	        12.95 allocs/value	      1974 cpu-ns/value	      1824 ns/value
+BenchmarkStrings/一对多的匹配/c1-12                  	   33532	       641.3 B/value	        12.95 allocs/value	      1994 cpu-ns/value	      1839 ns/value
+BenchmarkStrings/一对多的匹配/c1-12                  	   32889	       641.2 B/value	        12.95 allocs/value	      1989 cpu-ns/value	      1826 ns/value
+BenchmarkStrings/一对多的匹配/c1-12                  	   33024	       641.3 B/value	        12.95 allocs/value	      1973 cpu-ns/value	      1815 ns/value
+BenchmarkStrings/一对多的匹配/c2-12                  	   19335	       603.8 B/value	        12.35 allocs/value	      3365 cpu-ns/value	      3156 ns/value
+BenchmarkStrings/一对多的匹配/c2-12                  	   18986	       603.8 B/value	        12.35 allocs/value	      3394 cpu-ns/value	      3188 ns/value
+BenchmarkStrings/一对多的匹配/c2-12                  	   19952	       603.9 B/value	        12.35 allocs/value	      3293 cpu-ns/value	      3080 ns/value
+BenchmarkStrings/一对多的匹配/c2-12                  	   19052	       603.8 B/value	        12.35 allocs/value	      3294 cpu-ns/value	      3081 ns/value
+BenchmarkStrings/一对多的匹配/c2-12                  	   17616	       603.8 B/value	        12.35 allocs/value	      3516 cpu-ns/value	      3296 ns/value
+PASS
+ok  	github.com/ZhijieGears/fuzzymatch/bench/compare	17.868s
+footprint baseline heap_bytes 625920
+footprint own heap_bytes 680288
+footprint rust-cgo heap_bytes 647936
+footprint rust-wasm heap_bytes 2224424
+# other programs used 1.56 cores during the round (limit 12.00)
