@@ -267,6 +267,13 @@ functions:
       status: 已发布
       note: "matchStrings：每个查询对全部候选算相似度，留下不低于 cutoff 的，按相似度从高到低、相同时按候选的次序，取前 limit 个；与 rapidfuzz.process.extract 的次序相同。用例 24 个：5 个查询 × 4 组参数对 11 个候选，2 个查询 × 2 组参数对 1000 个候选（由固定的词表拼成）；照 RapidFuzz 的 cached scorer：每个查询的位向量（Myers 1999、Hyyrö 2004 的位并行算法，超过 64 个符号按 64 位一段）与切好排好的词只建一次，对每个候选重用；token 类的度量把每个候选的词也留给后面的查询；cutoff 由两边的长度就能排除的候选不算（Levenshtein、LCS、Indel、ratio、Hamming、Jaro、Jaro-Winkler）"
       strong: 用例全过（24/24），没有硬性缺陷；每个查询约 88 µs（CPU 约 109 µs）、分配约 67 KB，常驻约 73 KB。改成每个查询只建一次位向量与词之后快了约 3.3 倍（原来 263–313 µs），比 RapidFuzz 的原生形态（约 66 µs）只慢约 1.33 倍：对 1000 个候选每个查询差约 22 µs，对项目没有实际差别；交付 RapidFuzz 要一个 Python 服务或 WASM，跨边界与构建的成本比这点差别大
+      search:
+        standard: [RapidFuzz（Python 与 C++）]
+        complete: [RapidFuzz（Python 与 C++）]
+        used: [RapidFuzz（Python 与 C++）, thefuzz（Python）]
+        best: {go: [paul-mannino/go-fuzzywuzzy, lithammer/fuzzysearch, sahilm/fuzzy], rust: [rapidfuzz-rs, nucleo（Rust）], c_cpp: [rapidfuzz-cpp], python: [RapidFuzz（Python 与 C++）], java: [xdrop/fuzzywuzzy], javascript: [fuzzball（JavaScript）]}
+        new: [rapidfuzz-rs, nucleo（Rust）]
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub]
       delivery: {candidate: rapidfuzz-rs, form: wasm, why: 嵌进 Go 先用 WASM（gears.md 2.3 节），cgo 的读数一并记下；它缺核心功能，没有选。领先的 RapidFuzz 不交付：它的做法用 Go 写进了自己的实现（rewrite）}
       rewrite: {condition: slow, why: RapidFuzz 的原生形态比改进前的自己写的快 4–5 倍，原因是每个查询的预先计算（cached scorer）；同样的算法用 Go 写，构建仍是纯 Go，没有跨语言的边界与另一个服务}
       candidates:
