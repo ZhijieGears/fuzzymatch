@@ -13,17 +13,25 @@ func trimAffix(a, b []rune) ([]rune, []rune) {
 }
 
 type pattern struct {
-	words int
-	ascii []uint64
-	other map[rune][]uint64
+	words  int
+	ascii1 [128]uint64
+	ascii  []uint64
+	other  map[rune][]uint64
 }
 
-func newPattern(p []rune) *pattern {
+func (pm *pattern) init(p []rune) {
 	w := (len(p) + 63) / 64
-	pm := &pattern{words: w, ascii: make([]uint64, 128*w)}
+	pm.words = w
+	if w > 1 {
+		pm.ascii = make([]uint64, 128*w)
+	}
 	for i, r := range p {
 		if r < 128 {
-			pm.ascii[int(r)*w+i/64] |= 1 << (i % 64)
+			if w == 1 {
+				pm.ascii1[r] |= 1 << i
+			} else {
+				pm.ascii[int(r)*w+i/64] |= 1 << (i % 64)
+			}
 			continue
 		}
 		if pm.other == nil {
@@ -36,7 +44,6 @@ func newPattern(p []rune) *pattern {
 		}
 		v[i/64] |= 1 << (i % 64)
 	}
-	return pm
 }
 
 var noBits = make([]uint64, 8)
@@ -53,7 +60,7 @@ func (pm *pattern) get(r rune) []uint64 {
 
 func (pm *pattern) get1(r rune) uint64 {
 	if r >= 0 && r < 128 {
-		return pm.ascii[r]
+		return pm.ascii1[r]
 	}
 	if v, ok := pm.other[r]; ok {
 		return v[0]
@@ -107,7 +114,9 @@ func lcsLen(a, b []rune) int {
 	if len(a) > len(b) {
 		a, b = b, a
 	}
-	return affix + newPattern(a).lcsLen(len(a), b)
+	var pm pattern
+	pm.init(a)
+	return affix + pm.lcsLen(len(a), b)
 }
 
 func indel(a, b []rune) int { return len(a) + len(b) - 2*lcsLen(a, b) }
@@ -123,7 +132,8 @@ func levenshtein(a, b []rune) int {
 		return len(b)
 	}
 	if len(a) <= 64 {
-		pm := newPattern(a)
+		var pm pattern
+		pm.init(a)
 		vp, vn := ^uint64(0), uint64(0)
 		last := uint64(1) << (len(a) - 1)
 		d := len(a)

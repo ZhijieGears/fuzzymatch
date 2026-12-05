@@ -47,7 +47,8 @@ func partialRatioImpl(s1, s2 []rune) float64 {
 	for _, r := range s1 {
 		in[r] = true
 	}
-	pm := newPattern(s1)
+	var pm pattern
+	pm.init(s1)
 	best := 0.0
 	try := func(window []rune) bool {
 		r := normSim(n1+len(window)-2*pm.lcsLen(n1, window), n1+len(window))
