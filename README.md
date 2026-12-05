@@ -42,7 +42,7 @@
 
 每个部分都选了自己写的，各候选不选的理由在 `candidates.yaml` 的 `why`。除一对多的匹配、实体对齐外，各部分用例全过、每个值几微秒以内，已经足够强（`strong`），不再找新的候选；现成的 Go 库要么用例不全过，要么更慢，全过且耗时相当的（agnivade/levenshtein）只给码位上的距离。
 
-- 一对多的匹配：rapidfuzz-rs 0.5.0 经 cgo 与 WASM 试过（缺 WRatio、token_* 与 partial_ratio，代码与读数在标签 `tried/rust`）。用例里加了 1000 个候选的查询之后，RapidFuzz 的 `process.extract`（为同一个查询预先建好位向量）功能性试跑约快 4 倍，待与自己写的同轮量；量完定交付它还是照它的做法重写。
+- 一对多的匹配：rapidfuzz-rs 0.5.0 经 cgo 与 WASM 试过（缺 WRatio、token_* 与 partial_ratio，代码与读数在标签 `tried/rust`）。用例里加了 1000 个候选的查询之后，RapidFuzz 的 `process.extract` 实测快 4–5 倍，原因是它为同一个查询预先建好位向量（cached scorer）；自己写的照同样的做法改进（纯 Go），待重测。
 - 实体对齐：没有一个候选比较两个名字并去掉组织形式、称谓与地址用词（libpostal 只管地址，Python 的几个只切分或只去组织形式），都缺核心功能，没有测。
 
 ## 版本

@@ -62,6 +62,25 @@ func (pm *pattern) init(p []rune) {
 	}
 }
 
+func (pm *pattern) clear(p []rune) {
+	if pm.words != 1 {
+		*pm = pattern{}
+		return
+	}
+	other := false
+	for _, r := range p {
+		if r < 128 {
+			pm.ascii1[r] = 0
+		} else {
+			other = true
+		}
+	}
+	if other {
+		pm.keys1, pm.bits1 = [128]rune{}, [128]uint64{}
+	}
+	pm.words = 0
+}
+
 var noBits [8]uint64
 
 func (pm *pattern) get(r rune) []uint64 {
@@ -79,6 +98,86 @@ func (pm *pattern) get1(r rune) uint64 {
 		return pm.ascii1[r]
 	}
 	return pm.bits1[slot(&pm.keys1, r)]
+}
+
+func (pm *pattern) has(r rune) bool {
+	if pm.words == 1 {
+		return pm.get1(r) != 0
+	}
+	for _, x := range pm.get(r) {
+		if x != 0 {
+			return true
+		}
+	}
+	return false
+}
+
+// levenshtein is the distance between the pattern's string, of length n, and t, by the bit-vector algorithm of
+// Myers (1999); over 64 symbols the words of the column are chained by the horizontal carries as in Hyyrö (2003),
+// "A bit-vector algorithm for computing Levenshtein and Damerau edit distances", and in RapidFuzz 3.14's
+// levenshtein_myers1999_block.
+func (pm *pattern) levenshtein(n int, t []rune) int {
+	if n == 0 {
+		return len(t)
+	}
+	if pm.words == 1 {
+		vp, vn := ^uint64(0), uint64(0)
+		last := uint64(1) << (n - 1)
+		d := n
+		for _, r := range t {
+			eq := pm.get1(r)
+			d0 := (((eq & vp) + vp) ^ vp) | eq | vn
+			hp := vn | ^(d0 | vp)
+			hn := vp & d0
+			if hp&last != 0 {
+				d++
+			}
+			if hn&last != 0 {
+				d--
+			}
+			hp = hp<<1 | 1
+			hn <<= 1
+			vp = hn | ^(d0 | hp)
+			vn = hp & d0
+		}
+		return d
+	}
+	w := pm.words
+	vp, vn := make([]uint64, w), make([]uint64, w)
+	for i := range vp {
+		vp[i] = ^uint64(0)
+	}
+	last := uint64(1) << ((n - 1) % 64)
+	d := n
+	for _, r := range t {
+		eqs := pm.get(r)
+		hpCarry, hnCarry := uint64(1), uint64(0)
+		for i := range w {
+			x := eqs[i] | hnCarry
+			d0 := (((x & vp[i]) + vp[i]) ^ vp[i]) | x | vn[i]
+			hp := vn[i] | ^(d0 | vp[i])
+			hn := vp[i] & d0
+			hpIn, hnIn := hpCarry, hnCarry
+			if i < w-1 {
+				hpCarry, hnCarry = hp>>63, hn>>63
+			} else {
+				hpCarry, hnCarry = b2u(hp&last != 0), b2u(hn&last != 0)
+			}
+			hp = hp<<1 | hpIn
+			hn = hn<<1 | hnIn
+			vp[i] = hn | ^(d0 | hp)
+			vn[i] = hp & d0
+		}
+		d += int(hpCarry) - int(hnCarry)
+	}
+	return d
+}
+
+func b2u(b bool) uint64 {
+	if b {
+		return 1
+	}
+	return 0
 }
 
 // lcsLen is the length of the longest common subsequence of the pattern's string, of length n, and t, by the

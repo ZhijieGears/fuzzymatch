@@ -29,6 +29,9 @@ func (e *Encoder) Encode(s string) []rune {
 }
 
 func (e *Encoder) AppendEncoded(out []rune, s string) []rune {
+	if e.preprocess && !e.grapheme {
+		return appendDefaultProcess(out, s)
+	}
 	if e.preprocess {
 		s = DefaultProcess(s)
 	}
@@ -93,7 +96,37 @@ func (e *Encoder) less(a, b []rune) bool {
 }
 
 // isSpace is Python 3.14's str.isspace for one code point: Go's white space and the separators U+001C to U+001F.
-func isSpace(r rune) bool { return unicode.IsSpace(r) || r >= 0x1C && r <= 0x1F }
+func isSpace(r rune) bool {
+	if r < utf8.RuneSelf {
+		return r == ' ' || r >= '\t' && r <= '\r' || r >= 0x1C && r <= 0x1F
+	}
+	return unicode.IsSpace(r)
+}
+
+func appendDefaultProcess(out []rune, s string) []rune {
+	start := len(out)
+	for _, r := range s {
+		switch {
+		case r < utf8.RuneSelf:
+			switch {
+			case r >= 'a' && r <= 'z' || r >= '0' && r <= '9':
+				out = append(out, r)
+			case r >= 'A' && r <= 'Z':
+				out = append(out, r+'a'-'A')
+			case len(out) > start:
+				out = append(out, ' ')
+			}
+		case unicode.IsLetter(r) || unicode.IsNumber(r):
+			out = append(out, unicode.ToLower(r))
+		case len(out) > start:
+			out = append(out, ' ')
+		}
+	}
+	for len(out) > start && out[len(out)-1] == ' ' {
+		out = out[:len(out)-1]
+	}
+	return out
+}
 
 // DefaultProcess is RapidFuzz 3.14's utils.default_process.
 func DefaultProcess(s string) string {
