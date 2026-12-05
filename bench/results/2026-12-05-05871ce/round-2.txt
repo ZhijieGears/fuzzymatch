@@ -1,0 +1,30 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 05871ce; 2026-12-05T09:15:02Z
+# parts: 一对多的匹配（rapidfuzz-rs 支持的用例）; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/fuzzymatch/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c0-12                                	   24535	      2276 B/value	        48.21 allocs/value	      5439 cpu-ns/value	      4772 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c0-12                                	   25532	      2276 B/value	        48.20 allocs/value	      5216 cpu-ns/value	      4655 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c0-12                                	   24112	      2276 B/value	        48.20 allocs/value	      5505 cpu-ns/value	      4872 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c0-12                                	   24676	      2276 B/value	        48.20 allocs/value	      5506 cpu-ns/value	      4832 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c0-12                                	   24747	      2276 B/value	        48.21 allocs/value	      5513 cpu-ns/value	      4815 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c1-12                                	   31539	      1106 B/value	        24.90 allocs/value	      4199 cpu-ns/value	      3899 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c1-12                                	   31603	      1106 B/value	        24.90 allocs/value	      4157 cpu-ns/value	      3856 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c1-12                                	   30247	      1106 B/value	        24.90 allocs/value	      4333 cpu-ns/value	      3997 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c1-12                                	   30446	      1106 B/value	        24.90 allocs/value	      4354 cpu-ns/value	      4011 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c1-12                                	   30987	      1106 B/value	        24.90 allocs/value	      4180 cpu-ns/value	      3887 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c2-12                                	   17533	      1032 B/value	        23.70 allocs/value	      7245 cpu-ns/value	      6794 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c2-12                                	   17456	      1032 B/value	        23.70 allocs/value	      7419 cpu-ns/value	      6939 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c2-12                                	   17851	      1032 B/value	        23.70 allocs/value	      7171 cpu-ns/value	      6677 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c2-12                                	   17043	      1031 B/value	        23.70 allocs/value	      7500 cpu-ns/value	      7029 ns/value
+BenchmarkStrings/一对多的匹配（rapidfuzz-rs_支持的用例）/c2-12                                	   17906	      1032 B/value	        23.70 allocs/value	      7322 cpu-ns/value	      6895 ns/value
+PASS
+ok  	github.com/ZhijieGears/fuzzymatch/bench/compare	18.094s
+footprint baseline heap_bytes 620712
+footprint own heap_bytes 686696
+footprint rust-cgo heap_bytes 647696
+footprint rust-wasm heap_bytes 2224312
+# other programs used 2.77 cores during the round (limit 12.00)
