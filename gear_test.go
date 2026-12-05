@@ -50,7 +50,7 @@ func testServer(t *testing.T) *httptest.Server {
 
 func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
 	t.Helper()
-	g, err := New(dir, c)
+	g, _, err := New(dir, c)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -346,7 +346,7 @@ func TestDamagedPackage(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "entityforms-lang-de.gpk"), []byte("damaged"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := New(dir, gearkit.Config{}); err == nil {
+	if _, _, err := New(dir, gearkit.Config{}); err == nil {
 		t.Error("eager: start-up accepted a damaged package")
 	}
 	s := serverWith(t, dir, gearkit.LoadModes()["lazy"])

@@ -5,7 +5,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
+
+	"github.com/ZhijieGears/devkit/go/bench"
 
 	_ "github.com/ZhijieGears/fuzzymatch/gen"
 )
@@ -48,23 +49,11 @@ func pairs(dir string) []Pair {
 	return out
 }
 
+// Run is bench.Footprint of devkit v0.10.2 over every case's pair of strings (a query or value pairs with itself).
 func Run(each func(a, b string)) {
-	ps := pairs(filepath.Join("..", "tests", "cases"))
-	for range 100 {
-		for _, p := range ps {
-			if each != nil {
-				func() {
-					defer func() { _ = recover() }()
-					each(p.A, p.B)
-				}()
-			}
+	bench.Footprint(func() []Pair { return pairs(filepath.Join("..", "tests", "cases")) }, func(p Pair) {
+		if each != nil {
+			each(p.A, p.B)
 		}
-	}
-	runtime.GC()
-	runtime.GC()
-	var m runtime.MemStats
-	runtime.ReadMemStats(&m)
-	fmt.Printf("heap_bytes %d\n", m.HeapAlloc)
-	runtime.KeepAlive(ps)
-	runtime.KeepAlive(each)
+	})
 }

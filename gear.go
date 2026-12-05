@@ -7,7 +7,6 @@ import (
 	"net/http"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
-	"github.com/ZhijieGears/gearkit/go/datapack"
 
 	"github.com/ZhijieGears/fuzzymatch/data"
 
@@ -24,27 +23,27 @@ type Gear struct {
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New(dataDir string, c gearkit.Config) (*Gear, error) {
-	s, err := datapack.Load(dataDir, Manifest, c.IsLazy)
-	if err != nil {
-		return nil, err
-	}
+func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 	units := gearkit.NewUnits(c)
+	s, err := units.Data(dataDir, Manifest)
+	if err != nil {
+		return nil, nil, err
+	}
 	gearkit.Unit(units, DaitchMokotoffUnit, func() (struct{}, error) {
 		ops.LoadDaitchMokotoff()
 		return struct{}{}, nil
 	})
 	g := &Gear{entities: data.NewEntitySets(s, units)}
 	if err := units.Start(); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	return g, nil
+	return g, units, nil
 }
 
 const DaitchMokotoffUnit = "daitch_mokotoff"
 
 func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
-	g, err := New(dataDir, c)
+	g, _, err := New(dataDir, c)
 	if err != nil {
 		return nil, err
 	}

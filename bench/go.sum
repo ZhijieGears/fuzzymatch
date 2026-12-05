@@ -1,5 +1,7 @@
-github.com/ZhijieGears/gearkit/go v0.3.0 h1:Ouag7CnD+fHmN6FbPiMKEOKwOVjEBnQ2dh6P9pT5UCQ=
-github.com/ZhijieGears/gearkit/go v0.3.0/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
+github.com/ZhijieGears/devkit/go v0.10.3 h1:1JiAm0rPNZXQnB55TLM0eeXdAz8jvjxRQoGQ93aPx4U=
+github.com/ZhijieGears/devkit/go v0.10.3/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
+github.com/ZhijieGears/gearkit/go v0.4.2 h1:X60igJEn8zMf2D8qJlvJ6wFFo5dyc3cPW/wVtUquf9E=
+github.com/ZhijieGears/gearkit/go v0.4.2/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/adrg/strutil v0.3.1 h1:OLvSS7CSJO8lBii4YmBt8jiK9QOtB9CzCzwl4Ic/Fz4=
 github.com/adrg/strutil v0.3.1/go.mod h1:8h90y18QLrs11IBffcGX3NW/GFBXCMcNg4M7H6MspPA=
 github.com/agnivade/levenshtein v1.2.2 h1:fI8RgiztYX1Nn5pBHHqQ9EMCCklhrmXqPRIedFmx5M4=

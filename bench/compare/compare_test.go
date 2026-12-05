@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
+	"slices"
 	"strings"
-	"syscall"
 	"testing"
-	"time"
+
+	"github.com/ZhijieGears/devkit/go/bench"
 )
 
 type caseFile struct {
@@ -75,12 +75,6 @@ func TestCorrectness(t *testing.T) {
 	}
 }
 
-func cpuTime() time.Duration {
-	var u syscall.Rusage
-	_ = syscall.Getrusage(syscall.RUSAGE_SELF, &u)
-	return time.Duration(u.Utime.Nano() + u.Stime.Nano())
-}
-
 func BenchmarkStrings(b *testing.B) {
 	var names []string
 	for _, n := range strings.Split(os.Getenv("PARTS"), "\n") {
@@ -98,29 +92,13 @@ func BenchmarkStrings(b *testing.B) {
 }
 
 func benchPart(b *testing.B, p Part, cases []map[string]any) {
-	for ci, c := range p.Candidates {
-		b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) {
-			for _, k := range cases {
-				safe(c.Run, k)
-			}
-			var m0, m1 runtime.MemStats
-			runtime.GC()
-			runtime.ReadMemStats(&m0)
-			cpu0, wall0 := cpuTime(), time.Now()
-			n := 0
-			for b.Loop() {
-				for _, k := range cases {
-					safe(c.Run, k)
-				}
-				n += len(cases)
-			}
-			wall, cpu := time.Since(wall0), cpuTime()-cpu0
-			runtime.ReadMemStats(&m1)
-			b.ReportMetric(0, "ns/op")
-			b.ReportMetric(float64(wall.Nanoseconds())/float64(n), "ns/value")
-			b.ReportMetric(float64(cpu.Nanoseconds())/float64(n), "cpu-ns/value")
-			b.ReportMetric(float64(m1.TotalAlloc-m0.TotalAlloc)/float64(n), "B/value")
-			b.ReportMetric(float64(m1.Mallocs-m0.Mallocs)/float64(n), "allocs/value")
-		})
+	cands := make([]bench.Candidate, len(p.Candidates))
+	for i, c := range p.Candidates {
+		calls := make([]func(), len(cases))
+		for j, k := range cases {
+			calls[j] = func() { c.Run(k) }
+		}
+		cands[i] = bench.Candidate{Calls: calls}
 	}
+	bench.Part(b, slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own }), cands)
 }
