@@ -27,6 +27,8 @@ var dm struct {
 	folds map[rune]rune
 }
 
+func LoadDaitchMokotoff() { dmTables() }
+
 func dmTables() (map[rune][]dmRule, map[rune]rune) {
 	dm.once.Do(func() { dm.rules, dm.folds = parseDMRules(dmRulesFile) })
 	return dm.rules, dm.folds

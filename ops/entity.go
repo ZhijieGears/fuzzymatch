@@ -115,27 +115,55 @@ func NewEntityForms() *EntityForms { return &EntityForms{kinds: map[EntityFormKi
 
 func (f *EntityForms) Add(kind EntityFormKind, key, form string) {
 	if kind == FormJoined || kind == FormJoinedFixed {
-		fixed := kind == FormJoinedFixed
-		i := slices.IndexFunc(f.joined, func(j joined) bool { return j.suffix == key && j.fixed == fixed })
-		if i < 0 {
-			f.joined = append(f.joined, joined{suffix: key, fixed: fixed})
-			slices.SortStableFunc(f.joined, func(a, b joined) int { return cmp.Compare(len(b.suffix), len(a.suffix)) })
-			i = slices.IndexFunc(f.joined, func(j joined) bool { return j.suffix == key && j.fixed == fixed })
-		}
-		f.joined[i].forms = sortedAdd(f.joined[i].forms, form)
+		f.addJoined(key, kind == FormJoinedFixed, form)
 		return
 	}
-	p := f.kinds[kind]
-	if p == nil {
-		p = &phrases{forms: map[string][]string{}}
-		f.kinds[kind] = p
-	}
+	p := f.phrases(kind)
 	p.most = max(p.most, len(EntityWords(key)), utf8.RuneCountInString(strings.ReplaceAll(key, " ", "")))
 	forms := sortedAdd(p.forms[collapse(key)], form)
 	if kind == FormAddress && len(forms) > 1 {
 		forms = sortedAdd(forms, EntityText(key))
 	}
 	p.forms[collapse(key)] = forms
+}
+
+func (f *EntityForms) addJoined(suffix string, fixed bool, form string) {
+	i := slices.IndexFunc(f.joined, func(j joined) bool { return j.suffix == suffix && j.fixed == fixed })
+	if i < 0 {
+		f.joined = append(f.joined, joined{suffix: suffix, fixed: fixed})
+		slices.SortStableFunc(f.joined, func(a, b joined) int { return cmp.Compare(len(b.suffix), len(a.suffix)) })
+		i = slices.IndexFunc(f.joined, func(j joined) bool { return j.suffix == suffix && j.fixed == fixed })
+	}
+	f.joined[i].forms = sortedAdd(f.joined[i].forms, form)
+}
+
+func (f *EntityForms) phrases(kind EntityFormKind) *phrases {
+	p := f.kinds[kind]
+	if p == nil {
+		p = &phrases{forms: map[string][]string{}}
+		f.kinds[kind] = p
+	}
+	return p
+}
+
+func (f *EntityForms) Merge(g *EntityForms) {
+	for kind, from := range g.kinds {
+		to := f.phrases(kind)
+		to.most = max(to.most, from.most)
+		for key, forms := range from.forms {
+			for _, form := range forms {
+				to.forms[key] = sortedAdd(to.forms[key], form)
+			}
+			if kind == FormAddress && len(to.forms[key]) > 1 {
+				to.forms[key] = sortedAdd(to.forms[key], EntityText(key))
+			}
+		}
+	}
+	for _, j := range g.joined {
+		for _, form := range j.forms {
+			f.addJoined(j.suffix, j.fixed, form)
+		}
+	}
 }
 
 func sortedAdd(list []string, s string) []string {

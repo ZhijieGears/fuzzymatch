@@ -40,12 +40,18 @@ func dataDir(t *testing.T, packages ...string) string {
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	return serverWith(t, dataDir(t))
+	return serverWith(t, dataDir(t), Config{})
 }
 
-func serverWith(t *testing.T, dir string) *httptest.Server {
+var loadModes = map[string]Config{"eager": {}, "lazy": {Lazy: []string{"*"}}}
+
+func serverWith(t *testing.T, dir string, c Config) *httptest.Server {
 	t.Helper()
-	h, err := Open(dir)
+	g, err := New(dir, c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h, err := Handler(g)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -134,7 +140,13 @@ func TestManifestListsEveryOperation(t *testing.T) {
 }
 
 func TestCasesOverHTTP(t *testing.T) {
-	s := testServer(t)
+	dir := dataDir(t)
+	for mode, c := range loadModes {
+		t.Run(mode, func(t *testing.T) { casesOverHTTP(t, serverWith(t, dir, c)) })
+	}
+}
+
+func casesOverHTTP(t *testing.T, s *httptest.Server) {
 	paths := paths(t)
 	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
 	if len(files) != len(paths) {
@@ -260,7 +272,7 @@ func TestManifest(t *testing.T) {
 }
 
 func TestWithoutEntityData(t *testing.T) {
-	s := serverWith(t, t.TempDir())
+	s := serverWith(t, t.TempDir(), Config{})
 	pair := []map[string]string{{"a": "Acme Inc.", "b": "Acme Incorporated"}}
 	code, _, body := post(t, s.URL+"/entities/compare", map[string]any{"kind": "company", "pairs": pair})
 	if code != 503 || !strings.Contains(string(body), gearkit.CodeDataMissing) {
@@ -282,7 +294,13 @@ func TestManifestListsTheBuiltPackages(t *testing.T) {
 }
 
 func TestEntitiesOfPackagesNotInstalled(t *testing.T) {
-	s := serverWith(t, dataDir(t, "entityforms-country-DE", "entityforms-lang-de"))
+	dir := dataDir(t, "entityforms-country-DE", "entityforms-lang-de")
+	for mode, c := range loadModes {
+		t.Run(mode, func(t *testing.T) { entitiesNotInstalled(t, serverWith(t, dir, c)) })
+	}
+}
+
+func entitiesNotInstalled(t *testing.T, s *httptest.Server) {
 	pair := []map[string]string{{"a": "Siemens AG", "b": "Siemens Aktiengesellschaft"}}
 	for _, c := range []struct {
 		body map[string]any
@@ -320,5 +338,32 @@ func TestDedupStopsWhenTheTimeRunsOut(t *testing.T) {
 	body, _ := io.ReadAll(resp.Body)
 	if resp.StatusCode != 504 || !strings.Contains(string(body), gearkit.CodeTimeout) || time.Since(start) > 5*time.Second {
 		t.Errorf("dedup past its time budget: %d %s after %v", resp.StatusCode, body, time.Since(start))
+	}
+}
+
+func TestDamagedPackage(t *testing.T) {
+	dir := dataDir(t, "entityforms-lang-de")
+	if err := os.WriteFile(filepath.Join(dir, "entityforms-lang-de.gpk"), []byte("damaged"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := New(dir, Config{}); err == nil {
+		t.Error("eager: start-up accepted a damaged package")
+	}
+	s := serverWith(t, dir, loadModes["lazy"])
+	pair := []map[string]string{{"a": "Hans Müller", "b": "Hans Mueller"}}
+	if code, _, body := post(t, s.URL+"/entities/compare", map[string]any{"kind": "person", "pairs": pair}); code != 500 {
+		t.Errorf("lazy: %d %s", code, body)
+	}
+}
+
+func TestConfigFromEnv(t *testing.T) {
+	for v, ok := range map[string]bool{"": true, `{"lazy":["entityforms-*"]}`: true, `{"lazy":["["]}`: false, `{"eager":true}`: false} {
+		t.Setenv(ConfigEnv, v)
+		if _, err := ConfigFromEnv(); (err == nil) != ok {
+			t.Errorf("%q: %v", v, err)
+		}
+	}
+	if !(Config{Lazy: []string{"entityforms-lang-*"}}).lazy("entityforms-lang-de") || (Config{}).lazy(DaitchMokotoffUnit) {
+		t.Error("lazy patterns")
 	}
 }

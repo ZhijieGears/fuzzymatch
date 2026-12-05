@@ -23,16 +23,25 @@ type Gear struct {
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New(dataDir string) (*Gear, error) {
-	entities, err := data.NewEntitySets(dataDir, Manifest)
+func New(dataDir string, c Config) (*Gear, error) {
+	if !c.lazy(DaitchMokotoffUnit) {
+		ops.LoadDaitchMokotoff()
+	}
+	entities, err := data.NewEntitySets(dataDir, Manifest, c.lazy)
 	if err != nil {
 		return nil, err
 	}
 	return &Gear{entities: entities}, nil
 }
 
+const DaitchMokotoffUnit = "daitch_mokotoff"
+
 func Open(dataDir string) (http.Handler, error) {
-	g, err := New(dataDir)
+	c, err := ConfigFromEnv()
+	if err != nil {
+		return nil, err
+	}
+	g, err := New(dataDir, c)
 	if err != nil {
 		return nil, err
 	}

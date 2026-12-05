@@ -1,5 +1,3 @@
-// Command manifest builds every package of data.Recipes from its recorded sources and writes their entries
-// into gear.yaml's data list. Run it in the repository root: go run ./data/manifest
 package main
 
 import (
@@ -12,6 +10,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 
 	"github.com/ZhijieGears/fuzzymatch"
@@ -61,5 +60,10 @@ func run() error {
 	if start < 0 || end < start {
 		return fmt.Errorf("gear.yaml: no data list followed by provided")
 	}
-	return os.WriteFile("gear.yaml", []byte(s[:start+1]+entries.String()+s[end+1:]), 0o644)
+	root, err := os.OpenRoot(".")
+	if err != nil {
+		return err
+	}
+	defer func() { _ = root.Close() }()
+	return datapack.WriteFile(root, "gear.yaml", []byte(s[:start+1]+entries.String()+s[end+1:]))
 }

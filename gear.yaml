@@ -10,7 +10,16 @@ operations:
   matchAbbreviations: {call: request}
   compareEntities: {call: request}
   dedupRecords: {call: request}
-config: {type: object, additionalProperties: false}
+config:
+  type: object
+  additionalProperties: false
+  properties:
+    lazy:
+      type: array
+      items: {type: string}
+      description: >-
+        Units loaded on first use instead of at start-up, as path.Match patterns: data package names
+        (entityforms-country-CN, entityforms-lang-*) and daitch_mokotoff. Given as JSON in FUZZYMATCH_CONFIG.
 health: /healthz
 models: []
 data:
