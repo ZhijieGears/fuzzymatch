@@ -3,6 +3,7 @@ package ops
 import (
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/rivo/uniseg"
 
@@ -24,13 +25,19 @@ func NewEncoder(unit gen.Unit, preprocess gen.Preprocess) *Encoder {
 }
 
 func (e *Encoder) Encode(s string) []rune {
+	return e.AppendEncoded(make([]rune, 0, utf8.RuneCountInString(s)), s)
+}
+
+func (e *Encoder) AppendEncoded(out []rune, s string) []rune {
 	if e.preprocess {
 		s = DefaultProcess(s)
 	}
 	if !e.grapheme {
-		return []rune(s)
+		for _, r := range s {
+			out = append(out, r)
+		}
+		return out
 	}
-	out := make([]rune, 0, len(s))
 	state := -1
 	for len(s) > 0 {
 		var c string

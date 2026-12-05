@@ -15,8 +15,18 @@ func trimAffix(a, b []rune) ([]rune, []rune) {
 type pattern struct {
 	words  int
 	ascii1 [128]uint64
+	keys1  [128]rune
+	bits1  [128]uint64
 	ascii  []uint64
 	other  map[rune][]uint64
+}
+
+func slot(keys *[128]rune, r rune) int {
+	i := int(r) * 2654435761 >> 25 & 127
+	for keys[i] != 0 && keys[i] != r {
+		i = (i + 1) & 127
+	}
+	return i
 }
 
 func (pm *pattern) init(p []rune) {
@@ -32,6 +42,12 @@ func (pm *pattern) init(p []rune) {
 			} else {
 				pm.ascii[int(r)*w+i/64] |= 1 << (i % 64)
 			}
+			continue
+		}
+		if w == 1 {
+			j := slot(&pm.keys1, r)
+			pm.keys1[j] = r
+			pm.bits1[j] |= 1 << i
 			continue
 		}
 		if pm.other == nil {
@@ -62,10 +78,7 @@ func (pm *pattern) get1(r rune) uint64 {
 	if r >= 0 && r < 128 {
 		return pm.ascii1[r]
 	}
-	if v, ok := pm.other[r]; ok {
-		return v[0]
-	}
-	return 0
+	return pm.bits1[slot(&pm.keys1, r)]
 }
 
 // lcsLen is the length of the longest common subsequence of the pattern's string, of length n, and t, by the

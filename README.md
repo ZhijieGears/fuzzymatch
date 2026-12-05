@@ -40,4 +40,4 @@ Go 1.27.4。
 
 ## 许可证
 
-Apache-2.0。数据包 `entityforms` 是 MIT（libpostal，Copyright (c) 2015 openvenues）与 CC0（GLEIF）。读音码的编码器照 Apache Commons Codec 1.23.0（Apache-2.0）移植，`ops/dmrules.txt` 是它的规则文件；Commons Codec 的 NOTICE：Apache Commons Codec, Copyright 2002-2026 The Apache Software Foundation. This product includes software developed at The Apache Software Foundation (https://www.apache.org/).
+Apache-2.0。数据包 `entityforms` 是 MIT（libpostal，Copyright (c) 2015 openvenues）与 CC0（GLEIF）。读音码的编码器照 Apache Commons Codec 1.23.0（Apache-2.0）移植，`ops/dmrules.txt` 是它的规则文件；它的署名在 [`NOTICE`](NOTICE)，再分发时随带。

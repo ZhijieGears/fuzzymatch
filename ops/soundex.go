@@ -9,14 +9,13 @@ const (
 	refinedSoundexMapping = "01360240043788015936020505"
 )
 
-func soundex(w string) string {
-	s := letters(w)
+func soundex(s string) string {
 	out := []byte{s[0], '0', '0', '0'}
 	n := 1
 	last := soundexMapping[s[0]-'A']
 	for i := 1; i < len(s) && n < 4; i++ {
 		c := s[i]
-		if c == 'H' || c == 'W' {
+		if c == ' ' || c == 'H' || c == 'W' {
 			continue
 		}
 		d := soundexMapping[c-'A']
@@ -29,11 +28,14 @@ func soundex(w string) string {
 	return string(out)
 }
 
-func refinedSoundex(w string) string {
-	s := letters(w)
-	out := []byte{s[0]}
+func refinedSoundex(s string) string {
+	out := make([]byte, 1, len(s)+1)
+	out[0] = s[0]
 	var last byte = '*'
 	for i := 0; i < len(s); i++ {
+		if s[i] == ' ' {
+			continue
+		}
 		d := refinedSoundexMapping[s[i]-'A']
 		if d == last {
 			continue

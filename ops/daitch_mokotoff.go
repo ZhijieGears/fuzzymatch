@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 )
 
 // dmrules.txt is the rules file of Apache Commons Codec 1.23.0
@@ -15,6 +16,7 @@ var dmRulesFile string
 
 type dmRule struct {
 	pattern                     string
+	runes                       int
 	atStart, beforeVowel, other []string
 }
 
@@ -47,31 +49,36 @@ func parseDMRules(text string) (map[rune][]dmRule, map[rune]rune) {
 		}
 		f := strings.Fields(line)
 		unq := func(s string) string { return strings.TrimSuffix(strings.TrimPrefix(s, `"`), `"`) }
-		r := dmRule{unq(f[0]), strings.Split(unq(f[1]), "|"), strings.Split(unq(f[2]), "|"), strings.Split(unq(f[3]), "|")}
+		r := dmRule{
+			unq(f[0]), utf8.RuneCountInString(unq(f[0])),
+			strings.Split(unq(f[1]), "|"), strings.Split(unq(f[2]), "|"), strings.Split(unq(f[3]), "|"),
+		}
 		k := []rune(r.pattern)[0]
 		rules[k] = append(rules[k], r)
 	}
 	for k := range rules {
-		slices.SortStableFunc(rules[k], func(a, b dmRule) int { return len([]rune(b.pattern)) - len([]rune(a.pattern)) })
+		slices.SortStableFunc(rules[k], func(a, b dmRule) int { return b.runes - a.runes })
 	}
 	return rules, folds
 }
 
 type dmBranch struct {
-	code []byte
-	last *string
+	code    [6]byte
+	n       int
+	last    string
+	hasLast bool
 }
 
 func (b *dmBranch) add(rep string, force bool) {
-	if (b.last == nil || !strings.HasSuffix(*b.last, rep) || force) && len(b.code) < 6 {
-		b.code = append(b.code, rep...)
-		b.code = b.code[:min(6, len(b.code))]
+	if (!b.hasLast || !strings.HasSuffix(b.last, rep) || force) && b.n < 6 {
+		b.n += copy(b.code[b.n:], rep)
 	}
-	b.last = &rep
+	b.last, b.hasLast = rep, true
 }
 
 func daitchMokotoff(value string) []string {
-	var in []rune
+	var buf [64]rune
+	in := buf[:0]
 	for _, r := range value {
 		if !unicode.IsLetter(r) {
 			continue
@@ -85,7 +92,13 @@ func daitchMokotoff(value string) []string {
 	if len(in) == 0 {
 		return nil
 	}
-	branches := []*dmBranch{{}}
+	text := string(in)
+	offsets := make([]int, 0, len(in))
+	for o := range text {
+		offsets = append(offsets, o)
+	}
+	branches := []dmBranch{{}}
+	var next []dmBranch
 	var last rune
 	for i := 0; i < len(in); i++ {
 		c := in[i]
@@ -93,12 +106,12 @@ func daitchMokotoff(value string) []string {
 		if !ok {
 			continue
 		}
-		ctx := string(in[i:])
+		ctx := text[offsets[i]:]
 		for _, rule := range rules {
 			if !strings.HasPrefix(ctx, rule.pattern) {
 				continue
 			}
-			n := len([]rune(rule.pattern))
+			n := rule.runes
 			reps := rule.other
 			switch {
 			case last == 0:
@@ -107,30 +120,30 @@ func daitchMokotoff(value string) []string {
 				reps = rule.beforeVowel
 			}
 			force := last == 'm' && c == 'n' || last == 'n' && c == 'm'
-			var next []*dmBranch
+			next = next[:0]
 			for _, b := range branches {
 				for _, rep := range reps {
 					nb := b
-					if len(reps) > 1 {
-						nb = &dmBranch{code: slices.Clone(b.code), last: b.last}
-					}
 					nb.add(rep, force)
-					if !slices.ContainsFunc(next, func(x *dmBranch) bool { return string(x.code) == string(nb.code) }) {
+					if !slices.ContainsFunc(next, func(x dmBranch) bool { return x.code == nb.code && x.n == nb.n }) {
 						next = append(next, nb)
 					}
 				}
 			}
-			branches = next
+			branches, next = next, branches
 			i += n - 1
 			break
 		}
 		last = c
 	}
-	var out []string
+	out := make([]string, 0, len(branches))
 	for _, b := range branches {
-		code := string(b.code) + strings.Repeat("0", 6-len(b.code))
-		if !slices.Contains(out, code) {
-			out = append(out, code)
+		code := b.code
+		for j := b.n; j < 6; j++ {
+			code[j] = '0'
+		}
+		if s := string(code[:]); !slices.Contains(out, s) {
+			out = append(out, s)
 		}
 	}
 	return out
