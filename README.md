@@ -1,6 +1,6 @@
 # fuzzymatch
 
-字符串与记录的模糊匹配。每个操作收一批（最多 1000 对，或一组查询对一组候选），按顺序给出每一项的结果；错误只用于整个请求无法处理的情况。
+字符串与记录的模糊匹配。每个操作收一批（最多 1000 对，一组查询对一组候选，或一组记录），按顺序给出每一项的结果；错误只用于整个请求无法处理的情况。
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：`tests/cases/`。
@@ -24,7 +24,7 @@
 
 字符串按给出的样子比较：Unicode 规范形式、全半角、大小写、繁简与转写（拼音、罗马字）都不在这里做，调用方先用 lexical 的 `normalizeText`、`convertChinese`、`toPinyin`、`romanize`。
 
-组织形式、称谓与地址用词是数据包 `entityforms`：`data/` 的配方从 libpostal v1.1.4 的词表（MIT，按语言的 `personal_titles`、`personal_suffixes`、`academic_degrees`、`street_types`、`directionals`、单元、楼层、邮政信箱与连写后缀）与 GLEIF 发布的 ISO 20275 组织形式代码表 v1.6（CC0，各国组织形式的本地名称、转写与缩写）取出；来源原文与 libpostal 的许可证在 `data/entityforms/sources/`，随包带上。它是快照：词表只在需要时更新，改配方里的版本、重取来源、发新的数据包，不用发 Gear 的新版本。没有装数据包时 `compareEntities` 报 `data_missing`（503），其余操作照常。libpostal 的 `company_types` 没有用：其中有 bank、group 这类不是组织形式的词。
+组织形式、称谓与地址用词是数据包 `entityforms`：`data/` 的配方从 libpostal v1.1.4 的词表（MIT，按语言的 `personal_titles`、`personal_suffixes`、`academic_degrees`、`street_types`、`directionals`、单元、楼层、邮政信箱与连写后缀）与 GLEIF 发布的 ISO 20275 组织形式代码表 v1.6（CC0，各国组织形式的本地名称、转写与缩写）取出；来源原文与 libpostal 的许可证在 `data/entityforms/sources/`，随包带上。它是快照：词表只在需要时更新，改配方里的版本、重取来源、发新的数据包，不用发 Gear 的新版本。没有装数据包时 `compareEntities` 报 `data_missing`（503），其余操作照常。libpostal 的 `company_types` 没有用：其中有 group、chartered 这类不是组织形式的词。代码表里有的词都算组织形式，Bank 在一些国家是组织形式，所以 Bank of America 的核心部分是 of america（两边一样去掉，不影响比较）。
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
