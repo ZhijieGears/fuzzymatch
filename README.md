@@ -40,6 +40,8 @@
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。
 
+每个部分都选了自己写的，各候选不选的理由在 `candidates.yaml` 的 `why`：现成的 Go 库要么用例不全过，要么更慢；全过且耗时相差在 25% 以内的（agnivade/levenshtein）只给码位上的距离，契约的其余部分仍要自己写。一对多的匹配试过经 cgo 与 WASM 调 rapidfuzz-rs 0.5.0：只过 20 个用例中的 10 个，在它支持的用例上 cgo 快约 20%（在 25% 以内，不算证据）、WASM 慢约 40%，代码与原始读数在标签 `tried/rust`。实体对齐与记录去重在 Rust 里没有成熟的库，没有试。
+
 ## 版本
 
 Go 1.27.4。
