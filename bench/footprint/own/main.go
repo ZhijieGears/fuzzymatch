@@ -17,6 +17,7 @@ func main() {
 			}
 			e.Match(ops.MatchOptions{Metric: gen.MetricWratio, Limit: 5}, []string{a}, []string{b, a})
 		}
+		ops.Abbreviation(a, b)
 		for _, p := range gen.PhoneticAlgorithm("").AllValues() {
 			ops.Phonetic(p, a)
 		}

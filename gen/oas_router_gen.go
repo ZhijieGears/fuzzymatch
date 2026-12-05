@@ -11,13 +11,16 @@ import (
 )
 
 var (
+	rn4AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
 	rn3AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 	rn1AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn5AllowedHeaders = map[string]string{
+	rn6AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 )
@@ -72,6 +75,31 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			switch elem[0] {
+			case 'a': // Prefix: "abbreviations/match"
+
+				if l := len("abbreviations/match"); len(elem) >= l && elem[0:l] == "abbreviations/match" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch r.Method {
+					case "POST":
+						s.handleMatchAbbreviationsRequest([0]string{}, elemIsEscaped, w, r)
+					default:
+						s.notAllowed(w, r, notAllowedParams{
+							allowedMethods: "POST",
+							allowedHeaders: rn4AllowedHeaders,
+							acceptPost:     "application/json",
+							acceptPatch:    "",
+						})
+					}
+
+					return
+				}
+
 			case 'p': // Prefix: "phonetic/encode"
 
 				if l := len("phonetic/encode"); len(elem) >= l && elem[0:l] == "phonetic/encode" {
@@ -150,7 +178,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 						default:
 							s.notAllowed(w, r, notAllowedParams{
 								allowedMethods: "POST",
-								allowedHeaders: rn5AllowedHeaders,
+								allowedHeaders: rn6AllowedHeaders,
 								acceptPost:     "application/json",
 								acceptPatch:    "",
 							})
@@ -261,6 +289,31 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 				break
 			}
 			switch elem[0] {
+			case 'a': // Prefix: "abbreviations/match"
+
+				if l := len("abbreviations/match"); len(elem) >= l && elem[0:l] == "abbreviations/match" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch method {
+					case "POST":
+						r.name = MatchAbbreviationsOperation
+						r.summary = "Whether a short form abbreviates a long form (IBM, International Business Machines; 北大, 北京大学)"
+						r.operationID = "matchAbbreviations"
+						r.operationGroup = ""
+						r.pathPattern = "/abbreviations/match"
+						r.args = args
+						r.count = 0
+						return r, true
+					default:
+						return
+					}
+				}
+
 			case 'p': // Prefix: "phonetic/encode"
 
 				if l := len("phonetic/encode"); len(elem) >= l && elem[0:l] == "phonetic/encode" {

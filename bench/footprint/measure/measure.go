@@ -29,6 +29,8 @@ func pairs(dir string) []Pair {
 				B     string `json:"b"`
 				Query string `json:"query"`
 				Value string `json:"value"`
+				Short string `json:"short"`
+				Long  string `json:"long"`
 			} `json:"cases"`
 		}
 		if err := json.Unmarshal(b, &f); err != nil {
@@ -39,7 +41,7 @@ func pairs(dir string) []Pair {
 				out = append(out, Pair{c.Query + c.Value, c.Query + c.Value})
 				continue
 			}
-			out = append(out, Pair{c.A, c.B})
+			out = append(out, Pair{c.A + c.Short, c.B + c.Long})
 		}
 	}
 	return out

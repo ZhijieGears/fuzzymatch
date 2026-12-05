@@ -43,6 +43,17 @@ type Invoker interface {
 	//
 	// POST /phonetic/encode
 	EncodePhonetic(ctx context.Context, request *PhoneticRequest) (*EncodePhoneticOK, error)
+	// MatchAbbreviations invokes matchAbbreviations operation.
+	//
+	// The algorithm of Schwartz and Hearst (2003): the letters and digits of the short form occur in the
+	// long form in order, case ignored, the first at the start of a word. Its limits apply: the short form
+	// has 2 to 10 letters and digits, at least one letter, and starts with a letter or digit; the long
+	// form found has at most min(2n, n + 5) words for n letters and digits of the short form, is not
+	// shorter than the short form, and does not contain the short form as a word. Extension for scripts
+	// written without spaces: every Han character, kana and Hangul syllable starts a word.
+	//
+	// POST /abbreviations/match
+	MatchAbbreviations(ctx context.Context, request *AbbreviationRequest) (*MatchAbbreviationsOK, error)
 	// MatchStrings invokes matchStrings operation.
 	//
 	// Scores every choice against each query with the metric's similarity and returns those at or above
@@ -254,6 +265,94 @@ func (c *Client) sendEncodePhonetic(ctx context.Context, request *PhoneticReques
 
 	stage = "DecodeResponse"
 	result, err := decodeEncodePhoneticResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// MatchAbbreviations invokes matchAbbreviations operation.
+//
+// The algorithm of Schwartz and Hearst (2003): the letters and digits of the short form occur in the
+// long form in order, case ignored, the first at the start of a word. Its limits apply: the short form
+// has 2 to 10 letters and digits, at least one letter, and starts with a letter or digit; the long
+// form found has at most min(2n, n + 5) words for n letters and digits of the short form, is not
+// shorter than the short form, and does not contain the short form as a word. Extension for scripts
+// written without spaces: every Han character, kana and Hangul syllable starts a word.
+//
+// POST /abbreviations/match
+func (c *Client) MatchAbbreviations(ctx context.Context, request *AbbreviationRequest) (*MatchAbbreviationsOK, error) {
+	res, err := c.sendMatchAbbreviations(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendMatchAbbreviations(ctx context.Context, request *AbbreviationRequest) (res *MatchAbbreviationsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("matchAbbreviations"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/abbreviations/match"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, MatchAbbreviationsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/abbreviations/match"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeMatchAbbreviationsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeMatchAbbreviationsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

@@ -44,6 +44,14 @@ func (g *Gear) EncodePhonetic(_ context.Context, req *gen.PhoneticRequest) (*gen
 	return &gen.EncodePhoneticOK{Results: out}, nil
 }
 
+func (g *Gear) MatchAbbreviations(_ context.Context, req *gen.AbbreviationRequest) (*gen.MatchAbbreviationsOK, error) {
+	out := make([]gen.AbbreviationResult, len(req.Pairs))
+	for i, p := range req.Pairs {
+		out[i] = ops.Abbreviation(p.Short, p.Long)
+	}
+	return &gen.MatchAbbreviationsOK{Results: out}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

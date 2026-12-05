@@ -24,6 +24,17 @@ type Handler interface {
 	//
 	// POST /phonetic/encode
 	EncodePhonetic(ctx context.Context, req *PhoneticRequest) (*EncodePhoneticOK, error)
+	// MatchAbbreviations implements matchAbbreviations operation.
+	//
+	// The algorithm of Schwartz and Hearst (2003): the letters and digits of the short form occur in the
+	// long form in order, case ignored, the first at the start of a word. Its limits apply: the short form
+	// has 2 to 10 letters and digits, at least one letter, and starts with a letter or digit; the long
+	// form found has at most min(2n, n + 5) words for n letters and digits of the short form, is not
+	// shorter than the short form, and does not contain the short form as a word. Extension for scripts
+	// written without spaces: every Han character, kana and Hangul syllable starts a word.
+	//
+	// POST /abbreviations/match
+	MatchAbbreviations(ctx context.Context, req *AbbreviationRequest) (*MatchAbbreviationsOK, error)
 	// MatchStrings implements matchStrings operation.
 	//
 	// Scores every choice against each query with the metric's similarity and returns those at or above

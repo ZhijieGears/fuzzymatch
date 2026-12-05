@@ -135,6 +135,18 @@ var Parts = []Part{
 	{"Daitch–Mokotoff Soundex", "encode-phonetic.json", algorithms("daitch_mokotoff"), []string{"codes"}, []Candidate{
 		{Own, ownPhonetic, "own"},
 	}},
+	{"简称", "match-abbreviations.json", all, []string{"match", "long_form"}, []Candidate{
+		{Own, ownAbbreviation, "own"},
+	}},
+}
+
+func ownAbbreviation(c map[string]any) string {
+	r := ops.Abbreviation(str(c["short"]), str(c["long"]))
+	out := map[string]any{"match": r.Match}
+	if l, ok := r.LongForm.Get(); ok {
+		out["long_form"] = l
+	}
+	return encode(out)
 }
 
 func ownCompare(c map[string]any) string {

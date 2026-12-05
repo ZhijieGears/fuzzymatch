@@ -98,6 +98,12 @@ functions:
       refs: [{title: "G. Mokotoff, Soundexing and Genealogy (Avotaynu)", url: https://www.avotaynu.com/soundex.htm}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
       candidates:
         - {own: true, cases: 78/78, lang: go}
-    - {part: 简称, status: 未开始}
+    - part: 简称
+      status: 进行中
+      note: "matchAbbreviations：Schwartz 与 Hearst（2003）的算法：简称的字母与数字按次序出现在全称里（不分大小写），第一个在词首；带它的限制（简称 2 到 10 个字母与数字、至少一个字母、以字母或数字开头；找到的全称至多 min(2n, n+5) 个词，不短于简称，不含简称这个词）。扩展：汉字、假名与谚文音节都算词首，所以 北大 与 北京大学、港大 与 香港大学 都能对上。给出简称对应的那一段全称。用例 42 个：拉丁字母的 32 对由照它们的 ExtractAbbrev.java 转写的 Java 程序算出（bench/results/2026-12-05-abbreviations/），汉字、谚文的 10 对按扩展手算。Go 里没有这个算法的实现"
+      refs: [{title: "A. S. Schwartz, M. A. Hearst, A simple algorithm for identifying abbreviation definitions in biomedical text, PSB 8:451-462 (2003)", url: https://psb.stanford.edu/psb-online/proceedings/psb03/schwartz.pdf}, {title: ExtractAbbrev.java（MinorThird 里的副本）, url: https://github.com/TeamCohen/MinorThird/blob/master/src/main/java/edu/cmu/minorthird/text/ExtractAbbrev.java}]
+      candidates:
+        - {own: true, cases: 42/42, lang: go}
+        - {name: abbreviations（Python）, project: https://github.com/philgooch/abbreviation-extraction, version: 0.2.5, lang: python, license: MIT, why: 同一算法的 Python 移植，从文本里抽取简称与全称而不是比较给定的一对；要 Python 宿主，没有跑}
   "实体对齐：公司名、地址、人名的不同写法": []
   "多字段记录去重（阈值）": []

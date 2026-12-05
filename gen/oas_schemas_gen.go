@@ -12,6 +12,75 @@ func (s *ProblemStatusCode) Error() string {
 	return fmt.Sprintf("code %d: %+v", s.StatusCode, s.Response)
 }
 
+// Ref: #/components/schemas/AbbreviationPair
+type AbbreviationPair struct {
+	Short string `json:"short"`
+	Long  string `json:"long"`
+}
+
+// GetShort returns the value of Short.
+func (s *AbbreviationPair) GetShort() string {
+	return s.Short
+}
+
+// GetLong returns the value of Long.
+func (s *AbbreviationPair) GetLong() string {
+	return s.Long
+}
+
+// SetShort sets the value of Short.
+func (s *AbbreviationPair) SetShort(val string) {
+	s.Short = val
+}
+
+// SetLong sets the value of Long.
+func (s *AbbreviationPair) SetLong(val string) {
+	s.Long = val
+}
+
+// Ref: #/components/schemas/AbbreviationRequest
+type AbbreviationRequest struct {
+	Pairs []AbbreviationPair `json:"pairs"`
+}
+
+// GetPairs returns the value of Pairs.
+func (s *AbbreviationRequest) GetPairs() []AbbreviationPair {
+	return s.Pairs
+}
+
+// SetPairs sets the value of Pairs.
+func (s *AbbreviationRequest) SetPairs(val []AbbreviationPair) {
+	s.Pairs = val
+}
+
+// Ref: #/components/schemas/AbbreviationResult
+type AbbreviationResult struct {
+	Match bool `json:"match"`
+	// The part of the long form the short form abbreviates, from the word of its first letter; present on
+	// a match.
+	LongForm OptString `json:"long_form"`
+}
+
+// GetMatch returns the value of Match.
+func (s *AbbreviationResult) GetMatch() bool {
+	return s.Match
+}
+
+// GetLongForm returns the value of LongForm.
+func (s *AbbreviationResult) GetLongForm() OptString {
+	return s.LongForm
+}
+
+// SetMatch sets the value of Match.
+func (s *AbbreviationResult) SetMatch(val bool) {
+	s.Match = val
+}
+
+// SetLongForm sets the value of LongForm.
+func (s *AbbreviationResult) SetLongForm(val OptString) {
+	s.LongForm = val
+}
+
 // Ref: #/components/schemas/CompareRequest
 type CompareRequest struct {
 	Metric     Metric        `json:"metric"`
@@ -141,6 +210,20 @@ func (s *Match) SetIndex(val int) {
 // SetSimilarity sets the value of Similarity.
 func (s *Match) SetSimilarity(val float64) {
 	s.Similarity = val
+}
+
+type MatchAbbreviationsOK struct {
+	Results []AbbreviationResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *MatchAbbreviationsOK) GetResults() []AbbreviationResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *MatchAbbreviationsOK) SetResults(val []AbbreviationResult) {
+	s.Results = val
 }
 
 // Ref: #/components/schemas/MatchRequest

@@ -50,9 +50,10 @@ var batch = map[string]struct {
 	field string
 	item  []string
 }{
-	"compareStrings": {"pairs", []string{"a", "b"}},
-	"matchStrings":   {"queries", []string{"query"}},
-	"encodePhonetic": {"values", []string{"value"}},
+	"compareStrings":     {"pairs", []string{"a", "b"}},
+	"matchStrings":       {"queries", []string{"query"}},
+	"encodePhonetic":     {"values", []string{"value"}},
+	"matchAbbreviations": {"pairs", []string{"short", "long"}},
 }
 
 func item(c map[string]any, keys []string) any {
