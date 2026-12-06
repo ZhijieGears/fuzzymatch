@@ -147,21 +147,25 @@ type taken struct {
 }
 
 func (s FormSet) strip(kind EntityFormKind, words []string, atStart, atEnd bool) (rest []string, start, end []taken) {
-	for atEnd {
-		n, forms := s.longest(kind, words, 0, len(words), true)
-		if n == 0 || n == len(words) {
-			break
+	if atEnd {
+		for range len(words) {
+			n, forms := s.longest(kind, words, 0, len(words), true)
+			if n == 0 || n == len(words) {
+				break
+			}
+			end = append([]taken{{strings.Join(words[len(words)-n:], " "), forms}}, end...)
+			words = words[:len(words)-n]
 		}
-		end = append([]taken{{strings.Join(words[len(words)-n:], " "), forms}}, end...)
-		words = words[:len(words)-n]
 	}
-	for atStart {
-		n, forms := s.longest(kind, words, 0, len(words), false)
-		if n == 0 || n == len(words) {
-			break
+	if atStart {
+		for range len(words) {
+			n, forms := s.longest(kind, words, 0, len(words), false)
+			if n == 0 || n == len(words) {
+				break
+			}
+			start = append(start, taken{strings.Join(words[:n], " "), forms})
+			words = words[n:]
 		}
-		start = append(start, taken{strings.Join(words[:n], " "), forms})
-		words = words[n:]
 	}
 	return words, start, end
 }
