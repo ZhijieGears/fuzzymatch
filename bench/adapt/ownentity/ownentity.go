@@ -1,5 +1,3 @@
-// Package ownentity adapts the Gear's own entity comparison, on the data packages the manifest lists, installed
-// once into the user cache.
 package ownentity
 
 import (
@@ -52,7 +50,7 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	p := in.(pair)
+	p, _ := in.(pair)
 	r := p.forms.Compare(p.kind, p.a, p.b)
 	return &r
 }

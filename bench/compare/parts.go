@@ -71,17 +71,20 @@ func footprint(c Candidate, program string) Candidate {
 var Parts = []Part{
 	{Name: "Levenshtein 距离", Input: pairInput, Candidates: []Candidate{
 		footprint(ownPair, "own-levenshtein"), pair("agnivade/levenshtein", "agnivade-levenshtein", agnivade.Run),
-		pair("hbollon/go-edlib", "edlib-levenshtein", edlib.Run), {Name: "adrg/strutil", Footprint: "strutil-levenshtein", Prepare: strutil.Prepare, Run: strutil.Run},
+		pair("hbollon/go-edlib", "edlib-levenshtein", edlib.Run),
+		{Name: "adrg/strutil", Footprint: "strutil-levenshtein", Prepare: strutil.Prepare, Run: strutil.Run},
 	}},
 	{Name: "Damerau–Levenshtein 与 OSA 距离", Input: pairInput, Candidates: []Candidate{
 		footprint(ownPair, "own-transpositions"), pair("hbollon/go-edlib", "edlib-transpositions", edlib.Run),
 	}},
 	{Name: "Hamming、LCS 与 Indel 距离", Input: pairInput, Candidates: []Candidate{
-		ownPair, pair("hbollon/go-edlib", "", edlib.Run), {Name: "adrg/strutil", Prepare: strutil.Prepare, Run: strutil.Run},
+		ownPair, pair("hbollon/go-edlib", "", edlib.Run),
+		{Name: "adrg/strutil", Prepare: strutil.Prepare, Run: strutil.Run},
 		pair("xrash/smetrics", "", smetrics.Run),
 	}},
 	{Name: "Jaro 与 Jaro-Winkler", Input: pairInput, Candidates: []Candidate{
-		ownPair, pair("hbollon/go-edlib", "", edlib.Run), {Name: "adrg/strutil", Prepare: strutil.Prepare, Run: strutil.Run},
+		ownPair, pair("hbollon/go-edlib", "", edlib.Run),
+		{Name: "adrg/strutil", Prepare: strutil.Prepare, Run: strutil.Run},
 		pair("xrash/smetrics", "", smetrics.Run),
 	}},
 	{Name: "RapidFuzz 的比率", Input: pairInput, Candidates: []Candidate{ownPair, pair("charlesvdv/fuzmatch", "", fuzmatch.Run)}},

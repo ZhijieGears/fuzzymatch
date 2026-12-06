@@ -10,7 +10,7 @@ import (
 )
 
 func Run(in any) any {
-	p := in.(value.Pair)
+	p, _ := in.(value.Pair)
 	var d int
 	switch p.Metric {
 	case "levenshtein":

@@ -21,7 +21,6 @@ func param(c map[string]any, k string) string {
 	return s
 }
 
-// metrics selects the compareStrings cases of these metrics on code points without preprocessing.
 func metrics(names ...string) func(map[string]any) bool {
 	return func(c map[string]any) bool {
 		return slices.Contains(names, param(c, "metric")) && param(c, "unit") == "" && param(c, "preprocess") == ""

@@ -1,213 +1,20 @@
 lang: go
-load:
-  all: {ns: [22743686, 24298787], mem: [2357040, 2351832]}
-  units:
-    - {unit: daitch_mokotoff, ns: [76930, 103341], cpu: [89000, 107000], mem: [32424, 32440]}
-    - {unit: entityforms-country-AE, ns: [204715, 159844], cpu: [261000, 243000], mem: [20848, 20848]}
-    - {unit: entityforms-country-AG, ns: [93293, 111376], cpu: [126000, 124000], mem: [21376, 16120]}
-    - {unit: entityforms-country-AM, ns: [225684, 229699], cpu: [294000, 235000], mem: [20912, 21216]}
-    - {unit: entityforms-country-AR, ns: [178544, 146885], cpu: [185000, 259000], mem: [18336, 23864]}
-    - {unit: entityforms-country-AT, ns: [222889, 182199], cpu: [293000, 264000], mem: [25928, 20672]}
-    - {unit: entityforms-country-AU, ns: [209977, 143222], cpu: [336000, 189000], mem: [25512, 19904]}
-    - {unit: entityforms-country-AW, ns: [156530, 122253], cpu: [162000, 159000], mem: [18368, 18048]}
-    - {unit: entityforms-country-AZ, ns: [130874, 172601], cpu: [146000, 178000], mem: [18016, 18448]}
-    - {unit: entityforms-country-BB, ns: [124243, 154140], cpu: [227000, 184000], mem: [17200, 11784]}
-    - {unit: entityforms-country-BE, ns: [903859, 851649], cpu: [1010000, 856000], mem: [61808, 67560]}
-    - {unit: entityforms-country-BG, ns: [325257, 258917], cpu: [331000, 288000], mem: [27072, 27072]}
-    - {unit: entityforms-country-BH, ns: [129397, 177250], cpu: [176000, 193000], mem: [17440, 22872]}
-    - {unit: entityforms-country-BJ, ns: [139744, 129164], cpu: [253000, 138000], mem: [18096, 17936]}
-    - {unit: entityforms-country-BM, ns: [133568, 141276], cpu: [189000, 211000], mem: [17632, 22888]}
-    - {unit: entityforms-country-BN, ns: [126416, 150165], cpu: [144000, 165000], mem: [21888, 16472]}
-    - {unit: entityforms-country-BO, ns: [159690, 133452], cpu: [262000, 185000], mem: [18784, 18464]}
-    - {unit: entityforms-country-BQ, ns: [189528, 167248], cpu: [243000, 222000], mem: [18896, 18672]}
-    - {unit: entityforms-country-BR, ns: [148589, 160380], cpu: [193000, 185000], mem: [18496, 18656]}
-    - {unit: entityforms-country-BS, ns: [149547, 158361], cpu: [202000, 186000], mem: [23432, 18032]}
-    - {unit: entityforms-country-BW, ns: [113042, 127512], cpu: [180000, 204000], mem: [16360, 16360]}
-    - {unit: entityforms-country-BY, ns: [179349, 239045], cpu: [233000, 261000], mem: [21232, 26664]}
-    - {unit: entityforms-country-BZ, ns: [120252, 151376], cpu: [140000, 205000], mem: [21824, 16248]}
-    - {unit: entityforms-country-CA, ns: [1116042, 1391695], cpu: [1196000, 1429000], mem: [74072, 74216]}
-    - {unit: entityforms-country-CH, ns: [679379, 675778], cpu: [825000, 793000], mem: [59008, 53432]}
-    - {unit: entityforms-country-CK, ns: [131812, 123705], cpu: [180000, 227000], mem: [16552, 21616]}
-    - {unit: entityforms-country-CL, ns: [186401, 148600], cpu: [256000, 246000], mem: [18784, 18640]}
-    - {unit: entityforms-country-CN, ns: [293181, 287791], cpu: [360000, 369000], mem: [27168, 27200]}
-    - {unit: entityforms-country-CO, ns: [173990, 160375], cpu: [185000, 175000], mem: [18336, 18032]}
-    - {unit: entityforms-country-CR, ns: [238004, 149533], cpu: [374000, 176000], mem: [20240, 20544]}
-    - {unit: entityforms-country-CW, ns: [106486, 149023], cpu: [118000, 292000], mem: [17312, 17488]}
-    - {unit: entityforms-country-CY, ns: [208983, 248216], cpu: [288000, 308000], mem: [21968, 21968]}
-    - {unit: entityforms-country-CZ, ns: [489163, 503078], cpu: [561000, 593000], mem: [31376, 25960]}
-    - {unit: entityforms-country-DE, ns: [249087, 231629], cpu: [392000, 315000], mem: [25168, 25008]}
-    - {unit: entityforms-country-DK, ns: [201860, 180853], cpu: [245000, 207000], mem: [20512, 20512]}
-    - {unit: entityforms-country-DO, ns: [159369, 146625], cpu: [235000, 278000], mem: [17344, 17344]}
-    - {unit: entityforms-country-EC, ns: [156274, 172132], cpu: [280000, 243000], mem: [17584, 17376]}
-    - {unit: entityforms-country-EE, ns: [198750, 152705], cpu: [300000, 197000], mem: [20000, 25240]}
-    - {unit: entityforms-country-ES, ns: [258348, 309766], cpu: [426000, 395000], mem: [26688, 26704]}
-    - {unit: entityforms-country-FI, ns: [424130, 427605], cpu: [431000, 475000], mem: [36544, 36736]}
-    - {unit: entityforms-country-FJ, ns: [157192, 138565], cpu: [178000, 180000], mem: [17136, 17136]}
-    - {unit: entityforms-country-FO, ns: [140360, 123425], cpu: [285000, 173000], mem: [16296, 16408]}
-    - {unit: entityforms-country-FR, ns: [975039, 1297732], cpu: [1079000, 1302000], mem: [74120, 68912]}
-    - {unit: entityforms-country-GB, ns: [187848, 259776], cpu: [258000, 308000], mem: [25264, 31176]}
-    - {unit: entityforms-country-GG, ns: [139282, 159960], cpu: [155000, 205000], mem: [18512, 18624]}
-    - {unit: entityforms-country-GH, ns: [107663, 160485], cpu: [142000, 252000], mem: [16880, 16880]}
-    - {unit: entityforms-country-GI, ns: [133088, 130288], cpu: [276000, 229000], mem: [18616, 23664]}
-    - {unit: entityforms-country-GR, ns: [262857, 236640], cpu: [324000, 263000], mem: [21856, 21680]}
-    - {unit: entityforms-country-GT, ns: [121821, 125585], cpu: [125000, 157000], mem: [17792, 17920]}
-    - {unit: entityforms-country-GU, ns: [167181, 115116], cpu: [266000, 153000], mem: [16600, 16296]}
-    - {unit: entityforms-country-HK, ns: [189540, 215366], cpu: [243000, 232000], mem: [26488, 21056]}
-    - {unit: entityforms-country-HN, ns: [143049, 135031], cpu: [196000, 195000], mem: [17072, 17280]}
-    - {unit: entityforms-country-HR, ns: [174294, 220073], cpu: [318000, 294000], mem: [20672, 20624]}
-    - {unit: entityforms-country-HU, ns: [217260, 206250], cpu: [393000, 217000], mem: [21616, 21760]}
-    - {unit: entityforms-country-ID, ns: [145395, 145054], cpu: [152000, 180000], mem: [18720, 17776]}
-    - {unit: entityforms-country-IE, ns: [201353, 193723], cpu: [292000, 283000], mem: [21632, 20992]}
-    - {unit: entityforms-country-IL, ns: [139190, 153212], cpu: [254000, 162000], mem: [22768, 17192]}
-    - {unit: entityforms-country-IM, ns: [148049, 167213], cpu: [227000, 222000], mem: [19088, 24568]}
-    - {unit: entityforms-country-IN, ns: [161790, 185564], cpu: [253000, 202000], mem: [21008, 21008]}
-    - {unit: entityforms-country-IS, ns: [123607, 128195], cpu: [175000, 236000], mem: [16784, 16960]}
-    - {unit: entityforms-country-IT, ns: [245416, 305797], cpu: [351000, 330000], mem: [26584, 31680]}
-    - {unit: entityforms-country-JE, ns: [143472, 149731], cpu: [169000, 280000], mem: [23592, 18352]}
-    - {unit: entityforms-country-JM, ns: [108049, 117581], cpu: [161000, 204000], mem: [16488, 16504]}
-    - {unit: entityforms-country-JO, ns: [158420, 149046], cpu: [317000, 220000], mem: [18784, 24024]}
-    - {unit: entityforms-country-JP, ns: [171781, 167516], cpu: [236000, 174000], mem: [17840, 17984]}
-    - {unit: entityforms-country-KH, ns: [209535, 171559], cpu: [311000, 267000], mem: [18856, 19016]}
-    - {unit: entityforms-country-KN, ns: [143460, 153327], cpu: [181000, 167000], mem: [17152, 17152]}
-    - {unit: entityforms-country-KR, ns: [191573, 187968], cpu: [197000, 234000], mem: [19632, 20112]}
-    - {unit: entityforms-country-KW, ns: [188913, 185247], cpu: [317000, 345000], mem: [18896, 24152]}
-    - {unit: entityforms-country-KY, ns: [171170, 159296], cpu: [214000, 165000], mem: [23608, 18144]}
-    - {unit: entityforms-country-LI, ns: [198342, 162049], cpu: [316000, 186000], mem: [20448, 20336]}
-    - {unit: entityforms-country-LS, ns: [101767, 144091], cpu: [184000, 186000], mem: [16216, 16216]}
-    - {unit: entityforms-country-LT, ns: [232147, 218539], cpu: [252000, 358000], mem: [24624, 24784]}
-    - {unit: entityforms-country-LU, ns: [219523, 296281], cpu: [383000, 442000], mem: [22048, 22192]}
-    - {unit: entityforms-country-LV, ns: [145246, 127126], cpu: [174000, 200000], mem: [17184, 17504]}
-    - {unit: entityforms-country-MC, ns: [150365, 155401], cpu: [173000, 177000], mem: [18112, 18448]}
-    - {unit: entityforms-country-MH, ns: [133156, 116280], cpu: [139000, 121000], mem: [16408, 16088]}
-    - {unit: entityforms-country-MK, ns: [211349, 173865], cpu: [298000, 194000], mem: [18888, 19016]}
-    - {unit: entityforms-country-MM, ns: [206815, 220983], cpu: [263000, 258000], mem: [19824, 19824]}
-    - {unit: entityforms-country-MT, ns: [165623, 147215], cpu: [207000, 224000], mem: [18760, 18616]}
-    - {unit: entityforms-country-MU, ns: [176806, 195223], cpu: [206000, 316000], mem: [18512, 18672]}
-    - {unit: entityforms-country-MX, ns: [598656, 776592], cpu: [735000, 815000], mem: [43416, 43256]}
-    - {unit: entityforms-country-MY, ns: [217006, 167051], cpu: [306000, 205000], mem: [21168, 21328]}
-    - {unit: entityforms-country-NE, ns: [181256, 168584], cpu: [261000, 271000], mem: [20448, 25608]}
-    - {unit: entityforms-country-NG, ns: [163499, 130093], cpu: [287000, 239000], mem: [17072, 17056]}
-    - {unit: entityforms-country-NL, ns: [198822, 196499], cpu: [205000, 201000], mem: [20208, 20784]}
-    - {unit: entityforms-country-NO, ns: [176863, 152904], cpu: [209000, 255000], mem: [20944, 26344]}
-    - {unit: entityforms-country-NP, ns: [150541, 163934], cpu: [209000, 241000], mem: [18768, 18928]}
-    - {unit: entityforms-country-NZ, ns: [172109, 157075], cpu: [248000, 213000], mem: [18400, 18240]}
-    - {unit: entityforms-country-OM, ns: [150207, 169149], cpu: [302000, 266000], mem: [18136, 18136]}
-    - {unit: entityforms-country-PA, ns: [144062, 169230], cpu: [234000, 219000], mem: [17360, 17264]}
-    - {unit: entityforms-country-PE, ns: [130817, 199030], cpu: [170000, 272000], mem: [18624, 18624]}
-    - {unit: entityforms-country-PG, ns: [120179, 131896], cpu: [153000, 140000], mem: [21424, 16152]}
-    - {unit: entityforms-country-PH, ns: [115458, 146121], cpu: [145000, 257000], mem: [21856, 16568]}
-    - {unit: entityforms-country-PK, ns: [145094, 137129], cpu: [263000, 184000], mem: [18400, 18384]}
-    - {unit: entityforms-country-PL, ns: [309761, 307641], cpu: [378000, 391000], mem: [22480, 28056]}
-    - {unit: entityforms-country-PR, ns: [225564, 245972], cpu: [320000, 275000], mem: [27896, 22512]}
-    - {unit: entityforms-country-PT, ns: [153326, 214945], cpu: [266000, 253000], mem: [21360, 21200]}
-    - {unit: entityforms-country-PY, ns: [151546, 125890], cpu: [176000, 154000], mem: [17248, 17120]}
-    - {unit: entityforms-country-QA, ns: [184935, 142186], cpu: [265000, 206000], mem: [18080, 18576]}
-    - {unit: entityforms-country-RO, ns: [231269, 220960], cpu: [237000, 251000], mem: [20912, 21072]}
-    - {unit: entityforms-country-RS, ns: [192145, 177345], cpu: [221000, 194000], mem: [25464, 25464]}
-    - {unit: entityforms-country-RU, ns: [1306999, 919397], cpu: [1311000, 1145000], mem: [71768, 71880]}
-    - {unit: entityforms-country-SA, ns: [170965, 192492], cpu: [178000, 259000], mem: [18344, 18456]}
-    - {unit: entityforms-country-SB, ns: [137343, 146644], cpu: [207000, 172000], mem: [16520, 16200]}
-    - {unit: entityforms-country-SC, ns: [157603, 176073], cpu: [252000, 229000], mem: [18992, 18848]}
-    - {unit: entityforms-country-SE, ns: [162190, 158433], cpu: [332000, 210000], mem: [20544, 20544]}
-    - {unit: entityforms-country-SG, ns: [151095, 204598], cpu: [205000, 372000], mem: [23656, 18080]}
-    - {unit: entityforms-country-SI, ns: [196836, 182988], cpu: [308000, 216000], mem: [21184, 21232]}
-    - {unit: entityforms-country-SK, ns: [951316, 584954], cpu: [1161000, 708000], mem: [41208, 41208]}
-    - {unit: entityforms-country-SM, ns: [181291, 115154], cpu: [286000, 151000], mem: [16424, 21824]}
-    - {unit: entityforms-country-SR, ns: [161496, 150770], cpu: [171000, 165000], mem: [17280, 17280]}
-    - {unit: entityforms-country-SX, ns: [126695, 111518], cpu: [184000, 170000], mem: [17984, 18128]}
-    - {unit: entityforms-country-TH, ns: [184212, 138857], cpu: [236000, 180000], mem: [18608, 18608]}
-    - {unit: entityforms-country-TN, ns: [161430, 116603], cpu: [253000, 196000], mem: [22224, 16328]}
-    - {unit: entityforms-country-TO, ns: [134300, 100051], cpu: [181000, 158000], mem: [16088, 15944]}
-    - {unit: entityforms-country-TR, ns: [150481, 178929], cpu: [284000, 233000], mem: [23272, 23592]}
-    - {unit: entityforms-country-TV, ns: [136344, 121275], cpu: [230000, 220000], mem: [16408, 21808]}
-    - {unit: entityforms-country-TW, ns: [189189, 154050], cpu: [218000, 253000], mem: [23576, 18048]}
-    - {unit: entityforms-country-TZ, ns: [158494, 157231], cpu: [283000, 235000], mem: [17104, 17152]}
-    - {unit: entityforms-country-US, ns: [1034475, 748233], cpu: [1155000, 1012000], mem: [69312, 69488]}
-    - {unit: entityforms-country-UY, ns: [169917, 165372], cpu: [233000, 260000], mem: [17552, 17232]}
-    - {unit: entityforms-country-VC, ns: [178536, 145461], cpu: [270000, 206000], mem: [19648, 19168]}
-    - {unit: entityforms-country-VG, ns: [220939, 150260], cpu: [351000, 206000], mem: [18704, 18976]}
-    - {unit: entityforms-country-VI, ns: [158910, 132906], cpu: [164000, 213000], mem: [23208, 17792]}
-    - {unit: entityforms-country-VN, ns: [174084, 113667], cpu: [205000, 139000], mem: [16632, 16632]}
-    - {unit: entityforms-country-VU, ns: [121239, 111379], cpu: [150000, 119000], mem: [16376, 16200]}
-    - {unit: entityforms-country-WS, ns: [136570, 152084], cpu: [164000, 172000], mem: [16408, 16568]}
-    - {unit: entityforms-country-XK, ns: [170421, 185523], cpu: [188000, 278000], mem: [23928, 18352]}
-    - {unit: entityforms-country-ZA, ns: [131784, 172549], cpu: [148000, 230000], mem: [17968, 17936]}
-    - {unit: entityforms-lang-af, ns: [212828, 278803], cpu: [271000, 298000], mem: [32680, 32536]}
-    - {unit: entityforms-lang-ar, ns: [139569, 144717], cpu: [158000, 268000], mem: [18416, 18576]}
-    - {unit: entityforms-lang-ast, ns: [153703, 130711], cpu: [205000, 163000], mem: [18152, 18152]}
-    - {unit: entityforms-lang-az, ns: [165901, 212206], cpu: [230000, 261000], mem: [22512, 22512]}
-    - {unit: entityforms-lang-be, ns: [227090, 198918], cpu: [283000, 242000], mem: [27816, 28440]}
-    - {unit: entityforms-lang-bg, ns: [243268, 235214], cpu: [248000, 307000], mem: [26176, 26176]}
-    - {unit: entityforms-lang-br, ns: [179407, 166267], cpu: [184000, 176000], mem: [21680, 22000]}
-    - {unit: entityforms-lang-bs, ns: [197977, 193999], cpu: [248000, 210000], mem: [24272, 23952]}
-    - {unit: entityforms-lang-ca, ns: [261038, 210601], cpu: [444000, 341000], mem: [37128, 36952]}
-    - {unit: entityforms-lang-cs, ns: [168205, 198710], cpu: [221000, 243000], mem: [23656, 23800]}
-    - {unit: entityforms-lang-cy, ns: [150375, 158385], cpu: [161000, 191000], mem: [21376, 21392]}
-    - {unit: entityforms-lang-da, ns: [231561, 185193], cpu: [364000, 243000], mem: [34656, 34816]}
-    - {unit: entityforms-lang-de, ns: [399312, 296305], cpu: [444000, 382000], mem: [54408, 54600]}
-    - {unit: entityforms-lang-el, ns: [241661, 194814], cpu: [355000, 244000], mem: [32544, 27272]}
-    - {unit: entityforms-lang-en, ns: [1391574, 1320157], cpu: [1563000, 1336000], mem: [310840, 305264]}
-    - {unit: entityforms-lang-es, ns: [834074, 621760], cpu: [838000, 702000], mem: [122088, 122264]}
-    - {unit: entityforms-lang-et, ns: [199724, 230524], cpu: [269000, 358000], mem: [25304, 25000]}
-    - {unit: entityforms-lang-eu, ns: [159385, 132410], cpu: [245000, 145000], mem: [22224, 22064]}
-    - {unit: entityforms-lang-fa, ns: [130789, 115709], cpu: [161000, 159000], mem: [17848, 17848]}
-    - {unit: entityforms-lang-fi, ns: [193654, 199398], cpu: [223000, 220000], mem: [26016, 31432]}
-    - {unit: entityforms-lang-fil, ns: [118563, 152279], cpu: [125000, 208000], mem: [16776, 17096]}
-    - {unit: entityforms-lang-fr, ns: [561777, 613895], cpu: [640000, 668000], mem: [111136, 105736]}
-    - {unit: entityforms-lang-ga, ns: [206186, 238116], cpu: [267000, 413000], mem: [34096, 34272]}
-    - {unit: entityforms-lang-gd, ns: [160518, 195030], cpu: [257000, 199000], mem: [24800, 24608]}
-    - {unit: entityforms-lang-gl, ns: [183900, 142338], cpu: [334000, 182000], mem: [30984, 25760]}
-    - {unit: entityforms-lang-gsw, ns: [159659, 146894], cpu: [165000, 265000], mem: [19664, 19728]}
-    - {unit: entityforms-lang-he, ns: [166435, 160874], cpu: [172000, 268000], mem: [25960, 20528]}
-    - {unit: entityforms-lang-hi, ns: [183056, 150644], cpu: [254000, 214000], mem: [22104, 27552]}
-    - {unit: entityforms-lang-hr, ns: [165194, 180275], cpu: [265000, 234000], mem: [29640, 24048]}
-    - {unit: entityforms-lang-hu, ns: [221890, 191606], cpu: [264000, 268000], mem: [28464, 33736]}
-    - {unit: entityforms-lang-id, ns: [552930, 403955], cpu: [582000, 505000], mem: [74080, 79464]}
-    - {unit: entityforms-lang-is, ns: [205127, 189887], cpu: [228000, 306000], mem: [26416, 26560]}
-    - {unit: entityforms-lang-it, ns: [486603, 455940], cpu: [596000, 585000], mem: [73128, 78704]}
-    - {unit: entityforms-lang-ja, ns: [342607, 271770], cpu: [358000, 413000], mem: [34088, 34408]}
-    - {unit: entityforms-lang-ka, ns: [182471, 131602], cpu: [217000, 224000], mem: [19952, 19792]}
-    - {unit: entityforms-lang-ko, ns: [135844, 144506], cpu: [226000, 183000], mem: [21984, 21664]}
-    - {unit: entityforms-lang-lb, ns: [121837, 152427], cpu: [161000, 226000], mem: [17368, 17048]}
-    - {unit: entityforms-lang-lt, ns: [146854, 166770], cpu: [204000, 233000], mem: [22656, 22640]}
-    - {unit: entityforms-lang-lv, ns: [168939, 171256], cpu: [292000, 307000], mem: [20128, 20288]}
-    - {unit: entityforms-lang-ms, ns: [301992, 350034], cpu: [315000, 356000], mem: [36120, 41696]}
-    - {unit: entityforms-lang-mt, ns: [103743, 119152], cpu: [122000, 146000], mem: [18152, 18136]}
-    - {unit: entityforms-lang-nb, ns: [167923, 168877], cpu: [265000, 231000], mem: [35480, 30704]}
-    - {unit: entityforms-lang-nl, ns: [255027, 313384], cpu: [409000, 393000], mem: [44608, 44288]}
-    - {unit: entityforms-lang-oc, ns: [129910, 108158], cpu: [161000, 159000], mem: [17456, 17616]}
-    - {unit: entityforms-lang-pap, ns: [131801, 133121], cpu: [187000, 163000], mem: [17464, 17736]}
-    - {unit: entityforms-lang-pl, ns: [242067, 276885], cpu: [323000, 340000], mem: [43192, 43032]}
-    - {unit: entityforms-lang-pt, ns: [447158, 445813], cpu: [582000, 631000], mem: [71360, 71824]}
-    - {unit: entityforms-lang-ro, ns: [186138, 222702], cpu: [311000, 270000], mem: [29720, 29560]}
-    - {unit: entityforms-lang-ru, ns: [290945, 292000], cpu: [296000, 389000], mem: [35840, 36000]}
-    - {unit: entityforms-lang-si, ns: [109042, 151155], cpu: [181000, 224000], mem: [16600, 16744]}
-    - {unit: entityforms-lang-sk, ns: [208327, 193550], cpu: [275000, 201000], mem: [32016, 31856]}
-    - {unit: entityforms-lang-sl, ns: [179361, 127236], cpu: [184000, 191000], mem: [21728, 21728]}
-    - {unit: entityforms-lang-sr, ns: [268504, 268900], cpu: [274000, 311000], mem: [29384, 29848]}
-    - {unit: entityforms-lang-sv, ns: [248633, 263038], cpu: [292000, 313000], mem: [31864, 32040]}
-    - {unit: entityforms-lang-th, ns: [151579, 133021], cpu: [268000, 181000], mem: [18432, 23992]}
-    - {unit: entityforms-lang-tr, ns: [182140, 177594], cpu: [240000, 186000], mem: [24048, 29464]}
-    - {unit: entityforms-lang-uk, ns: [235139, 250662], cpu: [298000, 267000], mem: [30048, 30064]}
-    - {unit: entityforms-lang-ur, ns: [175629, 134506], cpu: [300000, 141000], mem: [16984, 16808]}
-    - {unit: entityforms-lang-vi, ns: [183870, 158282], cpu: [217000, 182000], mem: [25352, 20096]}
-    - {unit: entityforms-lang-zh, ns: [233490, 194477], cpu: [237000, 373000], mem: [27096, 26440]}
 functions:
   "模糊字符串匹配：编辑距离、读音（转写后比）、简称":
     - part: Levenshtein 距离
       status: 已发布
-      note: "compareStrings 的 levenshtein：字符串不足 65 个符号时用 Myers（1999）的位并行算法（Hyyrö 2001 的写法），更长的用一行动态规划；先去掉共同的前缀与后缀。符号默认是码位，unit: grapheme 时是 UAX #29 的扩展字素簇（rivo/uniseg，Unicode 18.0）。相似度 1 - 距离/较长的长度，六位小数，舍入照 Python 的 round。用例 63 个，取自 jellyfish v1.3.0 的 testdata 与 RapidFuzz 3.14.7 的测试，另加中日韩、希腊、西里尔、组合符号与旗帜；期望值由 RapidFuzz 3.14.7 算出。与 RapidFuzz 在随机的 6000 对上逐对一致（bench/results/2026-12-05-rapidfuzz/）"
+      note: "compareStrings 的 levenshtein：字符串不足 65 个符号时用 Myers（1999）的位并行算法（Hyyrö 2001 的写法），更长的用一行动态规划；先去掉共同的前缀与后缀。符号默认是码位，unit: grapheme 时是 UAX #29 的扩展字素簇（rivo/uniseg，Unicode 18.0）。相似度 1 - 距离/较长的长度，六位小数，舍入照 Python 的 round。用例 63 个，取自 jellyfish v1.3.0 的 testdata 与 RapidFuzz 3.14.7 的测试，另加中日韩、希腊、西里尔、组合符号与旗帜；期望值由 RapidFuzz 3.14.7 算出。与 RapidFuzz 在每种度量 100 对随机的串上逐对一致（tests/sources/rapidfuzz/random-pairs.json，sources_test.go）"
       refs: [{title: "V. I. Levenshtein, Binary codes capable of correcting deletions, insertions, and reversals (1966)"}, {title: "H. Hyyrö, Explaining and extending the bit-parallel approximate string matching algorithm of Myers (2001)"}, {title: RapidFuzz 3.14.7（参照实现）, url: https://github.com/rapidfuzz/RapidFuzz/tree/v3.14.7}, {title: jellyfish v1.3.0 testdata, url: https://github.com/jamesturk/jellyfish/tree/v1.3.0/testdata}, {title: "UAX #29 Unicode Text Segmentation", url: https://www.unicode.org/reports/tr29/}]
       strong: 用例全过（63/63），没有硬性缺陷；每个值约 1.2 µs、分配约 0.6 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
-      rewrite: {condition: cheap, why: Myers（1999）与 Hyyrö（2001）的位并行算法是写得很清楚的小算法；用例全过的 agnivade/levenshtein 只给码位上的距离，字素簇、预处理与相似度仍要自己写，自己写的与它耗时相当、用例全过、纯 Go}
+      rewrite: {condition: cheap, why: Myers（1999）与 Hyyrö（2001）的位并行算法是写得很清楚的小算法；用例全过的 agnivade/levenshtein 只给码位上的距离，字素簇、预处理与相似度仍要自己写，自己写的不比它慢、用例全过、纯 Go}
       candidates:
         - {own: true, lang: go, uses: [github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06], cases: 63/63, ns: [1242, 1261], cpu: [1374, 1382], alloc: [597, 597], mem: [62280, 67568], chosen: true}
-        - {name: agnivade/levenshtein, project: https://github.com/agnivade/levenshtein, version: v1.2.2, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2026-10-17", commits: 4, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 63/63, ns: [1344, 1379], cpu: [1477, 1504], alloc: [564, 564], mem: [256, 5848], why: "用例全过，耗时与自己写的相差不到 10%，在 25% 的波动以内看不出差别；只给码位上的距离，没有字素簇、预处理与相似度，契约的其余部分仍要自己写"}
-        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, roles: [measured], fit: {extras: Q-gram、余弦、Jaccard、Sørensen-Dice 等别的相似度, released: "2026-11-22", commits: 12, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 63/63, ns: [2003, 2012], cpu: [2157, 2166], alloc: [642, 642], mem: [29488, 34392], why: "用例全过，慢约 60%"}
-        - {name: adrg/strutil, project: https://github.com/adrg/strutil, version: v0.3.1, lang: go, license: MIT, roles: [measured], fit: {extras: Jaccard、Overlap、Smith-Waterman-Gotoh、Sørensen-Dice, released: "2023-09-27", commits: 22, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 63/63, ns: [2762, 2833], cpu: [2939, 3028], alloc: [747, 747], mem: [6040, 17224], note: metrics.Levenshtein 的 Distance, why: "用例全过，慢约 2.2 倍"}
+        - {name: agnivade/levenshtein, project: https://github.com/agnivade/levenshtein, version: v1.2.2, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2026-10-17", commits: 4, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 63/63, ns: [1344, 1379], cpu: [1477, 1504], alloc: [564, 564], mem: [256, 5848], out: slower, why: "用例全过；上一轮的读数比自己写的慢约 8%，待本轮的读数定；只给码位上的距离，字素簇、预处理与相似度仍要自己写"}
+        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, roles: [measured], fit: {extras: Q-gram、余弦、Jaccard、Sørensen-Dice 等别的相似度, released: "2026-11-22", commits: 12, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 63/63, ns: [2003, 2012], cpu: [2157, 2166], alloc: [642, 642], mem: [29488, 34392], out: slower, why: "用例全过，慢约 60%"}
+        - {name: adrg/strutil, project: https://github.com/adrg/strutil, version: v0.3.1, lang: go, license: MIT, roles: [measured], fit: {extras: Jaccard、Overlap、Smith-Waterman-Gotoh、Sørensen-Dice, released: "2023-09-27", commits: 22, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 63/63, ns: [2762, 2833], cpu: [2939, 3028], alloc: [747, 747], mem: [6040, 17224], note: metrics.Levenshtein 的 Distance, out: slower, why: "用例全过，慢约 2.2 倍"}
         - {name: xrash/smetrics, project: https://github.com/xrash/smetrics, version: v0.0.0-20261013231157-39c47d93efba, lang: go, license: MIT, roles: [measured], fit: {extras: Ukkonen 的编辑距离, released: none, commits: 2, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 56/63, ns: [1755, 1814], cpu: [1929, 1995], alloc: [738, 738], mem: [5464, 11424], note: "WagnerFischer(a, b, 1, 1, 1)；按字节算，非 ASCII 的距离不对", why: "按字节算，非 ASCII 的 7 个用例不对"}
         - {name: antzucaro/matchr, project: https://github.com/antzucaro/matchr, version: v0.0.0-20221106193745-7bed6ef61ef9, lang: go, license: GPL-2.0-or-later, fit: {extras: Phonex、Smith-Waterman, released: none, commits: 0, license_use: none, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, why: GPL，不能用在 Apache-2.0 的 Gear 里，没有比}
-        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：用例的期望值与随机 6000 对的逐对对照都由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
+        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：用例的期望值与随机串的逐对对照（tests/sources/rapidfuzz/random-pairs.json）都由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
         - {name: rapidfuzz-rs, project: https://github.com/rapidfuzz/rapidfuzz-rs, version: v0.5.0, lang: rust, license: MIT, fit: {extras: none, released: "2023-12-01", commits: 1, license_use: project, deploy: Rust crate：经 cgo（主程序要带 C 工具链、按平台构建）或编成 WASM（wazero 运行，模块与运行时常驻约 1.5 MB）, vulns: none}, why: 要 cgo 或 WASM 才能在 Go 进程里调；每个值约 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，一对短字符串的距离也只要几十纳秒，没有跑}
         - {name: strsim（Rust）, project: https://github.com/rapidfuzz/strsim-rs, version: v0.11.1, lang: rust, license: MIT, fit: {extras: Sørensen-Dice, released: "2024-04-02", commits: 0, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: 同 rapidfuzz-rs：要 cgo 或 WASM，跨边界的开销比计算本身大；只给码位上的距离，没有跑}
     - part: Damerau–Levenshtein 与 OSA 距离
@@ -218,7 +25,7 @@ functions:
       rewrite: {condition: cheap, why: 两种都是一张动态规划表（Lowrance 与 Wagner 1975），重写的代价很低；用例全过的 go-edlib 慢约 50%}
       candidates:
         - {own: true, lang: go, cases: 126/126, ns: [2985, 2934], cpu: [3448, 3390], alloc: [2057, 2057], mem: [62280, 67568], chosen: true}
-        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, roles: [measured], fit: {extras: Q-gram、余弦、Jaccard、Sørensen-Dice 等别的相似度, released: "2026-11-22", commits: 12, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 126/126, ns: [4386, 4429], cpu: [5065, 5138], alloc: [2948, 2948], mem: [29488, 34392], note: DamerauLevenshteinDistance 与 OSADamerauLevenshteinDistance, why: "用例全过，慢约 50%"}
+        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, roles: [measured], fit: {extras: Q-gram、余弦、Jaccard、Sørensen-Dice 等别的相似度, released: "2026-11-22", commits: 12, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 126/126, ns: [4386, 4429], cpu: [5065, 5138], alloc: [2948, 2948], mem: [29488, 34392], note: DamerauLevenshteinDistance 与 OSADamerauLevenshteinDistance, out: slower, why: "用例全过，慢约 50%"}
         - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：用例的期望值由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
     - part: Hamming、LCS 与 Indel 距离
       status: 已发布
@@ -246,7 +53,7 @@ functions:
         - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：用例的期望值由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
     - part: RapidFuzz 的比率
       status: 已发布
-      note: "ratio、partial_ratio、token_sort_ratio、token_set_ratio、token_ratio、三种 partial_token_ 与 wratio，照 RapidFuzz 3.14.7 的纯 Python 实现（fuzz_py.py）移植，在它的 0–100 尺度上按同样的浮点运算顺序算，再除以 100，六位小数与它一致。两处取 fuzz_py 而不取 C++：词按 Unicode 的空白切分（C++ 不把 U+0085、U+00A0 当空白），partial_ratio 对任何长度都试全部对齐（C++ 在较短的串超过 64 个符号时只试一部分）。用例 567 个；与 RapidFuzz 在随机的 6000 对上逐对一致（bench/results/2026-12-05-rapidfuzz/）。fuzmatch 是 FuzzyWuzzy 的 Go 移植，结果是整数，没有 token_ratio、partial_token_ 与 wratio"
+      note: "ratio、partial_ratio、token_sort_ratio、token_set_ratio、token_ratio、三种 partial_token_ 与 wratio，照 RapidFuzz 3.14.7 的纯 Python 实现（fuzz_py.py）移植，在它的 0–100 尺度上按同样的浮点运算顺序算，再除以 100，六位小数与它一致。两处取 fuzz_py 而不取 C++：词按 Unicode 的空白切分（C++ 不把 U+0085、U+00A0 当空白），partial_ratio 对任何长度都试全部对齐（C++ 在较短的串超过 64 个符号时只试一部分）。用例 567 个；与 RapidFuzz 在每种度量 100 对随机的串上逐对一致（tests/sources/rapidfuzz/random-pairs.json，sources_test.go）。fuzmatch 是 FuzzyWuzzy 的 Go 移植，结果是整数，没有 token_ratio、partial_token_ 与 wratio"
       refs: [{title: RapidFuzz 3.14.7 fuzz_py.py, url: https://github.com/rapidfuzz/RapidFuzz/blob/v3.14.7/src/rapidfuzz/fuzz_py.py}, {title: RapidFuzz tests/test_fuzz.py, url: https://github.com/rapidfuzz/RapidFuzz/blob/v3.14.7/tests/test_fuzz.py}]
       strong: 用例全过（567/567），没有硬性缺陷；每个值约 2.7 µs、分配约 1.0 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
       rewrite: {condition: flawed, why: fuzmatch 结果是整数、只有四种比率（69/567），go-fuzzywuzzy 是 GPL，RapidFuzz 要 Python 宿主；自己写的照 fuzz_py 移植、用例全过、纯 Go}
@@ -254,7 +61,7 @@ functions:
         - {own: true, lang: go, cases: 567/567, ns: [2707, 2797], cpu: [3085, 3157], alloc: [1039, 1039], mem: [62280, 67568], chosen: true}
         - {name: charlesvdv/fuzmatch, project: https://github.com/charlesvdv/fuzmatch, version: v0.0.0-20171019155025-32679cde6ae8, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 69/567, ns: [1264, 1276], cpu: [1423, 1431], alloc: [440, 440], mem: [12400, 23360], note: 结果是 0–100 的整数，只有四种比率, why: "结果是整数，只有四种比率，69 个用例过"}
         - {name: paul-mannino/go-fuzzywuzzy, project: https://github.com/paul-mannino/go-fuzzywuzzy, version: v0.0.0-20241117160931-a1769aeb6b21, lang: go, license: GPL-3.0, fit: {extras: none, released: none, commits: 0, license_use: none, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, why: GPL，不能用在 Apache-2.0 的 Gear 里，没有比}
-        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：照它的 fuzz_py 移植，用例的期望值与随机 6000 对的逐对对照都由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
+        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：照它的 fuzz_py 移植，用例的期望值与随机串的逐对对照（tests/sources/rapidfuzz/random-pairs.json）都由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
     - part: 按字素簇与预处理后比较
       status: 已发布
       note: "unit: grapheme 与 preprocess: default 的用例 56 个：字素簇的期望值由 RapidFuzz 在 regex 模块（\\X）切出的字素簇列表上算出（含天城文的连写辅音，Unicode 15.1 起的规则）；预处理照 RapidFuzz 的 utils.default_process（简单的小写映射，非字母与数字变成空格，去掉两端的空格）。Go 库都没有这两种，不比"
@@ -275,10 +82,10 @@ functions:
         new: [rapidfuzz-rs, nucleo（Rust）]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub]
       delivery: {candidate: rapidfuzz-rs, form: wasm, why: 嵌进 Go 先用 WASM（gears.md 2.3 节），cgo 的读数一并记下；它缺核心功能，没有选。领先的 RapidFuzz 不交付：它的做法用 Go 写进了自己的实现（rewrite）}
-      rewrite: {condition: slow, why: RapidFuzz 的原生形态比改进前的自己写的快 4–5 倍，原因是每个查询的预先计算（cached scorer）；同样的算法用 Go 写，构建仍是纯 Go，没有跨语言的边界与另一个服务}
+      rewrite: {condition: flawed, why: RapidFuzz 要单独部署的 Python 服务（out 是 deploy），rapidfuzz-rs 缺核心功能；RapidFuzz 快的原因是每个查询的预先计算（cached scorer），同样的算法用 Go 写进了自己的实现，构建仍是纯 Go}
       candidates:
-        - {own: true, lang: go, cases: 24/24, ns: [88302, 87331], cpu: [109996, 108547], alloc: [67461, 67461], mem: [73104], chosen: true}
-        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [measured, reference, blueprint], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, cases: 24/24, ns: [65357, 65829], cpu: [65333, 65804], alloc: [49, 49], mem: [1403401], why: 与改进前的自己写的同轮量快 4–5 倍（原始输出 bench/results/2026-12-05-79878d9），差在 1000 个候选的 4 个用例上：它为同一个查询预先建好位向量（cached scorer）。自己写的照它的做法改进后再量（bench/results/2026-12-05-a8e70c0），它约 66 µs、自己写的约 88 µs，只快约 1.33 倍；为这点差别要单独部署 Python 服务或编成 WASM，不值得}
+        - {own: true, lang: go, cases: 24/24, ns: [88302, 87331], cpu: [109996, 108547], alloc: [67461, 67461], mem: [73104], note: 适配已定，不测, chosen: true}
+        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [measured, reference, blueprint], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, cases: 24/24, ns: [65357, 65829], cpu: [65333, 65804], alloc: [49, 49], mem: [1403401], out: deploy, why: 与改进前的自己写的同轮量快 4–5 倍（原始输出 bench/results/2026-12-05-79878d9），差在 1000 个候选的 4 个用例上：它为同一个查询预先建好位向量（cached scorer）。自己写的照它的做法改进后再量（bench/results/2026-12-05-a8e70c0），它约 66 µs、自己写的约 88 µs，只快约 1.33 倍；为这点差别要单独部署 Python 服务或编成 WASM，不值得}
         - {name: rapidfuzz-cpp, project: https://github.com/rapidfuzz/rapidfuzz-cpp, version: v3.3.5, lang: c_cpp, license: MIT, fit: {extras: SIMD 的批量打分, released: "2026-11-28", commits: 10, license_use: project, deploy: 只有头文件的 C++ 库：经 cgo 或编成 WASM；没有 process.extract，一对多的循环要自己写, vulns: none}, why: RapidFuzz 的 C++ 核心，同源；先量 RapidFuzz 本身，它领先时再看这种交付形态}
         - {name: rapidfuzz-rs, project: https://github.com/rapidfuzz/rapidfuzz-rs, version: v0.5.0, lang: rust, license: MIT, roles: [measured], fit: {extras: none, released: "2023-12-01", commits: 1, license_use: project, deploy: Rust crate：经 cgo（主程序要带 C 工具链、按平台构建）或编成 WASM（wazero 运行，模块与运行时常驻约 1.5 MB）, vulns: none}, why: 没有 WRatio、token_* 与 partial_ratio，缺核心功能；读数见交付形态的两行（tried/rust）}
         - {name: rapidfuzz-rs, form: cgo, cases: 10/20, ns: [4107, 3899], cpu: [4452, 4199], alloc: [1106, 1106], mem: [27528, 26984], why: "20 个用例时的读数。rapidfuzz-rs 没有 WRatio、token_* 与 partial_ratio，wratio、token_set_ratio 的 10 个用例不过；读数是在它支持的 ratio 与 jaro_winkler 的 10 个用例上与自己写的同时量的（自己写的 5075、4815 ns），快约 20%，在 25% 的波动以内不算证据；为此要整个主程序打开 cgo 与按平台构建，不值得。代码与原始读数在标签 tried/rust（bench/results/）"}
@@ -292,79 +99,79 @@ functions:
         - {name: nucleo（Rust）, project: https://github.com/helix-editor/nucleo, version: v0.5.0, lang: rust, license: MPL-2.0, fit: {extras: 并行的增量匹配、命中位置, released: "2024-04-02", commits: 3, license_use: none, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: 编辑器里的子序列模糊查找（fzf 的打分），没有契约的度量，缺核心功能；MPL-2.0}
     - part: Soundex 与 Refined Soundex
       status: 已发布
-      note: "encodePhonetic 的 soundex（美国国家档案馆的规则：H、W 不隔开相同的码，4 位）与 refined_soundex（不限长度），照 Apache Commons Codec 1.23.0 的默认设置。各算法共用的预处理：转成大写、去掉变音符号（NFD），Æ Œ Ø Ł Đ Þ 写成 AE OE O L D TH，别的字母去掉，别的字符隔开词；Commons Codec 遇到 A–Z 以外的字母会抛异常，这里不会。没有字母的值没有码。用例 142 个：Commons Codec 测试里的字符串、jellyfish v1.3.0 的 soundex testdata 与自己写的带变音符号、别的文字的名字，期望值由 Commons Codec 1.23.0 在预处理后的值上算出；与它在随机的 3000 个名字上逐个一致（bench/results/2026-12-05-commons-codec/）。几个 Go 库都不去掉变音符号，dotcypress 与 tilotech 的 H、W 规则与档案馆的不同，smetrics 把连字符后的部分也算进去"
+      note: "encodePhonetic 的 soundex（美国国家档案馆的规则：H、W 不隔开相同的码，4 位）与 refined_soundex（不限长度），照 Apache Commons Codec 1.23.0 的默认设置。各算法共用的预处理：转成大写、去掉变音符号（NFD），Æ Œ Ø Ł Đ Þ 写成 AE OE O L D TH，别的字母去掉，别的字符隔开词；Commons Codec 遇到 A–Z 以外的字母会抛异常，这里不会。没有字母的值没有码。用例 144 个：Commons Codec 测试里的字符串、jellyfish v1.3.0 的 soundex testdata 与自己写的带变音符号、别的文字的名字，期望值由 Commons Codec 1.23.0 在预处理后的值上算出；与它在每种算法 200 个随机名字上逐个一致（tests/sources/commons-codec/random-names.json，sources_test.go）。几个 Go 库都不去掉变音符号，dotcypress 与 tilotech 的 H、W 规则与档案馆的不同，smetrics 把连字符后的部分也算进去"
       refs: [{title: "National Archives, The Soundex Indexing System", url: https://www.archives.gov/research/census/soundex}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}, {title: jellyfish v1.3.0 testdata, url: https://github.com/jamesturk/jellyfish/tree/v1.3.0/testdata}]
-      strong: 用例全过（142/142），没有硬性缺陷；每个值约 0.35 µs、分配约 0.1 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
-      rewrite: {condition: flawed, why: 几个 Go 库都不去掉变音符号、没有 Refined Soundex 或 H、W 的规则与档案馆的不同（最多 85/142），Commons Codec 要 JVM；自己写的用例全过、纯 Go}
+      strong: 用例全过（144/144），没有硬性缺陷；每个值约 0.35 µs、分配约 0.1 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
+      rewrite: {condition: flawed, why: 几个 Go 库都不去掉变音符号、没有 Refined Soundex 或 H、W 的规则与档案馆的不同（最多 86/144），Commons Codec 要 JVM；自己写的用例全过、纯 Go}
       candidates:
-        - {own: true, lang: go, uses: [golang.org/x/text v0.44.0], cases: 142/142, ns: [351, 346], cpu: [387, 380], alloc: [133, 133], mem: [62280, 67568], chosen: true}
-        - {name: dotcypress/phonetics, project: https://github.com/dotcypress/phonetics, version: v0.0.0-20141025200009-5cea56e8d200, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 85/142, ns: [327, 323], cpu: [350, 346], alloc: [85, 85], mem: [5688, 11200], note: 只有 Soundex 与 Metaphone, why: "没有 Refined Soundex，57 个用例不过"}
-        - {name: tilotech/go-phonetics, project: https://github.com/tilotech/go-phonetics, version: v1.1.0, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: "2025-02-21", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 85/142, ns: [290, 290], cpu: [311, 311], alloc: [80, 80], mem: [53240, 60224], note: dotcypress/phonetics 的分支，加了 Kölner Phonetik, why: "同 dotcypress/phonetics（它的分支），57 个用例不过"}
-        - {name: xrash/smetrics, project: https://github.com/xrash/smetrics, version: v0.0.0-20261013231157-39c47d93efba, lang: go, license: MIT, roles: [measured], fit: {extras: Ukkonen 的编辑距离, released: none, commits: 2, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 80/142, ns: [232, 234], cpu: [251, 251], alloc: [69, 69], mem: [5464, 11424], note: 只有 Soundex, why: "只有 Soundex，62 个用例不过"}
+        - {own: true, lang: go, uses: [golang.org/x/text v0.44.0], cases: 144/144, ns: [351, 346], cpu: [387, 380], alloc: [133, 133], mem: [62280, 67568], chosen: true}
+        - {name: dotcypress/phonetics, project: https://github.com/dotcypress/phonetics, version: v0.0.0-20141025200009-5cea56e8d200, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 86/144, ns: [327, 323], cpu: [350, 346], alloc: [85, 85], mem: [5688, 11200], note: 只有 Soundex 与 Metaphone, why: "没有 Refined Soundex，57 个用例不过"}
+        - {name: tilotech/go-phonetics, project: https://github.com/tilotech/go-phonetics, version: v1.1.0, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: "2025-02-21", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 86/144, ns: [290, 290], cpu: [311, 311], alloc: [80, 80], mem: [53240, 60224], note: dotcypress/phonetics 的分支，加了 Kölner Phonetik, why: "同 dotcypress/phonetics（它的分支），57 个用例不过"}
+        - {name: xrash/smetrics, project: https://github.com/xrash/smetrics, version: v0.0.0-20261013231157-39c47d93efba, lang: go, license: MIT, roles: [measured], fit: {extras: Ukkonen 的编辑距离, released: none, commits: 2, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 81/144, ns: [232, 234], cpu: [251, 251], alloc: [69, 69], mem: [5464, 11424], note: 只有 Soundex, why: "只有 Soundex，62 个用例不过"}
         - {name: antzucaro/matchr, project: https://github.com/antzucaro/matchr, version: v0.0.0-20221106193745-7bed6ef61ef9, lang: go, license: GPL-2.0-or-later, fit: {extras: Phonex、Smith-Waterman, released: none, commits: 0, license_use: none, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, why: GPL，不能用在 Apache-2.0 的 Gear 里，没有比（有 Soundex）}
-        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机 3000 个名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
+        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
         - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, fit: {extras: Beider-Morse 音码, released: "2026-11-26", commits: 31, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: Commons Codec 的 Rust 移植，有 Soundex 与 Refined Soundex；要 cgo 或 WASM 才能在 Go 进程里调，每个值不到 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，没有跑}
     - part: Metaphone 与 Double Metaphone
       status: 已发布
-      note: "metaphone（Philips 1990，至多 4 位）与 double_metaphone（Philips 2000，主码与不同时的副码，各至多 4 位；Ç 保留给它自己的规则），照 Commons Codec 1.23.0。一处不同：词尾的 J，Commons Codec 在副码里加一个空格，这里照 Philips 的原文不加。用例 257 个，期望值由 Commons Codec 算出；随机的 3000 个名字逐个一致。两个 Go 库只有 Metaphone，长度不限、规则与 Commons Codec 不同"
+      note: "metaphone（Philips 1990，至多 4 位）与 double_metaphone（Philips 2000，主码与不同时的副码，各至多 4 位；Ç 保留给它自己的规则），照 Commons Codec 1.23.0。一处不同：词尾的 J，Commons Codec 在副码里加一个空格，这里照 Philips 的原文不加。用例 259 个，期望值由 Commons Codec 算出；每种算法 200 个随机名字逐个一致。两个 Go 库只有 Metaphone，长度不限、规则与 Commons Codec 不同"
       refs: [{title: "L. Philips, Hanging on the Metaphone, Computer Language 7(12) (1990)"}, {title: "L. Philips, The Double Metaphone Search Algorithm, C/C++ Users Journal (2000)"}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
-      strong: 用例全过（257/257），没有硬性缺陷；每个值约 0.5 µs、分配约 0.1 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
-      rewrite: {condition: flawed, why: 两个 Go 库只有 Metaphone、规则与 Commons Codec 不同（76/257），Commons Codec 要 JVM；自己写的用例全过、纯 Go}
+      strong: 用例全过（259/259），没有硬性缺陷；每个值约 0.5 µs、分配约 0.1 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
+      rewrite: {condition: flawed, why: 两个 Go 库只有 Metaphone、规则与 Commons Codec 不同（76/259），Commons Codec 要 JVM；自己写的用例全过、纯 Go}
       candidates:
-        - {own: true, lang: go, cases: 257/257, ns: [528, 529], cpu: [570, 569], alloc: [139, 139], mem: [62280, 67568], chosen: true}
-        - {name: dotcypress/phonetics, project: https://github.com/dotcypress/phonetics, version: v0.0.0-20141025200009-5cea56e8d200, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 76/257, ns: [354, 341], cpu: [379, 364], alloc: [81, 81], mem: [5688, 11200], note: 只有 Metaphone, why: "只有 Metaphone，181 个用例不过"}
-        - {name: tilotech/go-phonetics, project: https://github.com/tilotech/go-phonetics, version: v1.1.0, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: "2025-02-21", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 76/257, ns: [285, 280], cpu: [306, 298], alloc: [67, 67], mem: [53240, 60224], note: 只有 Metaphone, why: "只有 Metaphone，181 个用例不过"}
-        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机 3000 个名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
+        - {own: true, lang: go, cases: 259/259, ns: [528, 529], cpu: [570, 569], alloc: [139, 139], mem: [62280, 67568], chosen: true}
+        - {name: dotcypress/phonetics, project: https://github.com/dotcypress/phonetics, version: v0.0.0-20141025200009-5cea56e8d200, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 76/259, ns: [354, 341], cpu: [379, 364], alloc: [81, 81], mem: [5688, 11200], note: 只有 Metaphone, why: "只有 Metaphone，181 个用例不过"}
+        - {name: tilotech/go-phonetics, project: https://github.com/tilotech/go-phonetics, version: v1.1.0, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: "2025-02-21", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 76/259, ns: [285, 280], cpu: [306, 298], alloc: [67, 67], mem: [53240, 60224], note: 只有 Metaphone, why: "只有 Metaphone，181 个用例不过"}
+        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
         - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, fit: {extras: Beider-Morse 音码, released: "2026-11-26", commits: 31, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: Commons Codec 的 Rust 移植，有 Metaphone 与 Double Metaphone；要 cgo 或 WASM 才能在 Go 进程里调，每个值不到 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，没有跑}
     - part: Kölner Phonetik
       status: 已发布
-      note: "cologne：Postel（1969）的 Kölner Phonetik，照 Commons Codec 1.23.0（Ä Ö Ü 读作 A O U，ß 读作 SS）。用例 95 个，期望值由 Commons Codec 算出；随机的 3000 个名字逐个一致"
+      note: "cologne：Postel（1969）的 Kölner Phonetik，照 Commons Codec 1.23.0（Ä Ö Ü 读作 A O U，ß 读作 SS），连字符隔开的词各自编码再连起来。用例 96 个，期望值由 Commons Codec 算出；每种算法 200 个随机名字逐个一致"
       refs: [{title: "H. J. Postel, Die Kölner Phonetik, IBM-Nachrichten 19 (1969)"}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
-      strong: 用例全过（95/95），没有硬性缺陷；每个值约 0.5 µs、分配约 0.1 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
-      rewrite: {condition: cheap, why: Postel（1969）的规则是一张小表，重写的代价很低；用例全过的 tilotech/go-phonetics 慢约 80%}
+      strong: 用例全过（96/96），没有硬性缺陷；每个值约 0.5 µs、分配约 0.1 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
+      rewrite: {condition: flawed, why: Postel（1969）的规则是一张小表；Go 库都有用例不过（tilotech 把连字符两边的词连成一个再编码，Regis24 9 个不过），Commons Codec 要 JVM；自己写的用例全过、纯 Go}
       candidates:
-        - {own: true, lang: go, cases: 95/95, ns: [472, 471], cpu: [514, 509], alloc: [148, 148], mem: [62280, 67568], chosen: true}
-        - {name: tilotech/go-phonetics, project: https://github.com/tilotech/go-phonetics, version: v1.1.0, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: "2025-02-21", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 95/95, ns: [844, 875], cpu: [961, 990], alloc: [447, 447], mem: [53240, 60224], why: "用例全过，慢约 80%"}
-        - {name: Regis24GmbH/go-phonetics, project: https://github.com/Regis24GmbH/go-phonetics, version: v3.0.2, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2023-02-24", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 go-diacritics, vulns: none}, cases: 86/95, ns: [5135, 5056], cpu: [9667, 9528], alloc: [14708, 14706], mem: [72136, 74928], note: 模块路径 gopkg.in/Regis24GmbH/go-phonetics.v3, why: "9 个用例不过，慢约 10 倍"}
-        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机 3000 个名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
+        - {own: true, lang: go, cases: 96/96, ns: [472, 471], cpu: [514, 509], alloc: [148, 148], mem: [62280, 67568], note: 适配已定，不测；读数是 95 个用例时的, chosen: true}
+        - {name: tilotech/go-phonetics, project: https://github.com/tilotech/go-phonetics, version: v1.1.0, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: "2025-02-21", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 95/96, ns: [844, 875], cpu: [961, 990], alloc: [447, 447], mem: [53240, 60224], why: "把连字符两边的词连成一个再编码（Marc-Antoine 得 674626，Commons Codec 得 678626），1 个用例不过；读数是 95 个用例时的，慢约 80%"}
+        - {name: Regis24GmbH/go-phonetics, project: https://github.com/Regis24GmbH/go-phonetics, version: v3.0.2, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2023-02-24", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 go-diacritics, vulns: none}, cases: 86/96, ns: [5135, 5056], cpu: [9667, 9528], alloc: [14708, 14706], mem: [72136, 74928], note: 模块路径 gopkg.in/Regis24GmbH/go-phonetics.v3, why: "10 个用例不过，慢约 10 倍"}
+        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
         - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, fit: {extras: Beider-Morse 音码, released: "2026-11-26", commits: 31, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: Commons Codec 的 Rust 移植，有 Kölner Phonetik；要 cgo 或 WASM 才能在 Go 进程里调，每个值不到 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，没有跑}
     - part: NYSIIS、Match Rating 与 Caverphone 2
       status: 已发布
-      note: "nysiis（Taft 1970，至多 6 位）、match_rating（Western Airlines 1977，至多 6 位）、caverphone2（Hood 2004，10 位），照 Commons Codec 1.23.0；Caverphone 2 遇到空值，Commons Codec 给 1111111111，这里没有码。用例 335 个，期望值由 Commons Codec 算出；随机的 3000 个名字逐个一致。Go 里有这三种的只有 GPL 的 matchr"
+      note: "nysiis（Taft 1970，至多 6 位）、match_rating（Western Airlines 1977，至多 6 位）、caverphone2（Hood 2004，10 位），照 Commons Codec 1.23.0；Caverphone 2 遇到空值，Commons Codec 给 1111111111，这里没有码。用例 338 个，期望值由 Commons Codec 算出；每种算法 200 个随机名字逐个一致。Go 里有这三种的只有 GPL 的 matchr"
       refs: [{title: "R. L. Taft, Name Search Techniques, New York State Identification and Intelligence System (1970)"}, {title: "G. B. Moore et al., Accessing Individual Records from Personal Data Files Using Nonunique Identifiers, NBS Special Publication 500-2 (1977)"}, {title: "D. Hood, Caverphone Revisited, Caversham Project (2004)"}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
-      strong: 用例全过（335/335），没有硬性缺陷；每个值约 0.9 µs、分配约 0.2 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
+      strong: 用例全过（338/338），没有硬性缺陷；每个值约 0.9 µs、分配约 0.2 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
       rewrite: {condition: flawed, why: Go 里有这三种的只有 GPL 的 matchr，jellyfish 要 Python 宿主、NYSIIS 不截到 6 位，Commons Codec 要 JVM；自己写的用例全过、纯 Go}
       candidates:
-        - {own: true, lang: go, cases: 335/335, ns: [876, 889], cpu: [929, 941], alloc: [162, 162], mem: [62280, 67568], chosen: true}
+        - {own: true, lang: go, cases: 338/338, ns: [876, 889], cpu: [929, 941], alloc: [162, 162], mem: [62280, 67568], chosen: true}
         - {name: jellyfish（Python）, project: https://github.com/jamesturk/jellyfish, version: v1.3.0, lang: python, license: MIT, fit: {extras: none, released: "2026-10-16", commits: 10, license_use: project, deploy: Python 包（Rust 扩展）：要 Python 宿主，作为单独的服务, vulns: none}, why: 要 Python 宿主、另起进程；NYSIIS 不截到 6 位，没有 Caverphone，没有跑}
         - {name: antzucaro/matchr, project: https://github.com/antzucaro/matchr, version: v0.0.0-20221106193745-7bed6ef61ef9, lang: go, license: GPL-2.0-or-later, fit: {extras: Phonex、Smith-Waterman, released: none, commits: 0, license_use: none, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, why: GPL，不能用在 Apache-2.0 的 Gear 里，没有比（有 NYSIIS 与 Match Rating）}
-        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机 3000 个名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
+        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
         - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, fit: {extras: Beider-Morse 音码, released: "2026-11-26", commits: 31, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: Commons Codec 的 Rust 移植，有 NYSIIS、Match Rating 与 Caverphone 2；要 cgo 或 WASM 才能在 Go 进程里调，每个值不到 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，没有跑}
     - part: Daitch–Mokotoff Soundex
       status: 已发布
-      note: "daitch_mokotoff：照 Commons Codec 1.23.0，规则文件 dmrules.txt 原样嵌入（Apache-2.0）；给出规则允许的每一种分支的码，各 6 位。它自己读字母：小写、按规则文件去掉变音符号（ü 不在其中，照 Commons Codec 跳过），ą ę ţ ț 有自己的规则。用例 78 个，期望值由 Commons Codec 算出；随机的 3000 个名字逐个一致。Go 里没有别的实现"
+      note: "daitch_mokotoff：照 Commons Codec 1.23.0，规则文件 dmrules.txt 原样嵌入（Apache-2.0）；给出规则允许的每一种分支的码，各 6 位。它自己读字母：小写、按规则文件去掉变音符号（ü 不在其中，照 Commons Codec 跳过），ą ę ţ ț 有自己的规则。用例 79 个，期望值由 Commons Codec 算出；每种算法 200 个随机名字逐个一致。Go 里没有别的实现"
       refs: [{title: "G. Mokotoff, Soundexing and Genealogy (Avotaynu)", url: https://www.avotaynu.com/soundex.htm}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
-      strong: 用例全过（78/78），没有硬性缺陷；每个值约 1.0 µs、分配约 0.4 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别；规则表是一个加载单位（gearkit），约 38 KB
+      strong: 用例全过（79/79），没有硬性缺陷；每个值约 1.0 µs、分配约 0.4 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别；规则表是一个加载单位（gearkit），约 38 KB
       rewrite: {condition: flawed, why: Go 里没有别的实现，Commons Codec 要 JVM，rphonetic 要 cgo 或 WASM；自己写的照 Commons Codec 的规则文件、用例全过、纯 Go}
       candidates:
-        - {own: true, lang: go, cases: 78/78, ns: [1055, 1006], cpu: [1157, 1116], alloc: [390, 390], mem: [62280, 67568], chosen: true}
-        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机 3000 个名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
+        - {own: true, lang: go, cases: 79/79, ns: [1055, 1006], cpu: [1157, 1116], alloc: [390, 390], mem: [62280, 67568], chosen: true}
+        - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
         - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, fit: {extras: Beider-Morse 音码, released: "2026-11-26", commits: 31, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: Commons Codec 的 Rust 移植，有 Daitch–Mokotoff；要 cgo 或 WASM 才能在 Go 进程里调，每个值不到 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，没有跑}
     - part: 简称
       status: 已发布
-      note: "matchAbbreviations：Schwartz 与 Hearst（2003）的算法：简称的字母与数字按次序出现在全称里（不分大小写），第一个在词首；带它的限制（简称 2 到 10 个字母与数字、至少一个字母、以字母或数字开头；找到的全称至多 min(2n, n+5) 个词，不短于简称，不含简称这个词）。扩展：汉字、假名与谚文音节都算词首，所以 北大 与 北京大学、港大 与 香港大学 都能对上。给出简称对应的那一段全称。用例 42 个：拉丁字母的 32 对由照它们的 ExtractAbbrev.java 转写的 Java 程序算出（bench/results/2026-12-05-abbreviations/），汉字、谚文的 10 对按扩展手算。Go 里没有这个算法的实现"
+      note: "matchAbbreviations：Schwartz 与 Hearst（2003）的算法：简称的字母与数字按次序出现在全称里（不分大小写），第一个在词首；带它的限制（简称 2 到 10 个字母与数字、至少一个字母、以字母或数字开头；找到的全称至多 min(2n, n+5) 个词，不短于简称，不含简称这个词）。扩展：汉字、假名与谚文音节都算词首，所以 北大 与 北京大学、港大 与 香港大学 都能对上。给出简称对应的那一段全称。用例 42 个：拉丁字母的 32 对由照它们的 ExtractAbbrev.java 转写的 Java 程序算出，汉字、谚文的 10 对由同一个程序加上契约的扩展算出（tests/sources/schwartz-hearst/）。Go 里没有这个算法的实现"
       refs: [{title: "A. S. Schwartz, M. A. Hearst, A simple algorithm for identifying abbreviation definitions in biomedical text, PSB 8:451-462 (2003)", url: https://psb.stanford.edu/psb-online/proceedings/psb03/schwartz.pdf}, {title: ExtractAbbrev.java（MinorThird 里的副本）, url: https://github.com/TeamCohen/MinorThird/blob/master/src/main/java/edu/cmu/minorthird/text/ExtractAbbrev.java}]
       strong: 用例全过（42/42），没有硬性缺陷；每个值约 1.4 µs、分配约 0.6 KB，常驻约 78 KB；一次请求最多 1000 对，换实现最多差一两毫秒，对项目没有实际差别
       rewrite: {condition: flawed, why: Go 里没有这个算法的实现，Python 移植与原作者的 Java 都从文本里抽取、要别的宿主；自己写的照 ExtractAbbrev.java 重写并加了汉字、假名与谚文的词首，用例全过、纯 Go}
       candidates:
         - {own: true, lang: go, cases: 42/42, ns: [1430, 1360], cpu: [1591, 1517], alloc: [600, 600], mem: [77968, 100448], chosen: true}
         - {name: abbreviations（Python）, project: https://github.com/philgooch/abbreviation-extraction, version: 0.2.5, lang: python, license: MIT, fit: {extras: 从整段文本里抽取简称与全称, released: "2019-12-30", commits: 0, license_use: project, deploy: Python 包：要 Python 宿主，作为单独的服务, vulns: none}, why: 同一算法的 Python 移植，从文本里抽取简称与全称而不是比较给定的一对；要 Python 宿主，没有跑}
-        - {name: ExtractAbbrev.java, project: https://github.com/TeamCohen/MinorThird/blob/master/src/main/java/edu/cmu/minorthird/text/ExtractAbbrev.java, version: 20120806, lang: java, license: BSD-3-Clause, roles: [reference, blueprint], fit: {extras: 从整段文本里抽取简称与全称, released: none, commits: 0, license_use: project, deploy: Java 源文件：要 JVM, vulns: none}, why: Schwartz 与 Hearst 自己的实现（MinorThird 里的副本）；照它的 findBestLongForm 与检查重写，拉丁字母的 32 个用例的期望值由照它转写的 Java 程序算出（bench/results/2026-12-05-abbreviations/）；要 JVM，且从整段文本里抽取，没有跑}
+        - {name: ExtractAbbrev.java, project: https://github.com/TeamCohen/MinorThird/blob/master/src/main/java/edu/cmu/minorthird/text/ExtractAbbrev.java, version: 20120806, lang: java, license: BSD-3-Clause, roles: [reference, blueprint], fit: {extras: 从整段文本里抽取简称与全称, released: none, commits: 0, license_use: project, deploy: Java 源文件：要 JVM, vulns: none}, why: Schwartz 与 Hearst 自己的实现（MinorThird 里的副本）；照它的 findBestLongForm 与检查重写，全部 42 个用例的期望值由照它转写的 Java 程序（加上契约对汉字、假名、谚文的扩展）算出（tests/sources/schwartz-hearst/）；要 JVM，且从整段文本里抽取，没有跑}
   "实体对齐：公司名、地址、人名的不同写法":
     - part: 实体对齐
       status: 已发布
-      data: [entityforms]
-      note: "compareEntities：大小写折叠后切词（汉字、假名、谚文一字一词），按 kind 去掉或写全数据包 entityforms-country-<国家> 与 entityforms-lang-<语言> 里的词再比（请求的 country、languages，没给就用装上的全部，没装报 data_missing）。公司：两端的组织形式（GLEIF ISO 20275 代码表的本地名称、转写与缩写，中国另加市场主体登记类型、《公司法》与《合伙企业登记管理办法》的简称；S.A. 与 SA 这类连着的单字母算同一个），核心部分按 token_sort_ratio 比，forms_match 看两边的组织形式是否同一种。人：称谓在前、后缀与学位在后，有逗号时“姓, 名”倒回来；逐词配对按 Jaro-Winkler 从高到低取，首字母与以它开头的词算 1，没配上的首字母不计入分母。地址：libpostal 的街道类型、方位、单元、楼层、邮政信箱写全，连写后缀拆开（Hauptstr. → haupt straße），有几种全称或列为歧义的缩写（St、单字母）对方有某个全称才写全，否则照写，numbers_match 比带数字的词。用例 63 个：英、德、法、西、中、日、韩的写法，其中 11 个指定 country 或 languages，核心部分与去掉的词按契约的规则手算，相似度由 RapidFuzz 3.14.7 在核心部分上算出（bench/results/2026-12-05-entities/）。Go 里没有做这件事的库。读数是装上全部 189 个包、请求不给 country 时的（每个值查全部包）；只装 CN 与 zh 两个包、请求给 country: CN 时，功能性地量（-benchtime 小 N，不是计时的读数）约 9.8 µs 一个值，常驻内存 718 KB（不装包的基线 620 KB），见 bench/footprint/own-entities-one"
+      data: [legalforms, libpostal]
+      note: "compareEntities：大小写折叠后切词（汉字、假名、谚文一字一词），按 kind 去掉或写全数据包里的词再比：公司用 legalforms 里请求的 country 的组织形式，人与地址用 libpostal 里请求的 languages 的词，没给就用包里全部国家或语言合起来的一份；包里没有的国家或语言列在 no_data_for、不加词，包没装报 data_missing。公司：两端的组织形式（GLEIF ISO 20275 代码表的本地名称、转写与缩写，中国另加市场主体登记类型、《公司法》与《合伙企业登记管理办法》的简称；S.A. 与 SA 这类连着的单字母算同一个），核心部分按 token_sort_ratio 比，forms_match 看两边的组织形式是否同一种。人：称谓在前、后缀与学位在后，有逗号时“姓, 名”倒回来；逐词配对按 Jaro-Winkler 从高到低取，首字母与以它开头的词算 1，没配上的首字母不计入分母。地址：libpostal 的街道类型、方位、单元、楼层、邮政信箱写全，连写后缀拆开（Hauptstr. → haupt straße），有几种全称或列为歧义的缩写（St、单字母）对方有某个全称才写全，否则照写，numbers_match 比带数字的词。用例 63 个：英、德、法、西、中、日、韩的写法，其中 11 个指定 country 或 languages，核心部分与去掉的词按契约的规则手算，相似度由 RapidFuzz 3.14.7 在核心部分上算出（tests/sources/rapidfuzz/entities.py）。Go 里没有做这件事的库。两个包整个发布、在包里原地查（各 1 MB 以内，launchpad 的 Gear 规范 3.3 节），按许可拆成两个：legalforms 是 CC0 的 GLEIF 代码表与中国的法规，libpostal 是 MIT 的词表。两个包都装上时载入约 1.3 ms、堆约 167 KB（bench/load）"
       refs: [{title: libpostal v1.1.4 dictionaries, url: https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries}, {title: "GLEIF, ISO 20275 Entity Legal Forms code list v1.6", url: https://www.gleif.org/en/about-lei/code-lists/iso-20275-entity-legal-forms-code-list}, {title: 国家统计局、市场监管总局：关于市场主体统计分类的划分规定（2023）, url: "https://www.stats.gov.cn/sj/tjbz/gjtjbz/202302/P020230213403207998823.doc"}, {title: 中华人民共和国公司法（2023）第七条, url: "https://www.gov.cn/yaowen/liebiao/202312/content_6923395.htm"}, {title: 中华人民共和国合伙企业登记管理办法（2019）第七条, url: "https://www.gov.cn/gongbao/content/2019/content_5468859.htm"}, {title: "A. E. Monge, C. P. Elkan, The field matching problem: algorithms and applications, KDD (1996)"}]
       search:
         standard: none
@@ -373,7 +180,7 @@ functions:
         best: {go: [openvenues/gopostal], rust: [postal（Rust）], c_cpp: [libpostal], python: [cleanco（Python）, name_matching（Python）, probablepeople（Python）, nameparser（Python）], java: none, javascript: none}
         new: none
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub]
-      rewrite: {condition: flawed, why: 没有一个候选比较两个名字并去掉组织形式、称谓与地址用词：libpostal 系只管地址且要约 2 GB 模型与 cgo，Python 的几个只切分或只去组织形式；自己写的用例全过、纯 Go，数据按国家与语言拆开}
+      rewrite: {condition: flawed, why: 没有一个候选比较两个名字并去掉组织形式、称谓与地址用词：libpostal 系只管地址且要约 2 GB 模型与 cgo，Python 的几个只切分或只去组织形式；自己写的用例全过、纯 Go，数据按许可分成两个包}
       data_sources:
         - {for: AE, title: "GLEIF, ISO 20275 Entity Legal Forms code list v1.6", url: https://www.gleif.org/lei-data/code-lists/iso-20275-entity-legal-forms-code-list/2026-02-19-elf-code-list-v1.6.csv}
         - {for: AG, title: "GLEIF, ISO 20275 Entity Legal Forms code list v1.6", url: https://www.gleif.org/lei-data/code-lists/iso-20275-entity-legal-forms-code-list/2026-02-19-elf-code-list-v1.6.csv}
@@ -568,20 +375,20 @@ functions:
         - {for: vi, title: libpostal v1.1.4 dictionaries/vi, url: "https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries/vi"}
         - {for: zh, title: libpostal v1.1.4 dictionaries/zh, url: "https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries/zh"}
       candidates:
-        - {own: true, lang: go, cases: 63/63, ns: [65100, 63025], cpu: [74302, 71768], alloc: [9074, 9076], mem: [1996152, 2036072], chosen: true}
+        - {own: true, lang: go, cases: 63/63, note: 适配已定，不测, chosen: true}
         - {name: openvenues/gopostal, project: https://github.com/openvenues/gopostal, version: v0.0.0-20240426055609-4fe3a773f519, lang: go, license: MIT, fit: {extras: 地址的解析（parse_address）, coverage: 地址：libpostal 的 60 多种语言；不管公司名与人名, released: none, commits: 0, license_use: project, deploy: cgo，要装 libpostal 的 C 库与约 2 GB 的模型数据, vulns: none}, why: "libpostal 的 cgo 绑定，expand_address 给地址的全部展开写法；要装 libpostal 的 C 库与约 2 GB 的模型数据，只管地址，不管公司名与人名，没有跑"}
-        - {name: libpostal, project: https://github.com/openvenues/libpostal, version: v1.1.4, lang: c_cpp, license: MIT, fit: {extras: 地址的解析与全部展开写法, coverage: 地址：60 多种语言的词表；不管公司名与人名, released: "2025-10-18", commits: 2, license_use: project, deploy: C 库：经 cgo，要约 2 GB 的模型数据, vulns: none}, why: 地址词表的来源（数据包 entityforms-lang-<语言>）；它的 expand_address 只管地址，要约 2 GB 的模型数据与 cgo，缺公司名与人名，没有跑}
+        - {name: libpostal, project: https://github.com/openvenues/libpostal, version: v1.1.4, lang: c_cpp, license: MIT, fit: {extras: 地址的解析与全部展开写法, coverage: 地址：60 多种语言的词表；不管公司名与人名, released: "2025-10-18", commits: 2, license_use: project, deploy: C 库：经 cgo，要约 2 GB 的模型数据, vulns: none}, why: 地址词表的来源（数据包 libpostal）；它的 expand_address 只管地址，要约 2 GB 的模型数据与 cgo，缺公司名与人名，没有跑}
         - {name: postal（Rust）, project: https://github.com/pnordahl/rust-postal, version: 0.2.6, lang: rust, license: MIT, fit: {extras: 地址的解析, coverage: 同 libpostal, released: "2023-09-26", commits: 0, license_use: project, deploy: Rust 绑定，仍要 libpostal 的 C 库与约 2 GB 的模型数据, vulns: none}, why: "Rust 里没有对齐公司名、人名与地址的成熟库（2026-12-05 在 crates.io 查 entity resolution、company name matching 都没有）；postal 是 libpostal 的 C 库的绑定，与 gopostal 一样只管地址、要约 2 GB 的模型数据，不是 Rust 的实现，所以没有开 try/rust"}
         - {name: cleanco（Python）, project: https://github.com/psolin/cleanco, version: "2.3", lang: python, license: MIT, fit: {extras: 由组织形式推断国家与类型, coverage: 公司名：自带几十个国家的组织形式；不管人名与地址, released: "2024-05-15", commits: 12, license_use: project, deploy: Python 包：要 Python 宿主，作为单独的服务, vulns: none}, why: 去掉公司名的组织形式，自带的表只有几十个国家，不比较两个名字、不给 forms_match，不管人名与地址；要 Python 宿主，缺核心功能}
         - {name: name_matching（Python）, project: https://github.com/DeNederlandscheBank/name_matching, version: 0.9.23, lang: python, license: MIT, fit: {extras: TF-IDF 的候选筛选、一对多的批量匹配, coverage: 公司名：可选去掉一份法律后缀表；不管人名与地址, released: "2026-10-28", commits: 17, license_use: project, deploy: Python 包（依赖 scikit-learn、pandas）：要 Python 宿主，作为单独的服务, vulns: none}, why: 荷兰央行的公司名匹配：把一组名字对一张表做 TF-IDF 筛选再打分，是批量的一对多，不给核心部分与 forms_match，不管人名与地址；要 Python 宿主与 scikit-learn，缺核心功能}
         - {name: probablepeople（Python）, project: https://github.com/datamade/probablepeople, version: v0.5.6, lang: python, license: MIT, fit: {extras: 把人名与公司名切成各部分（CRF 模型）, coverage: 美国英语的人名与公司名, released: "2024-10-29", commits: 0, license_use: project, deploy: Python 包（依赖 python-crfsuite）：要 Python 宿主, vulns: none}, why: 只把美国英语的人名与公司名切成各部分，不比较；要 Python 宿主，缺核心功能}
         - {name: nameparser（Python）, project: https://github.com/derek73/python-nameparser, version: v3.2.1, lang: python, license: LGPL-2.1-or-later, fit: {extras: 把人名切成称谓、名、中间名、姓、后缀, coverage: 英语的人名, released: "2026-12-01", commits: 2394, license_use: none, deploy: Python 包：要 Python 宿主, vulns: none}, why: 只切英语人名的各部分，不比较；LGPL，要 Python 宿主，缺核心功能}
-        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 只做打分：用例的相似度由它的 token_sort_ratio 与 Jaro-Winkler 在核心部分上算出（bench/results/2026-12-05-entities/）；不去组织形式、称谓与地址用词，缺核心功能，没有跑}
+        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 只做打分：用例的相似度由它的 token_sort_ratio 与 Jaro-Winkler 在核心部分上算出（tests/sources/rapidfuzz/entities.py）；不去组织形式、称谓与地址用词，缺核心功能，没有跑}
 
   "多字段记录去重（阈值）":
     - part: 记录去重
       status: 已发布
-      note: "dedupRecords：每个字段一种 compareStrings 的度量、可选预处理与权重；两条记录的相似度是两边都有值的字段的加权平均（缺值的字段不计，没有共同字段的不比），不低于 threshold 的成对，按传递关系并成簇（并查集）。分块：按字段的完整值、前 length 个码位（都在 default_process 之后）或读音码（encodePhonetic 的算法），共有一个键的才比；不分块时两两都比，n 条比 n(n-1)/2 次，超过时间预算（Gear-Timeout）报 gear.timeout，每比 4096 对查一次。用例 6 组（13 条记录：拼写、顺序、缺值、中文、变音符号），期望值由 RapidFuzz 3.14.7 的打分器与 Apache Commons Codec 1.23.0 的 Soundex 照契约的规则算出（bench/results/2026-12-05-records/）。还没有：按字段学权重（Fellegi–Sunter 的 m/u 概率）、排序邻域法。Rust 里没有记录去重或记录关联的成熟库：2026-12-05 在 crates.io 查 record linkage、entity resolution、deduplication，结果里没有做这件事的库；打分可用 rapidfuzz-rs，但分块、加权与并簇都要自己写，等于把这个部分用 Rust 重写，所以没有开 try/rust"
+      note: "dedupRecords：每个字段一种 compareStrings 的度量、可选预处理与权重；两条记录的相似度是两边都有值的字段的加权平均（缺值的字段不计，没有共同字段的不比），不低于 threshold 的成对，按传递关系并成簇（并查集）。分块：按字段的完整值、前 length 个码位（都在 default_process 之后）或读音码（encodePhonetic 的算法），共有一个键的才比；不分块时两两都比，n 条比 n(n-1)/2 次，超过时间预算（Gear-Timeout）报 gear.timeout，每比 4096 对查一次。用例 6 组（13 条记录：拼写、顺序、缺值、中文、变音符号），期望值由 RapidFuzz 3.14.7 的打分器与 Apache Commons Codec 1.23.0 的 Soundex 照契约的规则算出（tests/sources/rapidfuzz/dedup.py）。还没有：按字段学权重（Fellegi–Sunter 的 m/u 概率）、排序邻域法。Rust 里没有记录去重或记录关联的成熟库：2026-12-05 在 crates.io 查 record linkage、entity resolution、deduplication，结果里没有做这件事的库；打分可用 rapidfuzz-rs，但分块、加权与并簇都要自己写，等于把这个部分用 Rust 重写，所以没有开 try/rust"
       refs: [{title: "I. P. Fellegi, A. B. Sunter, A theory for record linkage, JASA 64 (1969)"}, {title: "P. Christen, A survey of indexing techniques for scalable record linkage and deduplication, IEEE TKDE 24(9) (2012)"}]
       strong: 用例全过（6/6），没有硬性缺陷；每组记录约 59 µs、分配约 25 KB，常驻约 78 KB；比一对记录的成本是各字段度量的成本（那些部分各自已足够强）加并查集，别的实现都是要训练或跑在 SQL 引擎上的批处理，换实现对项目没有实际差别
       rewrite: {condition: flawed, why: Go 里没有记录去重的库，Python 的几个是要训练样本或 SQL 引擎的批处理、要 Python 宿主；自己写的用例全过、纯 Go}
@@ -590,4 +397,4 @@ functions:
         - {name: dedupe（Python）, project: https://github.com/dedupeio/dedupe, version: v3.0.3, lang: python, license: MIT, fit: {extras: 主动学习的权重与分块规则、聚类, released: "2024-08-15", commits: 0, license_use: project, deploy: Python 包：要 Python 宿主与训练样本, vulns: none}, why: 靠人工标注的样本学权重与分块规则，用法不同；要 Python 宿主，没有跑}
         - {name: Splink（Python）, project: https://github.com/moj-analytical-services/splink, version: v5.0.0, lang: python, license: MIT, fit: {extras: Fellegi–Sunter 的 m/u 概率与 EM 估计、可视化, released: "2026-09-18", commits: 1388, license_use: project, deploy: Python 包，跑在 DuckDB、Spark 或 Athena 上的批处理, vulns: none}, why: Fellegi–Sunter 的概率模型，跑在 DuckDB、Spark 这类 SQL 引擎上，是批处理而不是一次调用；没有跑}
         - {name: recordlinkage（Python）, project: https://github.com/J535D165/recordlinkage, version: v0.16, lang: python, license: BSD-3-Clause, fit: {extras: 排序邻域分块、Fellegi–Sunter 与机器学习的分类器, released: "2023-07-20", commits: 0, license_use: project, deploy: Python 包：要 Python 宿主与 pandas, vulns: none}, why: 要 Python 宿主与 pandas，没有跑}
-        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 只做打分：用例的期望值由它的打分器（与 Commons Codec 1.23.0 的 Soundex）照契约的规则算出（bench/results/2026-12-05-records/）；没有分块与并簇，没有跑}
+        - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 只做打分：用例的期望值由它的打分器（与 Commons Codec 1.23.0 的 Soundex）照契约的规则算出（tests/sources/rapidfuzz/dedup.py）；没有分块与并簇，没有跑}

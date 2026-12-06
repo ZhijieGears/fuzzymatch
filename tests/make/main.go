@@ -27,7 +27,6 @@ const (
 	fromVectors = "reference"
 )
 
-// files are the case files, each from the directory of its reference under tests/sources.
 var files = []struct{ dir, file string }{
 	{"rapidfuzz", "compare-strings.json"},
 	{"rapidfuzz", "match-strings.json"},
@@ -37,8 +36,6 @@ var files = []struct{ dir, file string }{
 	{"schwartz-hearst", "match-abbreviations.json"},
 }
 
-// unitNotes mark, in each file, the first case that a predicate picks with the note gear_test.go's unitCase names:
-// one case per load unit.
 var unitNotes = map[string]struct {
 	note string
 	pick func(c m) bool
@@ -47,7 +44,6 @@ var unitNotes = map[string]struct {
 	"encode-phonetic.json":  {"Daitch-Mokotoff rules", func(c m) bool { return param(c, "algorithm") == "daitch_mokotoff" }},
 }
 
-// wordNote marks the first address case with languages, which reads libpostal.
 const wordNote = "words of a language"
 
 func param(c m, k string) any {

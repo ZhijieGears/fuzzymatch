@@ -8,7 +8,7 @@ import (
 )
 
 func Run(in any) any {
-	n := in.(value.Name)
+	n, _ := in.(value.Name)
 	switch n.Algorithm {
 	case "soundex":
 		return value.One(phonetics.EncodeSoundex(n.Value))

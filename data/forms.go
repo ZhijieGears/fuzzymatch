@@ -53,7 +53,6 @@ type joined struct {
 	fixed  bool
 }
 
-// scopeForms are the forms of one scope as the build adds them, the rows in the order of kind, key and form.
 type scopeForms struct {
 	kinds  map[ops.EntityFormKind]*phrases
 	joined []joined
@@ -112,8 +111,6 @@ func (f *scopeForms) add(kind ops.EntityFormKind, key, form string) {
 	p.forms[c] = forms
 }
 
-// first is the joined suffix a word ending in suffix takes in this scope: of the entries for it, the one added
-// first (separable before inseparable, the order of kinds).
 func (f *scopeForms) first() map[string]joined {
 	out := map[string]joined{}
 	for _, j := range f.joined {
@@ -139,9 +136,6 @@ func union(a, b []string) []string {
 	return out
 }
 
-// merged is what a comparison over all scopes finds (ops.FormSet): a phrase's forms from every scope that has it,
-// with an address phrase found in several scopes and several forms keeping itself as written; a joined suffix
-// the way the first scope having it takes it, with the forms of the scopes taking it the same way.
 func merged(scopes []string, forms map[string]*scopeForms) *scopeForms {
 	m := &scopeForms{kinds: map[ops.EntityFormKind]*phrases{}}
 	found := map[string]int{}
@@ -232,12 +226,10 @@ func formRows(scopes []string, groups map[string][]group, extra map[string]strin
 	return datapack.Meta{Columns: []string{"key", "forms", "fixed"}, Keys: map[string][]string{"key": {"key"}}}, rows, nil
 }
 
-// Forms reads the forms of a comparison from the installed packages.
 type Forms struct{ set *datapack.Set }
 
 func NewForms(s *datapack.Set) *Forms { return &Forms{set: s} }
 
-// Scopes gives the scopes a comparison of kind uses and the requested ones the package has no forms for.
 func (f *Forms) Scopes(kind gen.EntityKind, country string, languages []string) (ops.FormSet, []string, error) {
 	table, wanted := LibpostalTable, languages
 	if kind == gen.EntityKindCompany {
@@ -254,18 +246,19 @@ func (f *Forms) Scopes(kind gen.EntityKind, country string, languages []string) 
 		wanted = []string{allScopes}
 	}
 	set := make(ops.FormSet, 0, len(wanted))
-	var none []string
+	var seen, none []string
 	for _, w := range wanted {
-		if slices.ContainsFunc(set, func(s ops.FormScope) bool { return s.(*scope).name == w }) {
+		if slices.Contains(seen, w) {
 			continue
 		}
+		seen = append(seen, w)
 		s, ok, err := newScope(p, w)
 		switch {
 		case err != nil:
 			return nil, nil, err
 		case ok:
 			set = append(set, s)
-		case !slices.Contains(none, w):
+		default:
 			none = append(none, w)
 		}
 	}
@@ -287,8 +280,11 @@ func newScope(p *datapack.Pack, name string) (*scope, bool, error) {
 		kind string
 		n    *int
 	}{
-		{string(ops.FormCompany), &s.company}, {string(ops.FormTitle), &s.title}, {string(ops.FormSuffix), &s.suffix},
-		{string(ops.FormAddress), &s.address}, {"joined", &s.join},
+		{string(ops.FormCompany), &s.company},
+		{string(ops.FormTitle), &s.title},
+		{string(ops.FormSuffix), &s.suffix},
+		{string(ops.FormAddress), &s.address},
+		{"joined", &s.join},
 	} {
 		v, _, ok := s.value(strings.Join([]string{"m", name, c.kind}, sep))
 		if !ok {
@@ -322,6 +318,7 @@ func (s *scope) Most(kind ops.EntityFormKind) int {
 		return s.suffix
 	case ops.FormAddress:
 		return s.address
+	case ops.FormJoined, ops.FormJoinedFixed:
 	}
 	return 0
 }

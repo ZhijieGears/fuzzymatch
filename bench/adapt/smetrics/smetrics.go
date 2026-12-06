@@ -8,7 +8,7 @@ import (
 )
 
 func Run(in any) any {
-	p := in.(value.Pair)
+	p, _ := in.(value.Pair)
 	switch p.Metric {
 	case "levenshtein":
 		return value.FromDistance(p.Metric, p.A, p.B, smetrics.WagnerFischer(p.A, p.B, 1, 1, 1))
@@ -27,7 +27,7 @@ func Run(in any) any {
 }
 
 func Soundex(in any) any {
-	n := in.(value.Name)
+	n, _ := in.(value.Name)
 	if n.Algorithm != "soundex" {
 		return nil
 	}

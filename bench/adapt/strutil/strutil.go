@@ -19,15 +19,15 @@ type input struct {
 	m *metric
 }
 
-// Prepare builds the library's metric values once, outside the timed calls.
 func Prepare(c map[string]any) any {
-	return input{value.PreparePair(c).(value.Pair), &metric{
+	p, _ := value.PreparePair(c).(value.Pair)
+	return input{p, &metric{
 		metrics.NewLevenshtein(), metrics.NewHamming(), metrics.NewJaro(), metrics.NewJaroWinkler(),
 	}}
 }
 
 func Run(in any) any {
-	p := in.(input)
+	p, _ := in.(input)
 	switch p.Metric {
 	case "levenshtein":
 		return value.FromDistance(p.Metric, p.A, p.B, p.m.levenshtein.Distance(p.A, p.B))

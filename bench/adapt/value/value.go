@@ -1,5 +1,3 @@
-// Package value is what the adapters share: the inputs that Prepare decodes from a case, outside the timed calls,
-// and the results Run gives, which marshal to the fields of the case.
 package value
 
 import (
@@ -28,7 +26,6 @@ func Strs(v any) []string {
 	return out
 }
 
-// Number reads a JSON number of a case (internal/casejson keeps its text), or def when there is none.
 func Number(v any, def float64) float64 {
 	n, ok := v.(json.Number)
 	if !ok {
@@ -41,7 +38,6 @@ func Number(v any, def float64) float64 {
 	return f
 }
 
-// Pair is a compareStrings case.
 type Pair struct{ Metric, Unit, Preprocess, A, B string }
 
 func PreparePair(c map[string]any) any {
@@ -51,7 +47,6 @@ func PreparePair(c map[string]any) any {
 	}
 }
 
-// Scores is a compareStrings result; a metric without a distance has HasDistance false.
 type Scores struct {
 	Distance    int
 	HasDistance bool
@@ -66,8 +61,6 @@ func (s Scores) MarshalJSON() ([]byte, error) {
 	return json.Marshal(m)
 }
 
-// FromDistance is the contract's similarity of a distance: 1 - distance / the longer length (the sum of the
-// lengths for indel), in code points.
 func FromDistance(metric, a, b string, d int) Scores {
 	la, lb := utf8.RuneCountInString(a), utf8.RuneCountInString(b)
 	most := max(la, lb)
@@ -81,7 +74,7 @@ func FromDistance(metric, a, b string, d int) Scores {
 	return Scores{Distance: d, HasDistance: true, Similarity: Round(s)}
 }
 
-// Round rounds to 6 places as Python's round does (correctly rounded, halves to even), which is how RapidFuzz's
+// Round rounds to 6 places as Python 3.14 round does (https://docs.python.org/3/library/functions.html#round) (correctly rounded, halves to even), which is how RapidFuzz's
 // expected values were rounded: math.Round except within 1e-6 of a half, where the decimal text decides.
 func Round(x float64) float64 {
 	y := x * 1e6
@@ -93,14 +86,12 @@ func Round(x float64) float64 {
 	return r
 }
 
-// Name is an encodePhonetic case.
 type Name struct{ Algorithm, Value string }
 
 func PrepareName(c map[string]any) any {
 	return Name{Algorithm: Str(Param(c, "algorithm")), Value: Str(c["value"])}
 }
 
-// Codes is an encodePhonetic result.
 type Codes []string
 
 func (c Codes) MarshalJSON() ([]byte, error) {
@@ -110,7 +101,6 @@ func (c Codes) MarshalJSON() ([]byte, error) {
 	return json.Marshal(map[string][]string{"codes": c})
 }
 
-// One is the codes of a library that gives one code, none for an empty code.
 func One(code string) Codes {
 	if code == "" {
 		return Codes{}

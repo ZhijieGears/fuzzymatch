@@ -8,7 +8,7 @@ import (
 )
 
 func Run(in any) any {
-	n := in.(value.Name)
+	n, _ := in.(value.Name)
 	if n.Algorithm != "cologne" {
 		return nil
 	}

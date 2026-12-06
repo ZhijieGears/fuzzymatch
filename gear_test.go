@@ -567,7 +567,6 @@ func TestDamagedPackage(t *testing.T) {
 	}
 }
 
-// The packages built from the archived sources are the ones the manifest lists (gearkit datapack/build release).
 func TestManifestListsTheBuiltPackages(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	for table := range data.Recipes() {

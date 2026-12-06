@@ -90,14 +90,9 @@ const (
 	FormJoinedFixed EntityFormKind = "joined_fixed"
 )
 
-// FormScope is the forms of one country or language, or of all of them, read in place from a data package.
 type FormScope interface {
-	// Most is the most words, or letters, of a phrase of kind.
 	Most(kind EntityFormKind) int
-	// Forms gives the forms of a phrase (Collapse), sorted, or nil.
 	Forms(kind EntityFormKind, phrase string) []string
-	// Joined gives the longest joined suffix of word that leaves a stem, its forms and whether it never stands
-	// apart.
 	Joined(word string) (suffix string, forms []string, fixed, ok bool)
 }
 

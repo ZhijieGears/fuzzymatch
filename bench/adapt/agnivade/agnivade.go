@@ -8,7 +8,7 @@ import (
 )
 
 func Run(in any) any {
-	p := in.(value.Pair)
+	p, _ := in.(value.Pair)
 	if p.Metric != "levenshtein" {
 		return nil
 	}
