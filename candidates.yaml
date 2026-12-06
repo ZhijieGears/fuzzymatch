@@ -1,4 +1,10 @@
 lang: go
+load:
+  all: {ns: [735730], mem: [172072]}
+  units:
+    - {unit: daitch_mokotoff, ns: [77372], cpu: [88000], mem: [38000]}
+    - {unit: legalforms, ns: [202816], cpu: [226000], mem: [22968]}
+    - {unit: libpostal, ns: [592224], cpu: [834000], mem: [140520]}
 functions:
   "模糊字符串匹配：编辑距离、读音（转写后比）、简称":
     - part: Levenshtein 距离
@@ -8,10 +14,10 @@ functions:
       strong: 用例全过（63/63），没有硬性缺陷；每个值约 1.2 µs、分配约 0.6 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
       rewrite: {condition: cheap, why: Myers（1999）与 Hyyrö（2001）的位并行算法是写得很清楚的小算法；用例全过的 agnivade/levenshtein 只给码位上的距离，字素簇、预处理与相似度仍要自己写，自己写的不比它慢、用例全过、纯 Go}
       candidates:
-        - {own: true, lang: go, uses: [github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06], cases: 63/63, ns: [1242, 1261], cpu: [1374, 1382], alloc: [597, 597], mem: [62280, 67568], chosen: true}
-        - {name: agnivade/levenshtein, project: https://github.com/agnivade/levenshtein, version: v1.2.2, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2026-10-17", commits: 4, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 63/63, ns: [1344, 1379], cpu: [1477, 1504], alloc: [564, 564], mem: [256, 5848], out: slower, why: "用例全过；上一轮的读数比自己写的慢约 8%，待本轮的读数定；只给码位上的距离，字素簇、预处理与相似度仍要自己写"}
-        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, roles: [measured], fit: {extras: Q-gram、余弦、Jaccard、Sørensen-Dice 等别的相似度, released: "2026-11-22", commits: 12, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 63/63, ns: [2003, 2012], cpu: [2157, 2166], alloc: [642, 642], mem: [29488, 34392], out: slower, why: "用例全过，慢约 60%"}
-        - {name: adrg/strutil, project: https://github.com/adrg/strutil, version: v0.3.1, lang: go, license: MIT, roles: [measured], fit: {extras: Jaccard、Overlap、Smith-Waterman-Gotoh、Sørensen-Dice, released: "2023-09-27", commits: 22, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 63/63, ns: [2762, 2833], cpu: [2939, 3028], alloc: [747, 747], mem: [6040, 17224], note: metrics.Levenshtein 的 Distance, out: slower, why: "用例全过，慢约 2.2 倍"}
+        - {own: true, lang: go, uses: [github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06], cases: 63/63, ns: [203, 204], cpu: [222, 223], alloc: [99, 99], mem: [22904], chosen: true}
+        - {name: agnivade/levenshtein, project: https://github.com/agnivade/levenshtein, version: v1.2.2, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2026-10-17", commits: 4, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, out: slower, cases: 63/63, ns: [229, 231], cpu: [241, 244], alloc: [58, 58], mem: [17008], why: "用例全过；上一轮的读数比自己写的慢约 8%，待本轮的读数定；只给码位上的距离，字素簇、预处理与相似度仍要自己写"}
+        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, roles: [measured], fit: {extras: Q-gram、余弦、Jaccard、Sørensen-Dice 等别的相似度, released: "2026-11-22", commits: 12, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, out: slower, cases: 63/63, ns: [889, 898], cpu: [924, 936], alloc: [136, 136], mem: [28336], why: "用例全过，慢约 60%"}
+        - {name: adrg/strutil, project: https://github.com/adrg/strutil, version: v0.3.1, lang: go, license: MIT, roles: [measured], fit: {extras: Jaccard、Overlap、Smith-Waterman-Gotoh、Sørensen-Dice, released: "2023-09-27", commits: 22, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 63/63, ns: [1614, 1619], cpu: [1673, 1688], alloc: [241, 241], mem: [28000], note: metrics.Levenshtein 的 Distance, out: slower, why: "用例全过，慢约 2.2 倍"}
         - {name: xrash/smetrics, project: https://github.com/xrash/smetrics, version: v0.0.0-20261013231157-39c47d93efba, lang: go, license: MIT, roles: [measured], fit: {extras: Ukkonen 的编辑距离, released: none, commits: 2, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 56/63, ns: [1755, 1814], cpu: [1929, 1995], alloc: [738, 738], mem: [5464, 11424], note: "WagnerFischer(a, b, 1, 1, 1)；按字节算，非 ASCII 的距离不对", why: "按字节算，非 ASCII 的 7 个用例不对"}
         - {name: antzucaro/matchr, project: https://github.com/antzucaro/matchr, version: v0.0.0-20221106193745-7bed6ef61ef9, lang: go, license: GPL-2.0-or-later, fit: {extras: Phonex、Smith-Waterman, released: none, commits: 0, license_use: none, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, why: GPL，不能用在 Apache-2.0 的 Gear 里，没有比}
         - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：用例的期望值与随机串的逐对对照（tests/sources/rapidfuzz/random-pairs.json）都由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
@@ -24,8 +30,8 @@ functions:
       strong: 用例全过（126/126），没有硬性缺陷；每个值约 3.0 µs、分配约 2.1 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
       rewrite: {condition: cheap, why: 两种都是一张动态规划表（Lowrance 与 Wagner 1975），重写的代价很低；用例全过的 go-edlib 慢约 50%}
       candidates:
-        - {own: true, lang: go, cases: 126/126, ns: [2985, 2934], cpu: [3448, 3390], alloc: [2057, 2057], mem: [62280, 67568], chosen: true}
-        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, roles: [measured], fit: {extras: Q-gram、余弦、Jaccard、Sørensen-Dice 等别的相似度, released: "2026-11-22", commits: 12, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 126/126, ns: [4386, 4429], cpu: [5065, 5138], alloc: [2948, 2948], mem: [29488, 34392], note: DamerauLevenshteinDistance 与 OSADamerauLevenshteinDistance, out: slower, why: "用例全过，慢约 50%"}
+        - {own: true, lang: go, cases: 126/126, ns: [1720, 1768], cpu: [2011, 2055], alloc: [1557, 1557], mem: [33720], chosen: true}
+        - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, roles: [measured], fit: {extras: Q-gram、余弦、Jaccard、Sørensen-Dice 等别的相似度, released: "2026-11-22", commits: 12, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 126/126, ns: [3160, 2966], cpu: [3704, 3424], alloc: [2438, 2438], mem: [33784], note: DamerauLevenshteinDistance 与 OSADamerauLevenshteinDistance, out: slower, why: "用例全过，慢约 50%"}
         - {name: RapidFuzz（Python 与 C++）, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：用例的期望值由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
     - part: Hamming、LCS 与 Indel 距离
       status: 已发布

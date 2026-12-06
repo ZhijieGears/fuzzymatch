@@ -1,0 +1,41 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 949b51c; 2026-12-06T16:32:18Z
+# parts: Levenshtein 距离, Damerau–Levenshtein 与 OSA 距离; load: true; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/fuzzymatch/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/Levenshtein_距离/c0-12          	   92865	        99.18 B/value	         1.095 allocs/value	       223.0 cpu-ns/value	       204.2 ns/value
+BenchmarkParts/Levenshtein_距离/c0-12          	   87842	        99.17 B/value	         1.095 allocs/value	       221.2 cpu-ns/value	       202.1 ns/value
+BenchmarkParts/Levenshtein_距离/c0-12          	   92578	        99.17 B/value	         1.095 allocs/value	       225.9 cpu-ns/value	       207.0 ns/value
+BenchmarkParts/Levenshtein_距离/c0-12          	   93182	        99.17 B/value	         1.095 allocs/value	       227.5 cpu-ns/value	       208.7 ns/value
+BenchmarkParts/Levenshtein_距离/c0-12          	   94035	        99.17 B/value	         1.095 allocs/value	       220.2 cpu-ns/value	       200.9 ns/value
+BenchmarkParts/Levenshtein_距离/c1-12          	   83314	        58.03 B/value	         1.095 allocs/value	       233.8 cpu-ns/value	       221.5 ns/value
+BenchmarkParts/Levenshtein_距离/c1-12          	   86208	        58.03 B/value	         1.095 allocs/value	       237.0 cpu-ns/value	       224.9 ns/value
+BenchmarkParts/Levenshtein_距离/c1-12          	   80503	        58.03 B/value	         1.095 allocs/value	       246.8 cpu-ns/value	       233.6 ns/value
+BenchmarkParts/Levenshtein_距离/c1-12          	   82488	        58.03 B/value	         1.095 allocs/value	       244.6 cpu-ns/value	       231.5 ns/value
+BenchmarkParts/Levenshtein_距离/c1-12          	   84856	        58.03 B/value	         1.095 allocs/value	       244.3 cpu-ns/value	       231.3 ns/value
+BenchmarkParts/Levenshtein_距离/c2-12          	   21164	       136.0 B/value	         1.762 allocs/value	       939.0 cpu-ns/value	       902.9 ns/value
+BenchmarkParts/Levenshtein_距离/c2-12          	   21291	       136.0 B/value	         1.762 allocs/value	       935.1 cpu-ns/value	       897.6 ns/value
+BenchmarkParts/Levenshtein_距离/c2-12          	   21010	       136.0 B/value	         1.762 allocs/value	       936.3 cpu-ns/value	       898.4 ns/value
+BenchmarkParts/Levenshtein_距离/c2-12          	   21199	       136.0 B/value	         1.762 allocs/value	       932.0 cpu-ns/value	       894.4 ns/value
+BenchmarkParts/Levenshtein_距离/c2-12          	   21134	       136.0 B/value	         1.762 allocs/value	       937.3 cpu-ns/value	       899.9 ns/value
+BenchmarkParts/Levenshtein_距离/c3-12          	   10000	       240.9 B/value	         2.508 allocs/value	      1658 cpu-ns/value	      1590 ns/value
+BenchmarkParts/Levenshtein_距离/c3-12          	   10000	       240.9 B/value	         2.508 allocs/value	      1688 cpu-ns/value	      1619 ns/value
+BenchmarkParts/Levenshtein_距离/c3-12          	   10000	       240.9 B/value	         2.508 allocs/value	      1664 cpu-ns/value	      1596 ns/value
+BenchmarkParts/Levenshtein_距离/c3-12          	   10000	       240.9 B/value	         2.508 allocs/value	      1694 cpu-ns/value	      1621 ns/value
+BenchmarkParts/Levenshtein_距离/c3-12          	   11698	       240.9 B/value	         2.508 allocs/value	      1688 cpu-ns/value	      1621 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c0-12              	    4964	      1557 B/value	         1.857 allocs/value	      2035 cpu-ns/value	      1738 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c0-12              	    5308	      1557 B/value	         1.857 allocs/value	      2055 cpu-ns/value	      1768 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c0-12              	    5293	      1557 B/value	         1.857 allocs/value	      2089 cpu-ns/value	      1800 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c0-12              	    4762	      1557 B/value	         1.857 allocs/value	      2043 cpu-ns/value	      1756 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c0-12              	    4862	      1557 B/value	         1.857 allocs/value	      2071 cpu-ns/value	      1782 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c1-12              	    3267	      2438 B/value	         9.286 allocs/value	      3424 cpu-ns/value	      2966 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c1-12              	    3098	      2438 B/value	         9.286 allocs/value	      3416 cpu-ns/value	      2935 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c1-12              	    2941	      2438 B/value	         9.286 allocs/value	      3466 cpu-ns/value	      2993 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c1-12              	    3067	      2438 B/value	         9.286 allocs/value	      3490 cpu-ns/value	      3015 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c1-12              	    3195	      2438 B/value	         9.286 allocs/value	      3405 cpu-ns/value	      2925 ns/value
+PASS
+ok  	github.com/ZhijieGears/fuzzymatch/bench/compare	34.661s
+# other programs used 0.54 cores during the round (limit 1.50)

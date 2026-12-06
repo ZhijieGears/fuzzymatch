@@ -1,0 +1,68 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 949b51c; 2026-12-06T16:31:37Z
+# parts: Levenshtein 距离, Damerau–Levenshtein 与 OSA 距离; load: true; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/fuzzymatch/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/Levenshtein_距离/c0-12          	   97264	        99.18 B/value	         1.095 allocs/value	       219.6 cpu-ns/value	       200.3 ns/value
+BenchmarkParts/Levenshtein_距离/c0-12          	   85280	        99.17 B/value	         1.095 allocs/value	       224.2 cpu-ns/value	       205.3 ns/value
+BenchmarkParts/Levenshtein_距离/c0-12          	   93661	        99.17 B/value	         1.095 allocs/value	       225.1 cpu-ns/value	       205.9 ns/value
+BenchmarkParts/Levenshtein_距离/c0-12          	   95352	        99.18 B/value	         1.095 allocs/value	       222.5 cpu-ns/value	       203.3 ns/value
+BenchmarkParts/Levenshtein_距离/c0-12          	   94088	        99.17 B/value	         1.095 allocs/value	       214.8 cpu-ns/value	       196.2 ns/value
+BenchmarkParts/Levenshtein_距离/c1-12          	   85597	        58.03 B/value	         1.095 allocs/value	       237.8 cpu-ns/value	       226.1 ns/value
+BenchmarkParts/Levenshtein_距离/c1-12          	   80205	        58.03 B/value	         1.095 allocs/value	       259.1 cpu-ns/value	       246.1 ns/value
+BenchmarkParts/Levenshtein_距离/c1-12          	   74038	        58.03 B/value	         1.095 allocs/value	       310.1 cpu-ns/value	       298.3 ns/value
+BenchmarkParts/Levenshtein_距离/c1-12          	   80698	        58.03 B/value	         1.095 allocs/value	       241.0 cpu-ns/value	       228.8 ns/value
+BenchmarkParts/Levenshtein_距离/c1-12          	   78424	        58.03 B/value	         1.095 allocs/value	       238.0 cpu-ns/value	       226.2 ns/value
+BenchmarkParts/Levenshtein_距离/c2-12          	   20456	       136.0 B/value	         1.762 allocs/value	       945.7 cpu-ns/value	       913.3 ns/value
+BenchmarkParts/Levenshtein_距离/c2-12          	   21457	       136.0 B/value	         1.762 allocs/value	       926.6 cpu-ns/value	       892.7 ns/value
+BenchmarkParts/Levenshtein_距离/c2-12          	   21314	       136.0 B/value	         1.762 allocs/value	       921.6 cpu-ns/value	       888.5 ns/value
+BenchmarkParts/Levenshtein_距离/c2-12          	   21279	       136.0 B/value	         1.762 allocs/value	       923.5 cpu-ns/value	       888.9 ns/value
+BenchmarkParts/Levenshtein_距离/c2-12          	   21555	       136.0 B/value	         1.762 allocs/value	       915.8 cpu-ns/value	       881.2 ns/value
+BenchmarkParts/Levenshtein_距离/c3-12          	   12025	       240.9 B/value	         2.508 allocs/value	      1645 cpu-ns/value	      1588 ns/value
+BenchmarkParts/Levenshtein_距离/c3-12          	   10000	       240.9 B/value	         2.508 allocs/value	      1695 cpu-ns/value	      1635 ns/value
+BenchmarkParts/Levenshtein_距离/c3-12          	    9066	       240.9 B/value	         2.508 allocs/value	      2041 cpu-ns/value	      2017 ns/value
+BenchmarkParts/Levenshtein_距离/c3-12          	   10000	       240.9 B/value	         2.508 allocs/value	      1673 cpu-ns/value	      1614 ns/value
+BenchmarkParts/Levenshtein_距离/c3-12          	   10000	       240.9 B/value	         2.508 allocs/value	      1659 cpu-ns/value	      1600 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c0-12              	    5178	      1557 B/value	         1.857 allocs/value	      1992 cpu-ns/value	      1711 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c0-12              	    5130	      1557 B/value	         1.857 allocs/value	      2011 cpu-ns/value	      1720 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c0-12              	    5320	      1557 B/value	         1.857 allocs/value	      1986 cpu-ns/value	      1707 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c0-12              	    5473	      1557 B/value	         1.857 allocs/value	      2392 cpu-ns/value	      2021 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c0-12              	    4963	      1557 B/value	         1.857 allocs/value	      2249 cpu-ns/value	      1917 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c1-12              	    2974	      2438 B/value	         9.286 allocs/value	      3704 cpu-ns/value	      3166 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c1-12              	    2677	      2438 B/value	         9.286 allocs/value	      3799 cpu-ns/value	      3267 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c1-12              	    3037	      2438 B/value	         9.286 allocs/value	      3677 cpu-ns/value	      3142 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c1-12              	    2666	      2438 B/value	         9.286 allocs/value	      3601 cpu-ns/value	      3076 ns/value
+BenchmarkParts/Damerau–Levenshtein_与_OSA_距离/c1-12              	    3374	      2438 B/value	         9.286 allocs/value	      3720 cpu-ns/value	      3160 ns/value
+PASS
+ok  	github.com/ZhijieGears/fuzzymatch/bench/compare	35.321s
+footprint baseline heap_bytes 492288
+footprint own-levenshtein heap_bytes 515192
+footprint agnivade-levenshtein heap_bytes 509296
+footprint edlib-levenshtein heap_bytes 520624
+footprint strutil-levenshtein heap_bytes 520288
+footprint own-transpositions heap_bytes 526008
+footprint edlib-transpositions heap_bytes 526072
+load-all ns 1077427 cpu 1420000 heap_bytes 172072
+load-all ns 919124 cpu 1193000 heap_bytes 172312
+load-all ns 735730 cpu 932000 heap_bytes 166208
+load-all ns 607784 cpu 838000 heap_bytes 172120
+load-all ns 632086 cpu 905000 heap_bytes 166208
+load-unit daitch_mokotoff ns 66844 cpu 75000 heap_bytes 38000
+load-unit daitch_mokotoff ns 77925 cpu 89000 heap_bytes 38000
+load-unit daitch_mokotoff ns 61970 cpu 67000 heap_bytes 38000
+load-unit daitch_mokotoff ns 77372 cpu 88000 heap_bytes 32424
+load-unit daitch_mokotoff ns 80854 cpu 99000 heap_bytes 32424
+load-unit legalforms ns 202816 cpu 226000 heap_bytes 22792
+load-unit legalforms ns 614236 cpu 503000 heap_bytes 17376
+load-unit legalforms ns 178126 cpu 189000 heap_bytes 23112
+load-unit legalforms ns 223358 cpu 240000 heap_bytes 23432
+load-unit legalforms ns 127627 cpu 142000 heap_bytes 22968
+load-unit libpostal ns 397017 cpu 687000 heap_bytes 140680
+load-unit libpostal ns 598489 cpu 834000 heap_bytes 140520
+load-unit libpostal ns 640979 cpu 974000 heap_bytes 135264
+load-unit libpostal ns 475801 cpu 693000 heap_bytes 135120
+load-unit libpostal ns 592224 cpu 854000 heap_bytes 140520
+# other programs used 1.12 cores during the round (limit 1.50)
