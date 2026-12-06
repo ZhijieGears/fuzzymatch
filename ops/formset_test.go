@@ -39,6 +39,10 @@ func TestFormSetAcrossScopes(t *testing.T) {
 			t.Errorf("%s: got %d %q, want %d %q", c.name, n, forms, c.n, c.forms)
 		}
 	}
+	one := FormSet{fakeScope{1, map[string][]string{"st": {"saint", "street"}}}}
+	if _, forms := one.longest(FormAddress, []string{"st"}, 0, 1, true); !slices.Equal(forms, []string{"saint", "street"}) {
+		t.Errorf("one scope's forms of an address word: %q", forms)
+	}
 	if !slices.Equal(street, []string{"street"}) {
 		t.Errorf("merging changed a scope's forms: %q", street)
 	}
