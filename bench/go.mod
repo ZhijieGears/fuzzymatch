@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/ZhijieGears/fuzzymatch => ../
 
 require (
-	github.com/ZhijieGears/devkit/go v0.13.0
+	github.com/ZhijieGears/devkit/go v0.13.2
 	github.com/ZhijieGears/fuzzymatch v0.0.0
 	github.com/ZhijieGears/gearkit/go v0.4.5
 	github.com/adrg/strutil v0.3.1

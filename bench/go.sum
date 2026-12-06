@@ -1,5 +1,5 @@
-github.com/ZhijieGears/devkit/go v0.13.0 h1:vLqOIFKnpYTGJMsWS4T6GWHzSLoXD85zvmBxcDNJl9Q=
-github.com/ZhijieGears/devkit/go v0.13.0/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
+github.com/ZhijieGears/devkit/go v0.13.2 h1:zDq3Wx2KtMm5VJ97sSuW+nZTIlSjKSfSV4Ye813nD2U=
+github.com/ZhijieGears/devkit/go v0.13.2/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
 github.com/ZhijieGears/gearkit/go v0.4.5 h1:Qgbqe8qqG3KNLU0vRYYnber6nUfRzNoyzfJqjBgQsNY=
 github.com/ZhijieGears/gearkit/go v0.4.5/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/adrg/strutil v0.3.1 h1:OLvSS7CSJO8lBii4YmBt8jiK9QOtB9CzCzwl4Ic/Fz4=
