@@ -85,16 +85,31 @@ func TestJoinedSuffixAcrossScopes(t *testing.T) {
 		set  FormSet
 		want []taken
 	}{
-		{"the same suffix in two scopes", FormSet{fakeScope{0, nil, map[string]fakeJoined{"hauptstr": {"str", strasse, false}}}, scope("str", false, "strasse")},
-			[]taken{{"haupt", []string{"haupt"}}, {"str", []string{"strasse", "straße"}}}},
-		{"the longer suffix", FormSet{scope("r", false, "x"), scope("str", false, "straße")},
-			[]taken{{"haupt", []string{"haupt"}}, {"str", []string{"straße"}}}},
-		{"the longer suffix first", FormSet{scope("str", false, "straße"), scope("r", false, "x")},
-			[]taken{{"haupt", []string{"haupt"}}, {"str", []string{"straße"}}}},
-		{"the first scope's way of joining", FormSet{scope("str", false, "straße"), scope("str", true, "strasse")},
-			[]taken{{"haupt", []string{"haupt"}}, {"str", []string{"straße"}}}},
-		{"an inseparable suffix", FormSet{scope("str", true, "straße", "strasse")},
-			[]taken{{"hauptstr", []string{"hauptstraße", "hauptstrasse"}}}},
+		{
+			"the same suffix in two scopes",
+			FormSet{fakeScope{0, nil, map[string]fakeJoined{"hauptstr": {"str", strasse, false}}}, scope("str", false, "strasse")},
+			[]taken{{"haupt", []string{"haupt"}}, {"str", []string{"strasse", "straße"}}},
+		},
+		{
+			"the longer suffix",
+			FormSet{scope("r", false, "x"), scope("str", false, "straße")},
+			[]taken{{"haupt", []string{"haupt"}}, {"str", []string{"straße"}}},
+		},
+		{
+			"the longer suffix first",
+			FormSet{scope("str", false, "straße"), scope("r", false, "x")},
+			[]taken{{"haupt", []string{"haupt"}}, {"str", []string{"straße"}}},
+		},
+		{
+			"the first scope's way of joining",
+			FormSet{scope("str", false, "straße"), scope("str", true, "strasse")},
+			[]taken{{"haupt", []string{"haupt"}}, {"str", []string{"straße"}}},
+		},
+		{
+			"an inseparable suffix",
+			FormSet{scope("str", true, "straße", "strasse")},
+			[]taken{{"hauptstr", []string{"hauptstraße", "hauptstrasse"}}},
+		},
 		{"no suffix", FormSet{fakeScope{}}, []taken{{"hauptstr", []string{"hauptstr"}}}},
 	} {
 		got := c.set.split("hauptstr")
