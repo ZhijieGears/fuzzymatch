@@ -455,6 +455,25 @@
   },
   {
    "a": {
+    "core": "siemens",
+    "forms": []
+   },
+   "a_text": "Siemens",
+   "b": {
+    "core": "siemens",
+    "forms": [
+     "ag"
+    ]
+   },
+   "b_text": "Siemens AG",
+   "params": {
+    "kind": "company"
+   },
+   "similarity": 1.0,
+   "source": "https://www.gleif.org/en/about-lei/code-lists/iso-20275-entity-legal-forms-code-list"
+  },
+  {
+   "a": {
     "core": "john a smith",
     "forms": [
      "dr",
@@ -747,7 +766,7 @@
     "core": "john smith",
     "forms": []
    },
-   "a_text": "Smith, John,",
+   "a_text": "Smith,, John",
    "b": {
     "core": "john smith",
     "forms": []

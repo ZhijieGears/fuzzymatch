@@ -436,6 +436,24 @@
   },
   {
    "params": {
+    "kind": "company"
+   },
+   "a_text": "Siemens",
+   "b_text": "Siemens AG",
+   "similarity": 1.0,
+   "a": {
+    "core": "siemens",
+    "forms": []
+   },
+   "b": {
+    "core": "siemens",
+    "forms": [
+     "ag"
+    ]
+   }
+  },
+  {
+   "params": {
     "kind": "person"
    },
    "a_text": "Dr. John A. Smith Jr.",
@@ -711,7 +729,7 @@
    "params": {
     "kind": "person"
    },
-   "a_text": "Smith, John,",
+   "a_text": "Smith,, John",
    "b_text": "John Smith",
    "similarity": 1.0,
    "a": {
