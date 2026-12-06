@@ -22,7 +22,7 @@ def words(core):
     return out
 
 def score(a, b):
-    if not unspaced(a[0]) and not unspaced(b[0]) and (len(a) == 1 and b[0] == a[0] or len(b) == 1 and a[0] == b[0]):
+    if len(a) == 1 and b[0] == a[0] or len(b) == 1 and a[0] == b[0]:
         return 1.0
     return JaroWinkler.similarity(a, b, prefix_weight=0.1)
 

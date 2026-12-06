@@ -436,6 +436,25 @@
   },
   {
    "a": {
+    "core": "siemens",
+    "forms": [
+     "ag"
+    ]
+   },
+   "a_text": "Siemens AG",
+   "b": {
+    "core": "siemens",
+    "forms": []
+   },
+   "b_text": "Siemens",
+   "params": {
+    "kind": "company"
+   },
+   "similarity": 1.0,
+   "source": "https://www.gleif.org/en/about-lei/code-lists/iso-20275-entity-legal-forms-code-list"
+  },
+  {
+   "a": {
     "core": "john a smith",
     "forms": [
      "dr",
@@ -704,6 +723,108 @@
     "kind": "person"
    },
    "similarity": 1.0,
+   "source": "https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries"
+  },
+  {
+   "a": {
+    "core": "junior",
+    "forms": []
+   },
+   "a_text": "Junior",
+   "b": {
+    "core": "junior",
+    "forms": []
+   },
+   "b_text": "Junior",
+   "params": {
+    "kind": "person"
+   },
+   "similarity": 1.0,
+   "source": "https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries"
+  },
+  {
+   "a": {
+    "core": "john smith",
+    "forms": []
+   },
+   "a_text": "Smith, John,",
+   "b": {
+    "core": "john smith",
+    "forms": []
+   },
+   "b_text": "John Smith",
+   "params": {
+    "kind": "person"
+   },
+   "similarity": 1.0,
+   "source": "https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries"
+  },
+  {
+   "a": {
+    "core": "john smith",
+    "forms": []
+   },
+   "a_text": "John Smith",
+   "b": {
+    "core": "k smith",
+    "forms": []
+   },
+   "b_text": "K. Smith",
+   "params": {
+    "kind": "person"
+   },
+   "similarity": 0.5,
+   "source": "https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries"
+  },
+  {
+   "a": {
+    "core": "",
+    "forms": []
+   },
+   "a_text": "",
+   "b": {
+    "core": "j",
+    "forms": []
+   },
+   "b_text": "J.",
+   "params": {
+    "kind": "person"
+   },
+   "similarity": 0.0,
+   "source": "https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries"
+  },
+  {
+   "a": {
+    "core": "ana maria silva",
+    "forms": []
+   },
+   "a_text": "Ana Maria Silva",
+   "b": {
+    "core": "ana silva",
+    "forms": []
+   },
+   "b_text": "Ana Silva",
+   "params": {
+    "kind": "person"
+   },
+   "similarity": 0.666667,
+   "source": "https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries"
+  },
+  {
+   "a": {
+    "core": "王小明",
+    "forms": []
+   },
+   "a_text": "王小明",
+   "b": {
+    "core": "王明",
+    "forms": []
+   },
+   "b_text": "王明",
+   "params": {
+    "kind": "person"
+   },
+   "similarity": 0.666667,
    "source": "https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries"
   },
   {

@@ -418,6 +418,24 @@
   },
   {
    "params": {
+    "kind": "company"
+   },
+   "a_text": "Siemens AG",
+   "b_text": "Siemens",
+   "similarity": 1.0,
+   "a": {
+    "core": "siemens",
+    "forms": [
+     "ag"
+    ]
+   },
+   "b": {
+    "core": "siemens",
+    "forms": []
+   }
+  },
+  {
+   "params": {
     "kind": "person"
    },
    "a_text": "Dr. John A. Smith Jr.",
@@ -670,6 +688,102 @@
    },
    "b": {
     "core": "elton john",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Junior",
+   "b_text": "Junior",
+   "similarity": 1.0,
+   "a": {
+    "core": "junior",
+    "forms": []
+   },
+   "b": {
+    "core": "junior",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Smith, John,",
+   "b_text": "John Smith",
+   "similarity": 1.0,
+   "a": {
+    "core": "john smith",
+    "forms": []
+   },
+   "b": {
+    "core": "john smith",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "John Smith",
+   "b_text": "K. Smith",
+   "similarity": 0.5,
+   "a": {
+    "core": "john smith",
+    "forms": []
+   },
+   "b": {
+    "core": "k smith",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "",
+   "b_text": "J.",
+   "similarity": 0.0,
+   "a": {
+    "core": "",
+    "forms": []
+   },
+   "b": {
+    "core": "j",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Ana Maria Silva",
+   "b_text": "Ana Silva",
+   "similarity": 0.666667,
+   "a": {
+    "core": "ana maria silva",
+    "forms": []
+   },
+   "b": {
+    "core": "ana silva",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "王小明",
+   "b_text": "王明",
+   "similarity": 0.666667,
+   "a": {
+    "core": "王小明",
+    "forms": []
+   },
+   "b": {
+    "core": "王明",
     "forms": []
    }
   },

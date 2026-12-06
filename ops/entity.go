@@ -278,10 +278,12 @@ func resolve(words, other []taken) []string {
 		if _, ok := slices.BinarySearch(w.forms, w.key); ok {
 			out[i] = w.key
 		}
-		if j := slices.IndexFunc(w.forms, func(f string) bool { return sure[f] }); j >= 0 {
-			out[i] = w.forms[j]
-		} else if j := slices.IndexFunc(w.forms, func(f string) bool { return may[f] }); j >= 0 {
-			out[i] = w.forms[j]
+		for _, set := range []map[string]bool{sure, may} {
+			j := slices.IndexFunc(w.forms, func(f string) bool { return set[f] })
+			if j != -1 {
+				out[i] = w.forms[j]
+				break
+			}
 		}
 	}
 	return out
@@ -353,12 +355,12 @@ func (f FormSet) Compare(kind gen.EntityKind, a, b string) gen.EntityResult {
 			NumbersMatch: gen.NewOptBool(slices.Equal(numbers(wa), numbers(wb))),
 		}
 	}
-	panic("unknown entity kind " + string(kind))
+	panic(kind)
 }
 
 func wordScore(a, b string) float64 {
 	ra, rb := []rune(a), []rune(b)
-	if !unspacedWord(a) && !unspacedWord(b) && (len(ra) == 1 && rb[0] == ra[0] || len(rb) == 1 && ra[0] == rb[0]) {
+	if len(ra) == 1 && rb[0] == ra[0] || len(rb) == 1 && ra[0] == rb[0] {
 		return 1
 	}
 	return jaroWinkler(ra, rb)
@@ -384,7 +386,7 @@ func nameSimilarity(a, b []string) float64 {
 		i, j  int
 		score float64
 	}
-	pairs := make([]pair, 0, len(a)*len(b))
+	var pairs []pair
 	for i, x := range a {
 		for j, y := range b {
 			pairs = append(pairs, pair{i, j, wordScore(x, y)})
