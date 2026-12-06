@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: fuzzymatch
-  version: 0.1.0
+  version: 0.2.2
   description: |
     Fuzzy matching of strings and records. Every operation takes a batch and returns one result per item, in the
     same order; errors are only for requests that cannot be processed at all.
