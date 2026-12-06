@@ -1062,6 +1062,16 @@
   },
   {
    "codes": [
+    "M625"
+   ],
+   "params": {
+    "algorithm": "soundex"
+   },
+   "source": "reference",
+   "value": "Marc-Antoine"
+  },
+  {
+   "codes": [
     "L7030830"
    ],
    "params": {
@@ -1401,6 +1411,16 @@
    },
    "source": "reference",
    "value": "123"
+  },
+  {
+   "codes": [
+    "M8093086080"
+   ],
+   "params": {
+    "algorithm": "refined_soundex"
+   },
+   "source": "reference",
+   "value": "Marc-Antoine"
   },
   {
    "codes": [
@@ -2980,6 +3000,16 @@
   },
   {
    "codes": [
+    "MRKN"
+   ],
+   "params": {
+    "algorithm": "metaphone"
+   },
+   "source": "reference",
+   "value": "Marc-Antoine"
+  },
+  {
+   "codes": [
     "LSNS"
    ],
    "params": {
@@ -3968,6 +3998,16 @@
    },
    "source": "reference",
    "value": "123"
+  },
+  {
+   "codes": [
+    "MRKN"
+   ],
+   "params": {
+    "algorithm": "double_metaphone"
+   },
+   "source": "reference",
+   "value": "Marc-Antoine"
   },
   {
    "codes": [
@@ -5283,6 +5323,16 @@
   },
   {
    "codes": [
+    "MARCAN"
+   ],
+   "params": {
+    "algorithm": "nysiis"
+   },
+   "source": "reference",
+   "value": "Marc-Antoine"
+  },
+  {
+   "codes": [
     "LCNS"
    ],
    "params": {
@@ -6323,6 +6373,16 @@
   },
   {
    "codes": [
+    "MRCNTN"
+   ],
+   "params": {
+    "algorithm": "match_rating"
+   },
+   "source": "reference",
+   "value": "Marc-Antoine"
+  },
+  {
+   "codes": [
     "5868"
    ],
    "params": {
@@ -7262,6 +7322,16 @@
    },
    "source": "reference",
    "value": "123"
+  },
+  {
+   "codes": [
+    "678626"
+   ],
+   "params": {
+    "algorithm": "cologne"
+   },
+   "source": "reference",
+   "value": "Marc-Antoine"
   },
   {
    "codes": [
@@ -8237,6 +8307,16 @@
   },
   {
    "codes": [
+    "MKNTN11111"
+   ],
+   "params": {
+    "algorithm": "caverphone2"
+   },
+   "source": "reference",
+   "value": "Marc-Antoine"
+  },
+  {
+   "codes": [
     "846400",
     "856400"
    ],
@@ -9059,6 +9139,17 @@
    },
    "source": "reference",
    "value": "123"
+  },
+  {
+   "codes": [
+    "694636",
+    "695636"
+   ],
+   "params": {
+    "algorithm": "daitch_mokotoff"
+   },
+   "source": "reference",
+   "value": "Marc-Antoine"
   }
  ],
  "echo": [],

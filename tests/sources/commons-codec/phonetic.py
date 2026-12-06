@@ -32,7 +32,7 @@ tests = {
 }
 jelly = {'soundex': 'soundex.csv', 'metaphone': 'metaphone.csv', 'nysiis': 'nysiis.csv', 'match_rating': 'match_rating_codex.csv'}
 own = ['Müller', 'Mueller', 'Ærøskøbing', 'Łódź', 'Zoë Saldaña', "O'Brien", 'Smith-Jones', 'José García', 'François',
-       'Straße', 'Raj', 'Kowalczyk', 'Schwarzenegger', '王小明', 'Wang Xiaoming', 'Иванов', '', '123']
+       'Straße', 'Raj', 'Kowalczyk', 'Schwarzenegger', '王小明', 'Wang Xiaoming', 'Иванов', '', '123', 'Marc-Antoine']
 random.seed(1)
 values = {}
 for algo, files in tests.items():

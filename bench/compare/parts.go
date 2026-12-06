@@ -1,178 +1,113 @@
 package compare
 
 import (
-	"encoding/json"
 	"fmt"
 	"slices"
-	"strings"
 
-	"github.com/ZhijieGears/fuzzymatch/gen"
-	"github.com/ZhijieGears/fuzzymatch/ops"
+	"github.com/ZhijieGears/devkit/go/bench"
+
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/agnivade"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/dotcypress"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/edlib"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/fuzmatch"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/own"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/ownentity"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/regis24"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/smetrics"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/strutil"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/tilotech"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/value"
+	"github.com/ZhijieGears/fuzzymatch/bench/cases"
+	"github.com/ZhijieGears/fuzzymatch/internal/casejson"
 )
-
-type Candidate struct {
-	Name      string
-	Run       func(c map[string]any) string
-	Footprint string
-}
 
 const Own = "自己写"
 
+type Candidate struct {
+	Name      string
+	Footprint string
+	Prepare   func(c map[string]any) any
+	Run       func(in any) any
+	Same      bool
+}
+
+func (c Candidate) Input(k map[string]any) any {
+	if c.Prepare == nil {
+		return k
+	}
+	return c.Prepare(k)
+}
+
 type Part struct {
 	Name       string
-	File       string
-	Cases      func(c map[string]any) bool
-	Want       []string
+	Input      []string
 	Candidates []Candidate
+	Check      func(got any, k map[string]any) bool
 }
 
-func param[T any](c map[string]any, k string, def T) T {
-	p, _ := c["params"].(map[string]any)
-	if v, ok := p[k].(T); ok {
-		return v
-	}
-	return def
+func pair(name, footprint string, run func(any) any) Candidate {
+	return Candidate{Name: name, Footprint: footprint, Prepare: value.PreparePair, Run: run}
 }
 
-func str(v any) string {
-	s, _ := v.(string)
-	return s
+func name(n, footprint string, run func(any) any) Candidate {
+	return Candidate{Name: n, Footprint: footprint, Prepare: value.PrepareName, Run: run}
 }
-
-func strs(v any) []string {
-	l, _ := v.([]any)
-	out := make([]string, len(l))
-	for i, x := range l {
-		out[i] = str(x)
-	}
-	return out
-}
-
-func encode(v any) string {
-	b, err := json.Marshal(v)
-	if err != nil {
-		panic(err)
-	}
-	return string(b)
-}
-
-func withMetric(names ...string) func(map[string]any) bool {
-	return func(c map[string]any) bool {
-		return slices.Contains(names, param(c, "metric", "")) && param(c, "unit", "") == "" && param(c, "preprocess", "") == ""
-	}
-}
-
-func options(c map[string]any) bool {
-	return param(c, "unit", "") != "" || param(c, "preprocess", "") != ""
-}
-
-func all(map[string]any) bool { return true }
 
 var (
-	editMetrics  = []string{"levenshtein"}
-	transMetrics = []string{"damerau_levenshtein", "osa"}
-	otherEdits   = []string{"hamming", "lcs", "indel"}
-	jaroMetrics  = []string{"jaro", "jaro_winkler"}
-	fuzzMetrics  = []string{
-		"ratio", "partial_ratio", "token_sort_ratio", "token_set_ratio", "token_ratio",
-		"partial_token_sort_ratio", "partial_token_set_ratio", "partial_token_ratio", "wratio",
-	}
+	pairInput = []string{"a", "b"}
+	ownPair   = Candidate{Name: Own, Prepare: own.PrepareCompare, Run: own.Compare}
+	ownName   = Candidate{Name: Own, Prepare: value.PrepareName, Run: own.Phonetic}
+	phonetic  = []string{"value"}
 )
 
+func footprint(c Candidate, program string) Candidate {
+	c.Footprint = program
+	return c
+}
+
+// Parts lists, for the parts timed under the gate of launchpad docs/platform/gears.md section 2.3 (at least two
+// candidates pass fit: Levenshtein 距离, Damerau–Levenshtein 与 OSA 距离), only those candidates, each with its
+// footprint program; the other parts list every candidate without one, for their case counts.
 var Parts = []Part{
-	{"Levenshtein 距离", "compare-strings.json", withMetric(editMetrics...), []string{"distance", "similarity"}, []Candidate{
-		{Own, ownCompare, "own"},
-		{"agnivade/levenshtein", byDistance(agnivadeDistance), "agnivade-levenshtein"},
-		{"hbollon/go-edlib", byDistance(edlibDistance), "go-edlib"},
-		{"adrg/strutil", byDistance(strutilDistance), "strutil"},
-		{"xrash/smetrics", byDistance(smetricsDistance), "smetrics"},
+	{Name: "Levenshtein 距离", Input: pairInput, Candidates: []Candidate{
+		footprint(ownPair, "own-levenshtein"), pair("agnivade/levenshtein", "agnivade-levenshtein", agnivade.Run),
+		pair("hbollon/go-edlib", "edlib-levenshtein", edlib.Run), {Name: "adrg/strutil", Footprint: "strutil-levenshtein", Prepare: strutil.Prepare, Run: strutil.Run},
 	}},
-	{"Damerau–Levenshtein 与 OSA 距离", "compare-strings.json", withMetric(transMetrics...), []string{"distance", "similarity"}, []Candidate{
-		{Own, ownCompare, "own"},
-		{"hbollon/go-edlib", byDistance(edlibDistance), "go-edlib"},
+	{Name: "Damerau–Levenshtein 与 OSA 距离", Input: pairInput, Candidates: []Candidate{
+		footprint(ownPair, "own-transpositions"), pair("hbollon/go-edlib", "edlib-transpositions", edlib.Run),
 	}},
-	{"Hamming、LCS 与 Indel 距离", "compare-strings.json", withMetric(otherEdits...), []string{"distance", "similarity"}, []Candidate{
-		{Own, ownCompare, "own"},
-		{"hbollon/go-edlib", byDistance(edlibDistance), "go-edlib"},
-		{"adrg/strutil", byDistance(strutilDistance), "strutil"},
-		{"xrash/smetrics", byDistance(smetricsDistance), "smetrics"},
+	{Name: "Hamming、LCS 与 Indel 距离", Input: pairInput, Candidates: []Candidate{
+		ownPair, pair("hbollon/go-edlib", "", edlib.Run), {Name: "adrg/strutil", Prepare: strutil.Prepare, Run: strutil.Run},
+		pair("xrash/smetrics", "", smetrics.Run),
 	}},
-	{"Jaro 与 Jaro-Winkler", "compare-strings.json", withMetric(jaroMetrics...), []string{"similarity"}, []Candidate{
-		{Own, ownCompare, "own"},
-		{"hbollon/go-edlib", bySimilarity(edlibSimilarity), "go-edlib"},
-		{"adrg/strutil", bySimilarity(strutilSimilarity), "strutil"},
-		{"xrash/smetrics", bySimilarity(smetricsSimilarity), "smetrics"},
+	{Name: "Jaro 与 Jaro-Winkler", Input: pairInput, Candidates: []Candidate{
+		ownPair, pair("hbollon/go-edlib", "", edlib.Run), {Name: "adrg/strutil", Prepare: strutil.Prepare, Run: strutil.Run},
+		pair("xrash/smetrics", "", smetrics.Run),
 	}},
-	{"RapidFuzz 的比率", "compare-strings.json", withMetric(fuzzMetrics...), []string{"similarity"}, []Candidate{
-		{Own, ownCompare, "own"},
-		{"charlesvdv/fuzmatch", bySimilarity(fuzmatchSimilarity), "fuzmatch"},
+	{Name: "RapidFuzz 的比率", Input: pairInput, Candidates: []Candidate{ownPair, pair("charlesvdv/fuzmatch", "", fuzmatch.Run)}},
+	{Name: "按字素簇与预处理后比较", Input: pairInput, Candidates: []Candidate{ownPair}},
+	{Name: "一对多的匹配", Input: []string{"query"}, Candidates: []Candidate{{Name: Own, Prepare: own.PrepareMatch, Run: own.Match}}},
+	{Name: "Soundex 与 Refined Soundex", Input: phonetic, Candidates: []Candidate{
+		ownName, name("dotcypress/phonetics", "", dotcypress.Run), name("tilotech/go-phonetics", "", tilotech.Run),
+		name("xrash/smetrics", "", smetrics.Soundex),
 	}},
-	{"按字素簇与预处理后比较", "compare-strings.json", options, []string{"distance", "similarity"}, []Candidate{
-		{Own, ownCompare, "own"},
+	{Name: "Metaphone 与 Double Metaphone", Input: phonetic, Candidates: []Candidate{
+		ownName, name("dotcypress/phonetics", "", dotcypress.Run), name("tilotech/go-phonetics", "", tilotech.Run),
 	}},
-	{"一对多的匹配", "match-strings.json", all, []string{"matches"}, []Candidate{
-		{Own, ownMatch, "own"},
+	{Name: "Kölner Phonetik", Input: phonetic, Candidates: []Candidate{
+		ownName, name("tilotech/go-phonetics", "", tilotech.Run),
+		name("Regis24GmbH/go-phonetics", "", regis24.Run),
 	}},
-	{"Soundex 与 Refined Soundex", "encode-phonetic.json", algorithms("soundex", "refined_soundex"), []string{"codes"}, []Candidate{
-		{Own, ownPhonetic, "own"},
-		{"dotcypress/phonetics", oneCode(dotcypressCode), "dotcypress-phonetics"},
-		{"tilotech/go-phonetics", oneCode(tilotechCode), "tilotech-phonetics"},
-		{"xrash/smetrics", oneCode(smetricsCode), "smetrics"},
+	{Name: "NYSIIS、Match Rating 与 Caverphone 2", Input: phonetic, Candidates: []Candidate{ownName}},
+	{Name: "Daitch–Mokotoff Soundex", Input: phonetic, Candidates: []Candidate{ownName}},
+	{Name: "简称", Input: []string{"short", "long"}, Candidates: []Candidate{
+		{Name: Own, Prepare: own.PrepareAbbreviation, Run: own.Abbreviation},
 	}},
-	{"Metaphone 与 Double Metaphone", "encode-phonetic.json", algorithms("metaphone", "double_metaphone"), []string{"codes"}, []Candidate{
-		{Own, ownPhonetic, "own"},
-		{"dotcypress/phonetics", oneCode(dotcypressCode), "dotcypress-phonetics"},
-		{"tilotech/go-phonetics", oneCode(tilotechCode), "tilotech-phonetics"},
+	{Name: "实体对齐", Input: []string{"a_text", "b_text"}, Candidates: []Candidate{
+		{Name: Own, Prepare: ownentity.Prepare, Run: ownentity.Run},
 	}},
-	{"Kölner Phonetik", "encode-phonetic.json", algorithms("cologne"), []string{"codes"}, []Candidate{
-		{Own, ownPhonetic, "own"},
-		{"tilotech/go-phonetics", oneCode(tilotechCode), "tilotech-phonetics"},
-		{"Regis24GmbH/go-phonetics", oneCode(regisCode), "regis24-phonetics"},
-	}},
-	{"NYSIIS、Match Rating 与 Caverphone 2", "encode-phonetic.json", algorithms("nysiis", "match_rating", "caverphone2"), []string{"codes"}, []Candidate{
-		{Own, ownPhonetic, "own"},
-	}},
-	{"Daitch–Mokotoff Soundex", "encode-phonetic.json", algorithms("daitch_mokotoff"), []string{"codes"}, []Candidate{
-		{Own, ownPhonetic, "own"},
-	}},
-	{"简称", "match-abbreviations.json", all, []string{"match", "long_form"}, []Candidate{
-		{Own, ownAbbreviation, "own"},
-	}},
-	{"实体对齐", "compare-entities.json", all, []string{"similarity", "a", "b", "forms_match", "numbers_match"}, []Candidate{
-		{Own, ownEntity, "own-entities"},
-	}},
-	{"记录去重", "dedup-records.json", all, []string{"pairs", "clusters"}, []Candidate{
-		{Own, ownDedup, "own"},
-	}},
+	{Name: "记录去重", Candidates: []Candidate{{Name: Own, Prepare: own.PrepareDedup, Run: own.Dedup}}},
 }
-
-func ownAbbreviation(c map[string]any) string {
-	r := ops.Abbreviation(str(c["short"]), str(c["long"]))
-	out := map[string]any{"match": r.Match}
-	if l, ok := r.LongForm.Get(); ok {
-		out["long_form"] = l
-	}
-	return encode(out)
-}
-
-func ownCompare(c map[string]any) string {
-	e := ops.NewEncoder(gen.Unit(param(c, "unit", "code_point")), gen.Preprocess(param(c, "preprocess", "none")))
-	r := e.Compare(gen.Metric(param(c, "metric", "")), str(c["a"]), str(c["b"]))
-	out := map[string]any{"similarity": r.Similarity}
-	if d, ok := r.Distance.Get(); ok {
-		out["distance"] = d
-	}
-	return encode(out)
-}
-
-func ownMatch(c map[string]any) string {
-	e := ops.NewEncoder(gen.Unit(param(c, "unit", "code_point")), gen.Preprocess(param(c, "preprocess", "none")))
-	o := ops.MatchOptions{Metric: gen.Metric(param(c, "metric", "")), Limit: int(param(c, "limit", 5.0)), Cutoff: param(c, "cutoff", 0.0)}
-	r := e.Match(o, []string{str(c["query"])}, strs(param[any](c, "choices", nil)))
-	return encode(r[0].Matches)
-}
-
-func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
 
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {
@@ -187,4 +122,41 @@ func Find(names []string) ([]Part, error) {
 		out = append(out, Parts[i])
 	}
 	return out, nil
+}
+
+func (p Part) OwnIndex() int {
+	return slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own })
+}
+
+func (p Part) Cases(root string) ([]map[string]any, []string, error) {
+	src, err := cases.Of(p.Name)
+	if err != nil {
+		return nil, nil, err
+	}
+	return src.Read(p.Name, root)
+}
+
+func (p Part) BenchCandidates(cs []map[string]any, echo []string) []bench.Candidate {
+	out := make([]bench.Candidate, len(p.Candidates))
+	for i, c := range p.Candidates {
+		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
+		for j, k := range cs {
+			in := c.Input(k)
+			out[i].Calls[j] = func() { c.Run(in) }
+			out[i].Pass[j] = p.Passes(c, in, k, echo)
+		}
+	}
+	return out
+}
+
+func (p Part) Passes(c Candidate, in any, k map[string]any, echo []string) (pass bool) {
+	defer func() {
+		if recover() != nil {
+			pass = false
+		}
+	}()
+	if p.Check != nil {
+		return p.Check(c.Run(in), k)
+	}
+	return casejson.Matches(c.Run(in), k, p.Input, echo)
 }

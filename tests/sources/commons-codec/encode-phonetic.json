@@ -957,6 +957,15 @@
   },
   {
    "params": {
+    "algorithm": "soundex"
+   },
+   "value": "Marc-Antoine",
+   "codes": [
+    "M625"
+   ]
+  },
+  {
+   "params": {
     "algorithm": "refined_soundex"
    },
    "value": "License",
@@ -1261,6 +1270,15 @@
    },
    "value": "123",
    "codes": []
+  },
+  {
+   "params": {
+    "algorithm": "refined_soundex"
+   },
+   "value": "Marc-Antoine",
+   "codes": [
+    "M8093086080"
+   ]
   },
   {
    "params": {
@@ -2681,6 +2699,15 @@
   },
   {
    "params": {
+    "algorithm": "metaphone"
+   },
+   "value": "Marc-Antoine",
+   "codes": [
+    "MRKN"
+   ]
+  },
+  {
+   "params": {
     "algorithm": "double_metaphone"
    },
    "value": "License",
@@ -3571,6 +3598,15 @@
    },
    "value": "123",
    "codes": []
+  },
+  {
+   "params": {
+    "algorithm": "double_metaphone"
+   },
+   "value": "Marc-Antoine",
+   "codes": [
+    "MRKN"
+   ]
   },
   {
    "params": {
@@ -4754,6 +4790,15 @@
   },
   {
    "params": {
+    "algorithm": "nysiis"
+   },
+   "value": "Marc-Antoine",
+   "codes": [
+    "MARCAN"
+   ]
+  },
+  {
+   "params": {
     "algorithm": "match_rating"
    },
    "value": "License",
@@ -5689,6 +5734,15 @@
   },
   {
    "params": {
+    "algorithm": "match_rating"
+   },
+   "value": "Marc-Antoine",
+   "codes": [
+    "MRCNTN"
+   ]
+  },
+  {
+   "params": {
     "algorithm": "cologne"
    },
    "value": "License",
@@ -6533,6 +6587,15 @@
    },
    "value": "123",
    "codes": []
+  },
+  {
+   "params": {
+    "algorithm": "cologne"
+   },
+   "value": "Marc-Antoine",
+   "codes": [
+    "678626"
+   ]
   },
   {
    "params": {
@@ -7410,6 +7473,15 @@
   },
   {
    "params": {
+    "algorithm": "caverphone2"
+   },
+   "value": "Marc-Antoine",
+   "codes": [
+    "MKNTN11111"
+   ]
+  },
+  {
+   "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "License",
@@ -8153,6 +8225,16 @@
    },
    "value": "123",
    "codes": []
+  },
+  {
+   "params": {
+    "algorithm": "daitch_mokotoff"
+   },
+   "value": "Marc-Antoine",
+   "codes": [
+    "694636",
+    "695636"
+   ]
   }
  ]
 }

@@ -1,9 +1,10 @@
 package main
 
 import (
-	"github.com/agnivade/levenshtein"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/agnivade"
+	"github.com/ZhijieGears/fuzzymatch/bench/adapt/value"
 
 	"github.com/ZhijieGears/fuzzymatch/bench/footprint/measure"
 )
 
-func main() { measure.Run(func(a, b string) { _ = levenshtein.ComputeDistance(a, b) }) }
+func main() { measure.Run("Levenshtein 距离", value.PreparePair, agnivade.Run) }
