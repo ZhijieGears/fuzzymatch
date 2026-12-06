@@ -42,7 +42,7 @@ func EntityWords(s string) []string {
 
 func EntityKey(s string) string { return strings.Join(EntityWords(s), " ") }
 
-func collapse(key string) string {
+func Collapse(key string) string {
 	words := strings.Split(key, " ")
 	out := words[:0:0]
 	run := false
@@ -90,96 +90,38 @@ const (
 	FormJoinedFixed EntityFormKind = "joined_fixed"
 )
 
-type phrases struct {
-	forms map[string][]string
-	most  int
+// FormScope is the forms of one country or language, or of all of them, read in place from a data package.
+type FormScope interface {
+	// Most is the most words, or letters, of a phrase of kind.
+	Most(kind EntityFormKind) int
+	// Forms gives the forms of a phrase (Collapse), sorted, or nil.
+	Forms(kind EntityFormKind, phrase string) []string
+	// Joined gives the longest joined suffix of word that leaves a stem, its forms and whether it never stands
+	// apart.
+	Joined(word string) (suffix string, forms []string, fixed, ok bool)
 }
 
-type joined struct {
-	suffix string
-	forms  []string
-	fixed  bool
-}
-
-type EntityForms struct {
-	kinds  map[EntityFormKind]*phrases
-	joined []joined
-}
-
-func NewEntityForms() *EntityForms { return &EntityForms{kinds: map[EntityFormKind]*phrases{}} }
-
-func (f *EntityForms) Add(kind EntityFormKind, key, form string) {
-	if kind == FormJoined || kind == FormJoinedFixed {
-		f.addJoined(key, kind == FormJoinedFixed, form)
-		return
-	}
-	p := f.phrases(kind)
-	p.most = max(p.most, len(EntityWords(key)), utf8.RuneCountInString(strings.ReplaceAll(key, " ", "")))
-	forms := sortedAdd(p.forms[collapse(key)], form)
-	if kind == FormAddress && len(forms) > 1 {
-		forms = sortedAdd(forms, EntityText(key))
-	}
-	p.forms[collapse(key)] = forms
-}
-
-func (f *EntityForms) addJoined(suffix string, fixed bool, form string) {
-	i := slices.IndexFunc(f.joined, func(j joined) bool { return j.suffix == suffix && j.fixed == fixed })
-	if i < 0 {
-		f.joined = append(f.joined, joined{suffix: suffix, fixed: fixed})
-		slices.SortStableFunc(f.joined, func(a, b joined) int { return cmp.Compare(len(b.suffix), len(a.suffix)) })
-		i = slices.IndexFunc(f.joined, func(j joined) bool { return j.suffix == suffix && j.fixed == fixed })
-	}
-	f.joined[i].forms = sortedAdd(f.joined[i].forms, form)
-}
-
-func (f *EntityForms) phrases(kind EntityFormKind) *phrases {
-	p := f.kinds[kind]
-	if p == nil {
-		p = &phrases{forms: map[string][]string{}}
-		f.kinds[kind] = p
-	}
-	return p
-}
-
-func sortedAdd(list []string, s string) []string {
-	if i, ok := slices.BinarySearch(list, s); !ok {
-		list = slices.Insert(list, i, s)
-	}
-	return list
-}
-
-func (f *EntityForms) Len() int {
-	n := len(f.joined)
-	for _, p := range f.kinds {
-		n += len(p.forms)
-	}
-	return n
-}
-
-type FormSet []*EntityForms
+type FormSet []FormScope
 
 func (s FormSet) longest(kind EntityFormKind, words []string, from, to int, atEnd bool) (int, []string) {
 	most := 0
 	for _, u := range s {
-		if p := u.kinds[kind]; p != nil {
-			most = max(most, p.most)
-		}
+		most = max(most, u.Most(kind))
 	}
 	for n := min(most, to-from); n > 0; n-- {
 		i := from
 		if atEnd {
 			i = to - n
 		}
-		key := collapse(strings.Join(words[i:i+n], " "))
+		key := Collapse(strings.Join(words[i:i+n], " "))
 		var forms []string
 		found := 0
 		for _, u := range s {
-			p := u.kinds[kind]
-			if p == nil || p.most < n {
+			if u.Most(kind) < n {
 				continue
 			}
-			f, ok := p.forms[key]
-			if !ok {
+			f := u.Forms(kind, key)
+			if f == nil {
 				continue
 			}
 			found++
@@ -291,42 +233,34 @@ func (f FormSet) split(w string) []taken {
 	if unspacedWord(w) {
 		return []taken{{w, []string{w}}}
 	}
-	var best *joined
+	var best string
 	var forms []string
+	fixed := false
 	for _, u := range f {
-		for i := range u.joined {
-			j := &u.joined[i]
-			if best != nil && len(j.suffix) < len(best.suffix) {
-				break
+		suffix, fs, fx, ok := u.Joined(w)
+		switch {
+		case !ok:
+		case best == "" || len(suffix) > len(best):
+			best, forms, fixed = suffix, fs, fx
+		case suffix == best && fx == fixed:
+			forms = slices.Clone(forms)
+			for _, form := range fs {
+				forms = sortedAdd(forms, form)
 			}
-			stem, ok := strings.CutSuffix(w, j.suffix)
-			if !ok || stem == "" {
-				continue
-			}
-			switch {
-			case best == nil || len(j.suffix) > len(best.suffix):
-				best, forms = j, j.forms
-			case j.suffix == best.suffix && j.fixed == best.fixed:
-				forms = slices.Clone(forms)
-				for _, form := range j.forms {
-					forms = sortedAdd(forms, form)
-				}
-			}
-			break
 		}
 	}
-	if best == nil {
+	if best == "" {
 		return []taken{{w, []string{w}}}
 	}
-	stem := strings.TrimSuffix(w, best.suffix)
-	if best.fixed {
+	stem := strings.TrimSuffix(w, best)
+	if fixed {
 		out := make([]string, len(forms))
 		for i, form := range forms {
 			out[i] = stem + form
 		}
 		return []taken{{w, out}}
 	}
-	return []taken{{stem, []string{stem}}, {best.suffix, forms}}
+	return []taken{{stem, []string{stem}}, {best, forms}}
 }
 
 func resolve(words, other []taken) []string {
@@ -365,7 +299,7 @@ func keys(t []taken) []string {
 func formsMatch(a, b []taken) bool {
 	for _, x := range a {
 		for _, y := range b {
-			if collapse(x.key) == collapse(y.key) {
+			if Collapse(x.key) == Collapse(y.key) {
 				return true
 			}
 			for _, form := range x.forms {
@@ -473,4 +407,11 @@ func nameSimilarity(a, b []string) float64 {
 		}
 	}
 	return sum / float64(n)
+}
+
+func sortedAdd(list []string, s string) []string {
+	if i, ok := slices.BinarySearch(list, s); !ok {
+		list = slices.Insert(list, i, s)
+	}
+	return list
 }

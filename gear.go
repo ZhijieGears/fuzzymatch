@@ -9,7 +9,6 @@ import (
 	gearkit "github.com/ZhijieGears/gearkit/go"
 
 	"github.com/ZhijieGears/fuzzymatch/data"
-
 	"github.com/ZhijieGears/fuzzymatch/gen"
 	"github.com/ZhijieGears/fuzzymatch/ops"
 )
@@ -18,29 +17,33 @@ import (
 var Manifest []byte
 
 type Gear struct {
-	entities *data.EntitySets
+	forms *data.Forms
 }
 
 var _ gen.Handler = (*Gear)(nil)
 
+// New builds the Gear on the data installed in dataDir. Everything it builds from code or data is a load unit
+// registered in the returned Units (launchpad docs/platform/performance.md section 2): the data packages
+// legalforms and libpostal through Units.Data, the Daitch-Mokotoff rules through gearkit.Unit; nothing is built at
+// package initialization.
 func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 	units := gearkit.NewUnits(c)
 	s, err := units.Data(dataDir, Manifest)
 	if err != nil {
 		return nil, nil, err
 	}
-	gearkit.Unit(units, DaitchMokotoffUnit, func() (struct{}, error) {
+	gearkit.Unit(units, daitchMokotoffUnit, func() (struct{}, error) {
 		ops.LoadDaitchMokotoff()
 		return struct{}{}, nil
 	})
-	g := &Gear{entities: data.NewEntitySets(s, units)}
+	g := &Gear{forms: data.NewForms(s)}
 	if err := units.Start(); err != nil {
 		return nil, nil, err
 	}
 	return g, units, nil
 }
 
-const DaitchMokotoffUnit = "daitch_mokotoff"
+const daitchMokotoffUnit = "daitch_mokotoff"
 
 func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
 	g, _, err := New(dataDir, c)
@@ -82,7 +85,7 @@ func (g *Gear) MatchAbbreviations(_ context.Context, req *gen.AbbreviationReques
 }
 
 func (g *Gear) CompareEntities(_ context.Context, req *gen.EntityRequest) (*gen.CompareEntitiesOK, error) {
-	forms, err := g.entities.Forms(req.Kind, req.Country.Or(""), req.Languages)
+	forms, none, err := g.forms.Scopes(req.Kind, req.Country.Or(""), req.Languages)
 	if err != nil {
 		return nil, err
 	}
@@ -90,7 +93,7 @@ func (g *Gear) CompareEntities(_ context.Context, req *gen.EntityRequest) (*gen.
 	for i, p := range req.Pairs {
 		out[i] = forms.Compare(req.Kind, p.A, p.B)
 	}
-	return &gen.CompareEntitiesOK{Results: out}, nil
+	return &gen.CompareEntitiesOK{Results: out, NoDataFor: none}, nil
 }
 
 func (g *Gear) DedupRecords(ctx context.Context, req *gen.DedupRequest) (*gen.DedupResult, error) {
@@ -105,8 +108,6 @@ func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	}}
 }
 
-var ErrNoOperations = errors.New("contract/openapi.yaml has no operations yet")
-
 func Handler(g *Gear) (http.Handler, error) {
 	srv, err := gen.NewServer(g,
 		gen.WithErrorHandler(gearkit.ErrorHandler),
@@ -119,7 +120,7 @@ func Handler(g *Gear) (http.Handler, error) {
 	// ogen v1.27.0 generates no router, so no ServeHTTP, for a contract without operations.
 	h, ok := any(srv).(http.Handler)
 	if !ok {
-		return nil, ErrNoOperations
+		return nil, errors.New("contract/openapi.yaml has no operations yet")
 	}
 	return h, nil
 }

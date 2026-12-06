@@ -45,13 +45,14 @@ type Invoker interface {
 	// stands apart; an abbreviation that has several full forms (tr: terrace, trail, track), or is listed
 	// as ambiguous (St: street or saint), or is a single letter, takes the full form the other address
 	// has, else stays as written. Similarity is token_sort_ratio of the result. numbers_match tells
-	// whether the words with digits agree. The forms are the data packages entityforms-country- (legal
-	// forms: GLEIF's ISO 20275 entity legal forms, a local name, its transliteration and abbreviations;
+	// whether the words with digits agree. The forms are the data packages legalforms (legal forms by
+	// country: GLEIF's ISO 20275 entity legal forms, a local name, its transliteration and abbreviations;
 	// for CN also the national classification of entity types and the Company Law's short forms) and
-	// entityforms-lang- (libpostal's dictionaries, a line of variants, the first one in full). A company
-	// comparison uses the legal forms of country, or of every installed country when country is not given;
-	// person and address use the words of languages, or of every installed language. A country or language
-	// whose package is not installed, or none installed at all, fails with gear.data_missing.
+	// libpostal (words by language: libpostal's dictionaries, a line of variants, the first one in full).
+	// A company comparison uses the legal forms of country, or of every country when country is not given;
+	// person and address use the words of languages, or of every language. A country or language the
+	// package has no forms for is listed in no_data_for and contributes none. A comparison whose package
+	// is not installed fails with gear.data_missing.
 	//
 	// POST /entities/compare
 	CompareEntities(ctx context.Context, request *EntityRequest) (*CompareEntitiesOK, error)
@@ -159,13 +160,14 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 // stands apart; an abbreviation that has several full forms (tr: terrace, trail, track), or is listed
 // as ambiguous (St: street or saint), or is a single letter, takes the full form the other address
 // has, else stays as written. Similarity is token_sort_ratio of the result. numbers_match tells
-// whether the words with digits agree. The forms are the data packages entityforms-country- (legal
-// forms: GLEIF's ISO 20275 entity legal forms, a local name, its transliteration and abbreviations;
+// whether the words with digits agree. The forms are the data packages legalforms (legal forms by
+// country: GLEIF's ISO 20275 entity legal forms, a local name, its transliteration and abbreviations;
 // for CN also the national classification of entity types and the Company Law's short forms) and
-// entityforms-lang- (libpostal's dictionaries, a line of variants, the first one in full). A company
-// comparison uses the legal forms of country, or of every installed country when country is not given;
-// person and address use the words of languages, or of every installed language. A country or language
-// whose package is not installed, or none installed at all, fails with gear.data_missing.
+// libpostal (words by language: libpostal's dictionaries, a line of variants, the first one in full).
+// A company comparison uses the legal forms of country, or of every country when country is not given;
+// person and address use the words of languages, or of every language. A country or language the
+// package has no forms for is listed in no_data_for and contributes none. A comparison whose package
+// is not installed fails with gear.data_missing.
 //
 // POST /entities/compare
 func (c *Client) CompareEntities(ctx context.Context, request *EntityRequest) (*CompareEntitiesOK, error) {

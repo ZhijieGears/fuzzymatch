@@ -548,10 +548,21 @@ func (s *CompareEntitiesOK) encodeFields(e *jx.Encoder) {
 		}
 		e.ArrEnd()
 	}
+	{
+		if s.NoDataFor != nil {
+			e.FieldStart("no_data_for")
+			e.ArrStart()
+			for _, elem := range s.NoDataFor {
+				e.Str(elem)
+			}
+			e.ArrEnd()
+		}
+	}
 }
 
-var jsonFieldsNameOfCompareEntitiesOK = [1]string{
+var jsonFieldsNameOfCompareEntitiesOK = [2]string{
 	0: "results",
+	1: "no_data_for",
 }
 
 // Decode decodes CompareEntitiesOK from json.
@@ -580,6 +591,25 @@ func (s *CompareEntitiesOK) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"results\"")
+			}
+		case "no_data_for":
+			if err := func() error {
+				s.NoDataFor = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.NoDataFor = append(s.NoDataFor, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"no_data_for\"")
 			}
 		default:
 			return d.Skip()

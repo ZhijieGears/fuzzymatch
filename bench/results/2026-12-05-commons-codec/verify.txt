@@ -1,1 +1,0 @@
-27000 random names (3000 per algorithm, python -I diffphonetic.py Ref.java commons-codec-1.23.0.jar 3000; java 25.0.4.1), differ: none

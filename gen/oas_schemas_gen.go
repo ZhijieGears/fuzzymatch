@@ -186,6 +186,8 @@ func (s *BlockingMethod) UnmarshalText(data []byte) error {
 
 type CompareEntitiesOK struct {
 	Results []EntityResult `json:"results"`
+	// The requested country or languages the package has no forms for, as requested.
+	NoDataFor []string `json:"no_data_for"`
 }
 
 // GetResults returns the value of Results.
@@ -193,9 +195,19 @@ func (s *CompareEntitiesOK) GetResults() []EntityResult {
 	return s.Results
 }
 
+// GetNoDataFor returns the value of NoDataFor.
+func (s *CompareEntitiesOK) GetNoDataFor() []string {
+	return s.NoDataFor
+}
+
 // SetResults sets the value of Results.
 func (s *CompareEntitiesOK) SetResults(val []EntityResult) {
 	s.Results = val
+}
+
+// SetNoDataFor sets the value of NoDataFor.
+func (s *CompareEntitiesOK) SetNoDataFor(val []string) {
+	s.NoDataFor = val
 }
 
 // Ref: #/components/schemas/CompareRequest
