@@ -3,58 +3,45 @@ package fuzzymatch
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"io"
+	"io/fs"
 	"log/slog"
 	"maps"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
+	"go.yaml.in/yaml/v4"
 
 	"github.com/ZhijieGears/fuzzymatch/data"
+	"github.com/ZhijieGears/fuzzymatch/internal/casejson"
 )
 
-func dataDir(t *testing.T, packages ...string) string {
+func dataDir(t *testing.T) string {
 	t.Helper()
-	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	dir := t.TempDir()
-	args := []string{"build", data.EntityformsTable, filepath.Join("data", data.EntityformsTable, "sources"), dir}
-	if err := build.Run(Manifest, data.Recipes(), args, io.Discard); err != nil {
+	if err := datapack.Install(dir, Manifest); err != nil {
 		t.Fatal(err)
-	}
-	if len(packages) > 0 {
-		files, _ := filepath.Glob(filepath.Join(dir, "*.gpk"))
-		for _, f := range files {
-			if !slices.Contains(packages, strings.TrimSuffix(filepath.Base(f), ".gpk")) {
-				if err := os.Remove(f); err != nil {
-					t.Fatal(err)
-				}
-			}
-		}
 	}
 	return dir
 }
 
-func testServer(t *testing.T) *httptest.Server {
-	t.Helper()
-	return serverWith(t, dataDir(t), gearkit.Config{})
-}
-
 func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
 	t.Helper()
-	g, _, err := New(dir, c)
-	if err != nil {
-		t.Fatal(err)
-	}
-	h, err := Handler(g)
+	h, err := Open(dir, c)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -95,7 +82,7 @@ var batch = map[string]struct {
 }
 
 func item(c map[string]any, keys []string) any {
-	if len(keys) == 1 {
+	if len(keys) == 1 && !strings.Contains(keys[0], ":") {
 		return c[keys[0]]
 	}
 	m := map[string]any{}
@@ -109,26 +96,61 @@ func item(c map[string]any, keys []string) any {
 	return m
 }
 
-func results(c map[string]any, keys []string) map[string]any {
-	r := map[string]any{}
-	for k, v := range c {
-		if k != "params" && !slices.ContainsFunc(keys, func(key string) bool { return strings.Split(key, ":")[0] == k }) {
-			r[k] = v
+func TestItemTakesTheBatchFields(t *testing.T) {
+	c := map[string]any{"a": 1.0, "a_text": "x", "b": true, "params": map[string]any{}}
+	for _, k := range []struct {
+		keys []string
+		want any
+	}{
+		{[]string{"a"}, 1.0},
+		{[]string{"a_text:a"}, map[string]any{"a": "x"}},
+		{[]string{"a_text:a", "b"}, map[string]any{"a": "x", "b": true}},
+	} {
+		if got := item(c, k.keys); !reflect.DeepEqual(got, k.want) {
+			t.Errorf("item(%v) = %v, want %v", k.keys, got, k.want)
 		}
 	}
-	return r
 }
 
-func post(t *testing.T, url string, body any) (int, string, []byte) {
+func TestCaseFilesKeepNumberText(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "op.json")
+	if err := os.WriteFile(path, []byte(`{"operation": "op", "cases": [{"a": 1.10, "b": "1.10"}]}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	f := readCases(t, path)
+	if want := []map[string]any{{"a": json.Number("1.10"), "b": "1.10"}}; f.Operation != "op" || !reflect.DeepEqual(f.Cases, want) {
+		t.Errorf("got %#v", f)
+	}
+}
+
+type caseFile struct {
+	Operation string           `json:"operation"`
+	Echo      []string         `json:"echo"`
+	Cases     []map[string]any `json:"cases"`
+}
+
+func readCases(t *testing.T, path string) caseFile {
 	t.Helper()
-	b, _ := json.Marshal(body)
-	resp, err := http.Post(url, "application/json", bytes.NewReader(b))
+	raw, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
 	}
+	var f caseFile
+	if err := casejson.Decode(raw, &f); err != nil {
+		t.Fatalf("%s: %v", path, err)
+	}
+	return f
+}
+
+func post(url string, body any) (int, string, []byte, error) {
+	b, _ := json.Marshal(body)
+	resp, err := http.Post(url, "application/json", bytes.NewReader(b))
+	if err != nil {
+		return 0, "", nil, err
+	}
 	defer func() { _ = resp.Body.Close() }()
-	out, _ := io.ReadAll(resp.Body)
-	return resp.StatusCode, resp.Header.Get("Content-Type"), out
+	out, err := io.ReadAll(resp.Body)
+	return resp.StatusCode, resp.Header.Get("Content-Type"), out, err
 }
 
 func TestManifestListsEveryOperation(t *testing.T) {
@@ -142,185 +164,369 @@ func TestManifestListsEveryOperation(t *testing.T) {
 	}
 }
 
-func TestCasesOverHTTP(t *testing.T) {
+func TestServes(t *testing.T) {
 	dir := dataDir(t)
-	for mode, c := range gearkit.LoadModes() {
-		t.Run(mode, func(t *testing.T) { casesOverHTTP(t, serverWith(t, dir, c)) })
+	if len(paths(t)) == 0 {
+		if _, err := Open(dir, gearkit.Config{}); err == nil {
+			t.Fatal("the Gear starts without any operation in its contract")
+		}
+		return
 	}
-}
-
-func casesOverHTTP(t *testing.T, s *httptest.Server) {
-	paths := paths(t)
-	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
-	if len(files) != len(paths) {
-		t.Fatalf("%d case files for %d operations", len(files), len(paths))
-	}
-	for _, path := range files {
-		raw, _ := os.ReadFile(path)
-		var f struct {
-			Operation string           `json:"operation"`
-			Cases     []map[string]any `json:"cases"`
-		}
-		if err := json.Unmarshal(raw, &f); err != nil {
-			t.Fatal(err)
-		}
-		in, ok := batch[f.Operation]
-		if !ok {
-			t.Fatalf("%s: no batch field for %s", path, f.Operation)
-		}
-		if in.field == "" {
-			for _, c := range f.Cases {
-				code, _, body := post(t, s.URL+paths[f.Operation], c["request"])
-				var got map[string]any
-				if code != 200 || json.Unmarshal(body, &got) != nil {
-					t.Fatalf("%s: status %d %s", f.Operation, code, body)
-				}
-				want := maps.Clone(c)
-				delete(want, "request")
-				if !reflect.DeepEqual(got, want) {
-					t.Errorf("%s:\n got  %v\n want %v", f.Operation, got, want)
-				}
-			}
-			continue
-		}
-		batches := map[string][]map[string]any{}
-		var order []string
-		for _, c := range f.Cases {
-			key, _ := json.Marshal(c["params"])
-			if _, ok := batches[string(key)]; !ok {
-				order = append(order, string(key))
-			}
-			batches[string(key)] = append(batches[string(key)], c)
-		}
-		for _, key := range order {
-			cases := batches[key]
-			req := map[string]any{}
-			if p, ok := cases[0]["params"].(map[string]any); ok {
-				for k, v := range p {
-					req[k] = v
-				}
-			}
-			items := []any{}
-			for _, c := range cases {
-				items = append(items, item(c, in.item))
-			}
-			req[in.field] = items
-			code, _, body := post(t, s.URL+paths[f.Operation], req)
-			if code != 200 {
-				t.Fatalf("%s: status %d %s", f.Operation, code, body)
-			}
-			var got struct{ Results []map[string]any }
-			if err := json.Unmarshal(body, &got); err != nil {
-				t.Fatal(err)
-			}
-			for i, c := range cases {
-				if want := results(c, in.item); !reflect.DeepEqual(got.Results[i], want) {
-					t.Errorf("%s %v %v:\n got  %v\n want %v", f.Operation, item(c, in.item), c["params"], got.Results[i], want)
-				}
-			}
-		}
-	}
-}
-
-func TestRejectedRequests(t *testing.T) {
-	s := testServer(t)
-	pair := map[string]string{"a": "x", "b": "y"}
-	cases := []struct {
-		name, path string
-		body       any
-	}{
-		{"no pairs", "/strings/compare", map[string]any{"metric": "ratio"}},
-		{"empty batch", "/strings/compare", map[string]any{"metric": "ratio", "pairs": []any{}}},
-		{"too many pairs", "/strings/compare", map[string]any{"metric": "ratio", "pairs": make([]map[string]string, 1001)}},
-		{"string too long", "/strings/compare", map[string]any{"metric": "ratio", "pairs": []any{map[string]string{"a": strings.Repeat("字", 257), "b": ""}}}},
-		{"no metric", "/strings/compare", map[string]any{"pairs": []any{pair}}},
-		{"unknown metric", "/strings/compare", map[string]any{"metric": "cosine", "pairs": []any{pair}}},
-		{"unknown unit", "/strings/compare", map[string]any{"metric": "ratio", "unit": "byte", "pairs": []any{pair}}},
-		{"no choices", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}}},
-		{"too many choices", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": make([]string, 10001)}},
-		{"limit 0", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": []string{"y"}, "limit": 0}},
-		{"cutoff above 1", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": []string{"y"}, "cutoff": 1.5}},
-		{"not json", "/strings/compare", "{"},
-		{"weight 0", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio", "weight": 0}}, "threshold": 0.5, "records": []any{map[string]string{}}}},
-		{"no threshold", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio"}}, "records": []any{map[string]string{}}}},
-		{"unknown blocking", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio"}}, "blocking": []any{map[string]any{"field": "n", "method": "sorted"}}, "threshold": 0.5, "records": []any{map[string]string{}}}},
-		{"too many records", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio"}}, "threshold": 0.5, "records": make([]map[string]string, 10001)}},
-		{"no kind", "/entities/compare", map[string]any{"pairs": []any{pair}}},
-	}
-	for _, c := range cases {
-		code, ct, body := post(t, s.URL+c.path, c.body)
-		var p map[string]any
-		_ = json.Unmarshal(body, &p)
-		if code != 400 || ct != "application/problem+json" || p["code"] != gearkit.CodeInvalidRequest || p["retryable"] != false {
-			t.Errorf("%s: %d %s %s", c.name, code, ct, body)
-		}
-	}
-	code, _, body := post(t, s.URL+"/nope", map[string]any{})
-	if code != 404 || !strings.Contains(string(body), gearkit.CodeNotFound) {
-		t.Errorf("unknown path: %d %s", code, body)
-	}
-}
-
-func TestManifest(t *testing.T) {
-	s := testServer(t)
+	s := serverWith(t, dir, gearkit.Config{})
 	resp, err := http.Get(s.URL + "/manifest")
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer func() { _ = resp.Body.Close() }()
-	b, _ := io.ReadAll(resp.Body)
-	if !bytes.Equal(b, Manifest) {
-		t.Fatalf("manifest: %s", b)
+	if b, _ := io.ReadAll(resp.Body); !bytes.Equal(b, Manifest) {
+		t.Errorf("manifest: %s", b)
+	}
+	code, _, body, err := post(s.URL+"/nope", map[string]any{})
+	if err != nil || code != http.StatusNotFound || !strings.Contains(string(body), gearkit.CodeNotFound) {
+		t.Errorf("unknown path: %d %s %v", code, body, err)
+	}
+}
+
+func caseFiles(t *testing.T) (map[string]string, []string) {
+	t.Helper()
+	paths := paths(t)
+	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
+	if len(files) != len(paths) {
+		t.Fatalf("%d case files for %d operations", len(files), len(paths))
+	}
+	return paths, files
+}
+
+// Every case runs with every unit loaded at start-up, the default (launchpad docs/platform/performance.md section 2).
+func TestCasesOverHTTP(t *testing.T) {
+	paths, files := caseFiles(t)
+	if len(files) == 0 {
+		return
+	}
+	s := serverWith(t, dataDir(t), gearkit.Config{})
+	for _, path := range files {
+		for _, p := range caseProblems(s, paths, readCases(t, path), limits(t, paths)) {
+			t.Error(p)
+		}
+	}
+}
+
+// unitCase names, for every load unit New registers, one case that uses it: the file in tests/cases and the case's
+// note (launchpad docs/platform/performance.md section 2: one case per unit).
+var unitCase = map[string]struct{ file, note string }{
+	"daitch_mokotoff": {"encode-phonetic.json", "Daitch-Mokotoff rules"},
+	"legalforms":      {"compare-entities.json", "legal forms of DE"},
+	"libpostal":       {"compare-entities.json", "words of a language"},
+}
+
+// In the lazy mode each unit loads on its first use, and several requests using it first at once are safe
+// (launchpad docs/platform/performance.md section 2); gearcheck -race runs this under the race detector in CI.
+func TestLazyUnitsLoadOnFirstUse(t *testing.T) {
+	paths, _ := caseFiles(t)
+	dir := dataDir(t)
+	lazy := gearkit.LoadModes()["lazy"]
+	_, units, err := New(dir, lazy)
+	if len(paths) == 0 {
+		return
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, u := range units.Names() {
+		if _, ok := unitCase[u]; !ok {
+			t.Errorf("load unit %s has no case in unitCase", u)
+		}
+	}
+	for u, c := range unitCase {
+		if !slices.Contains(units.Names(), u) {
+			t.Errorf("unitCase names %s, which is not a load unit", u)
+			continue
+		}
+		f := readCases(t, filepath.Join("tests", "cases", c.file))
+		f.Cases = slices.DeleteFunc(f.Cases, func(k map[string]any) bool { return k["note"] != c.note })
+		if len(f.Cases) == 0 {
+			t.Errorf("unit %s: no case noted %q in %s", u, c.note, c.file)
+			continue
+		}
+		lim := limits(t, paths)
+		t.Run(u, func(t *testing.T) {
+			for _, p := range caseProblems(serverWith(t, dir, lazy), paths, f, lim) {
+				t.Error(p)
+			}
+			s := serverWith(t, dir, lazy)
+			var wg sync.WaitGroup
+			problems := make([][]string, 8)
+			for i := range problems {
+				wg.Go(func() { problems[i] = caseProblems(s, paths, f, lim) })
+			}
+			wg.Wait()
+			for _, p := range slices.Concat(problems...) {
+				t.Error("concurrent first use: " + p)
+			}
+		})
+	}
+}
+
+func limits(t *testing.T, paths map[string]string) map[string]int {
+	t.Helper()
+	out := map[string]int{}
+	for op, path := range paths {
+		if in := batch[op]; in.field != "" {
+			out[op] = maxItems(t, path, in.field)
+		}
+	}
+	return out
+}
+
+func caseProblems(s *httptest.Server, paths map[string]string, f caseFile, limits map[string]int) []string {
+	in, ok := batch[f.Operation]
+	if !ok {
+		return []string{fmt.Sprintf("no batch field for %s", f.Operation)}
+	}
+	if in.field == "" {
+		var out []string
+		for _, c := range f.Cases {
+			code, _, body, err := post(s.URL+paths[f.Operation], c["request"])
+			var got map[string]any
+			if err != nil || code != http.StatusOK || casejson.Decode(body, &got) != nil {
+				out = append(out, fmt.Sprintf("%s: status %d %s %v", f.Operation, code, body, err))
+				continue
+			}
+			if !casejson.Matches(got, c, nil, f.Echo) {
+				out = append(out, fmt.Sprintf("%s %v:\n got  %v\n want %v", f.Operation, c["note"], got, casejson.Expected(c, nil, f.Echo)))
+			}
+		}
+		return out
+	}
+	batches := map[string][]map[string]any{}
+	var order []string
+	for _, c := range f.Cases {
+		key, _ := json.Marshal(c["params"])
+		if _, ok := batches[string(key)]; !ok {
+			order = append(order, string(key))
+		}
+		batches[string(key)] = append(batches[string(key)], c)
+	}
+	var out []string
+	for _, key := range order {
+		for cases := range slices.Chunk(batches[key], limits[f.Operation]) {
+			out = append(out, batchProblems(s, paths[f.Operation], f, key, in.field, in.item, cases)...)
+		}
+	}
+	return out
+}
+
+func batchProblems(s *httptest.Server, path string, f caseFile, key, field string, keys []string, cases []map[string]any) []string {
+	req := map[string]any{}
+	if p, ok := cases[0]["params"].(map[string]any); ok {
+		maps.Copy(req, p)
+	}
+	items := []any{}
+	for _, c := range cases {
+		items = append(items, item(c, keys))
+	}
+	req[field] = items
+	code, _, body, err := post(s.URL+path, req)
+	if err != nil || code != http.StatusOK {
+		return []string{fmt.Sprintf("%s: status %d %s %v", f.Operation, code, body, err)}
+	}
+	var got struct{ Results []map[string]any }
+	if err := casejson.Decode(body, &got); err != nil {
+		return []string{fmt.Sprintf("%s: %v", f.Operation, err)}
+	}
+	if len(got.Results) != len(cases) {
+		return []string{fmt.Sprintf("%s %s: %d results for %d cases", f.Operation, key, len(got.Results), len(cases))}
+	}
+	var out []string
+	for i, c := range cases {
+		if !casejson.Matches(got.Results[i], c, keys, f.Echo) {
+			out = append(out, fmt.Sprintf("%s %v %v %v:\n got  %v\n want %v", f.Operation, c["note"], item(c, keys), c["params"], got.Results[i], casejson.Expected(c, keys, f.Echo)))
+		}
+	}
+	return out
+}
+
+// Each case says where its expected values come from (launchpad docs/platform/gears.md section 2.4): source is an
+// https URL of the outside source, or reference when the reference implementation in tests/make or the vectors
+// in tests/sources gave them. Fields the implementation echoes are listed in the file's echo and not compared.
+func TestCaseSources(t *testing.T) {
+	_, files := caseFiles(t)
+	_, errMake := os.Stat(filepath.Join("tests", "make"))
+	_, errSources := os.Stat(filepath.Join("tests", "sources"))
+	for _, path := range files {
+		f := readCases(t, path)
+		for i, c := range f.Cases {
+			switch src, _ := c["source"].(string); {
+			case strings.HasPrefix(src, "https://"):
+			case src == "reference" && (errMake == nil || errSources == nil):
+			case src == "reference":
+				t.Errorf("%s case %d (%v): source reference, but there is no tests/make or tests/sources", path, i, c["note"])
+			default:
+				t.Errorf("%s case %d (%v): source %q is neither an https URL nor reference", path, i, c["note"], c["source"])
+			}
+		}
+	}
+}
+
+// A generator in tests/make writes the case files it makes into the directory it is given, under the names they
+// have in tests/; they must equal the committed ones. It never calls the implementation under test (launchpad
+// docs/platform/gears.md section 2.4), which would write the implementation's output back as expected values.
+func TestGeneratedCasesAreCurrent(t *testing.T) {
+	if _, err := os.Stat(filepath.Join("tests", "make")); os.IsNotExist(err) {
+		return
+	}
+	deps, err := exec.Command("go", "list", "-deps", "-test=false", "./tests/make").Output()
+	if err != nil {
+		t.Fatalf("go list ./tests/make: %v", err)
+	}
+	const module = "github.com/ZhijieGears/fuzzymatch"
+	for _, d := range strings.Fields(string(deps)) {
+		if d == module || (strings.HasPrefix(d, module+"/") && !strings.HasPrefix(d, module+"/tests/make") && d != module+"/internal/casejson") {
+			t.Errorf("tests/make imports %s: generators do not call the implementation under test", d)
+		}
+	}
+	out := t.TempDir()
+	if b, err := exec.Command("go", "run", "./tests/make", out).CombinedOutput(); err != nil {
+		t.Fatalf("go run ./tests/make: %v\n%s", err, b)
+	}
+	made := 0
+	err = filepath.WalkDir(out, func(path string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		rel, _ := filepath.Rel(out, path)
+		made++
+		want, err := os.ReadFile(filepath.Join("tests", rel))
+		got, _ := os.ReadFile(path)
+		if err != nil || !bytes.Equal(got, want) {
+			t.Errorf("tests/%s differs from what tests/make writes (%v): run go run ./tests/make tests and commit", rel, err)
+		}
+		return nil
+	})
+	if err != nil || made == 0 {
+		t.Errorf("tests/make wrote no files: %v", err)
+	}
+}
+
+func maxItems(t *testing.T, path, field string) int {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("contract", "openapi.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc map[string]any
+	if err := yaml.Unmarshal(b, &doc); err != nil {
+		t.Fatal(err)
+	}
+	at := func(v any, keys ...string) any {
+		for _, k := range keys {
+			m, _ := v.(map[string]any)
+			v = m[k]
+			if r, _ := v.(map[string]any); r != nil {
+				if ref, ok := r["$ref"].(string); ok {
+					v = doc
+					for _, part := range strings.Split(strings.TrimPrefix(ref, "#/"), "/") {
+						m, _ := v.(map[string]any)
+						v = m[part]
+					}
+				}
+			}
+		}
+		return v
+	}
+	n, ok := at(doc, "paths", path, "post", "requestBody", "content", "application/json", "schema", "properties", field, "maxItems").(int)
+	if !ok {
+		return math.MaxInt
+	}
+	return n
+}
+
+var pair = map[string]string{"a": "x", "b": "y"}
+
+var rejected = []struct {
+	name, path string
+	body       any
+}{
+	{"no pairs", "/strings/compare", map[string]any{"metric": "ratio"}},
+	{"empty batch", "/strings/compare", map[string]any{"metric": "ratio", "pairs": []any{}}},
+	{"too many pairs", "/strings/compare", map[string]any{"metric": "ratio", "pairs": make([]map[string]string, 1001)}},
+	{"string too long", "/strings/compare", map[string]any{"metric": "ratio", "pairs": []any{map[string]string{"a": strings.Repeat("字", 257), "b": ""}}}},
+	{"no metric", "/strings/compare", map[string]any{"pairs": []any{pair}}},
+	{"unknown metric", "/strings/compare", map[string]any{"metric": "cosine", "pairs": []any{pair}}},
+	{"unknown unit", "/strings/compare", map[string]any{"metric": "ratio", "unit": "byte", "pairs": []any{pair}}},
+	{"no choices", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}}},
+	{"too many choices", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": make([]string, 10001)}},
+	{"limit 0", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": []string{"y"}, "limit": 0}},
+	{"cutoff above 1", "/strings/match", map[string]any{"metric": "ratio", "queries": []string{"x"}, "choices": []string{"y"}, "cutoff": 1.5}},
+	{"not json", "/strings/compare", "{"},
+	{"weight 0", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio", "weight": 0}}, "threshold": 0.5, "records": []any{map[string]string{}}}},
+	{"no threshold", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio"}}, "records": []any{map[string]string{}}}},
+	{"unknown blocking", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio"}}, "blocking": []any{map[string]any{"field": "n", "method": "sorted"}}, "threshold": 0.5, "records": []any{map[string]string{}}}},
+	{"too many records", "/records/dedup", map[string]any{"fields": []any{map[string]any{"name": "n", "metric": "ratio"}}, "threshold": 0.5, "records": make([]map[string]string, 10001)}},
+	{"no kind", "/entities/compare", map[string]any{"pairs": []any{pair}}},
+}
+
+func TestRejectedRequests(t *testing.T) {
+	server := sync.OnceValue(func() *httptest.Server { return serverWith(t, dataDir(t), gearkit.Config{}) })
+	for _, c := range rejected {
+		code, ct, body, err := post(server().URL+c.path, c.body)
+		var p map[string]any
+		_ = json.Unmarshal(body, &p)
+		if err != nil || code != http.StatusBadRequest || ct != "application/problem+json" || p["code"] != gearkit.CodeInvalidRequest || p["retryable"] != false {
+			t.Errorf("%s: %d %s %s", c.name, code, ct, body)
+		}
 	}
 }
 
 func TestWithoutEntityData(t *testing.T) {
 	s := serverWith(t, t.TempDir(), gearkit.Config{})
 	pair := []map[string]string{{"a": "Acme Inc.", "b": "Acme Incorporated"}}
-	code, _, body := post(t, s.URL+"/entities/compare", map[string]any{"kind": "company", "pairs": pair})
-	if code != 503 || !strings.Contains(string(body), gearkit.CodeDataMissing) {
-		t.Errorf("entities without their data package: %d %s", code, body)
+	for _, kind := range []string{"company", "person"} {
+		code, _, body, err := post(s.URL+"/entities/compare", map[string]any{"kind": kind, "pairs": pair})
+		if err != nil || code != http.StatusServiceUnavailable || !strings.Contains(string(body), gearkit.CodeDataMissing) {
+			t.Errorf("%s without its data package: %d %s %v", kind, code, body, err)
+		}
 	}
-	code, _, body = post(t, s.URL+"/strings/compare", map[string]any{"metric": "levenshtein", "pairs": pair})
-	if code != 200 {
-		t.Errorf("strings without data packages: %d %s", code, body)
-	}
-}
-
-func TestManifestListsTheBuiltPackages(t *testing.T) {
-	if err := build.Run(Manifest, data.Recipes(), []string{"release", data.EntityformsTable, dataDir(t)}, io.Discard); err != nil {
-		t.Error(err)
+	code, _, body, err := post(s.URL+"/strings/compare", map[string]any{"metric": "levenshtein", "pairs": pair})
+	if err != nil || code != http.StatusOK {
+		t.Errorf("strings without data packages: %d %s %v", code, body, err)
 	}
 }
 
-func TestEntitiesOfPackagesNotInstalled(t *testing.T) {
-	dir := dataDir(t, "entityforms-country-DE", "entityforms-lang-de")
-	for mode, c := range gearkit.LoadModes() {
-		t.Run(mode, func(t *testing.T) { entitiesNotInstalled(t, serverWith(t, dir, c)) })
-	}
-}
-
-func entitiesNotInstalled(t *testing.T, s *httptest.Server) {
+// A country or language the package has no forms for is named in no_data_for and takes nothing off (launchpad
+// docs/platform/gears.md section 3.3: not gear.data_missing).
+func TestEntitiesOutsideTheData(t *testing.T) {
+	s := serverWith(t, dataDir(t), gearkit.Config{})
 	pair := []map[string]string{{"a": "Siemens AG", "b": "Siemens Aktiengesellschaft"}}
 	for _, c := range []struct {
-		body map[string]any
-		code int
+		body       map[string]any
+		none, core string
 	}{
-		{map[string]any{"kind": "company", "country": "DE", "pairs": pair}, 200},
-		{map[string]any{"kind": "company", "pairs": pair}, 200},
-		{map[string]any{"kind": "company", "country": "CN", "pairs": pair}, 503},
-		{map[string]any{"kind": "person", "languages": []string{"de"}, "pairs": pair}, 200},
-		{map[string]any{"kind": "address", "languages": []string{"de", "en"}, "pairs": pair}, 503},
+		{map[string]any{"kind": "company", "country": "ZZ", "pairs": pair}, "ZZ", "siemens ag"},
+		{map[string]any{"kind": "company", "country": "DE", "pairs": pair}, "", "siemens"},
+		{map[string]any{"kind": "person", "languages": []string{"xx", "de", "xx"}, "pairs": pair}, "xx", "siemens ag"},
 	} {
-		code, _, body := post(t, s.URL+"/entities/compare", c.body)
-		if code != c.code || code == 503 && !strings.Contains(string(body), gearkit.CodeDataMissing) {
-			t.Errorf("%v: %d %s", c.body, code, body)
+		code, _, body, err := post(s.URL+"/entities/compare", c.body)
+		var got struct {
+			Results []struct {
+				A struct{ Core string }
+			}
+			NoDataFor []string `json:"no_data_for"`
+		}
+		_ = json.Unmarshal(body, &got)
+		want := []string{}
+		if c.none != "" {
+			want = []string{c.none}
+		}
+		if err != nil || code != http.StatusOK || len(got.Results) != 1 || got.Results[0].A.Core != c.core ||
+			!slices.Equal(append([]string{}, got.NoDataFor...), want) {
+			t.Errorf("%v: %d %s %v", c.body, code, body, err)
 		}
 	}
 }
 
 func TestDedupStopsWhenTheTimeRunsOut(t *testing.T) {
-	s := testServer(t)
+	s := serverWith(t, dataDir(t), gearkit.Config{})
 	records := make([]map[string]string, 10000)
 	for i := range records {
 		records[i] = map[string]string{"n": strings.Repeat("ab", i%100+1)}
@@ -336,14 +542,19 @@ func TestDedupStopsWhenTheTimeRunsOut(t *testing.T) {
 	}
 	defer func() { _ = resp.Body.Close() }()
 	body, _ := io.ReadAll(resp.Body)
-	if resp.StatusCode != 504 || !strings.Contains(string(body), gearkit.CodeTimeout) || time.Since(start) > 5*time.Second {
+	if resp.StatusCode != http.StatusGatewayTimeout || !strings.Contains(string(body), gearkit.CodeTimeout) || time.Since(start) > 5*time.Second {
 		t.Errorf("dedup past its time budget: %d %s after %v", resp.StatusCode, body, time.Since(start))
 	}
 }
 
 func TestDamagedPackage(t *testing.T) {
-	dir := dataDir(t, "entityforms-lang-de")
-	if err := os.WriteFile(filepath.Join(dir, "entityforms-lang-de.gpk"), []byte("damaged"), 0o644); err != nil {
+	dir := dataDir(t)
+	path := filepath.Join(dir, data.LibpostalTable+".gpk")
+	info, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, bytes.Repeat([]byte("x"), int(info.Size())), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if _, _, err := New(dir, gearkit.Config{}); err == nil {
@@ -351,7 +562,21 @@ func TestDamagedPackage(t *testing.T) {
 	}
 	s := serverWith(t, dir, gearkit.LoadModes()["lazy"])
 	pair := []map[string]string{{"a": "Hans Müller", "b": "Hans Mueller"}}
-	if code, _, body := post(t, s.URL+"/entities/compare", map[string]any{"kind": "person", "pairs": pair}); code != 500 {
-		t.Errorf("lazy: %d %s", code, body)
+	if code, _, body, err := post(s.URL+"/entities/compare", map[string]any{"kind": "person", "pairs": pair}); err != nil || code != http.StatusInternalServerError {
+		t.Errorf("lazy: %d %s %v", code, body, err)
+	}
+}
+
+// The packages built from the archived sources are the ones the manifest lists (gearkit datapack/build release).
+func TestManifestListsTheBuiltPackages(t *testing.T) {
+	t.Setenv("XDG_CACHE_HOME", t.TempDir())
+	for table := range data.Recipes() {
+		out := t.TempDir()
+		if err := build.Run(Manifest, data.Recipes(), []string{"build", table, filepath.Join("data", table, "sources"), out}, io.Discard); err != nil {
+			t.Fatal(err)
+		}
+		if err := build.Run(Manifest, data.Recipes(), []string{"release", table, out}, io.Discard); err != nil {
+			t.Error(err)
+		}
 	}
 }

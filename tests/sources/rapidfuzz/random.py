@@ -1,5 +1,6 @@
-# Random pairs for every metric, scored by RapidFuzz 3.14.7 (distance, fuzz_py), one JSON object a line.
-import json, random, sys
+# Writes random-pairs.json here: random pairs for every metric, scored by RapidFuzz 3.14.7 (distance, fuzz_py), for the
+# differential test (sources_test.go): uv run --no-project --with rapidfuzz==3.14.7 python -I random.py 100.
+import json, os, random, sys
 from rapidfuzz import fuzz_py
 from rapidfuzz.distance import Levenshtein, DamerauLevenshtein, OSA, Hamming, LCSseq, Indel, Jaro, JaroWinkler
 random.seed(1)
@@ -25,6 +26,7 @@ def mutate(s):
         elif i < len(s): s[i] = random.choice('xyz')
     return ''.join(s)
 n = int(sys.argv[1])
+vectors = []
 for metric in list(edit) + list(sim) + list(fz):
     for _ in range(n):
         a = rnd(); b = mutate(a) if random.random() < 0.7 else rnd()
@@ -36,4 +38,6 @@ for metric in list(edit) + list(sim) + list(fz):
             r = {'similarity': round(sim[metric](a, b), 6)}
         else:
             r = {'similarity': round(fz[metric](a, b) / 100, 6)}
-        print(json.dumps({'metric': metric, 'a': a, 'b': b, **r}, ensure_ascii=False))
+        vectors.append({'metric': metric, 'a': a, 'b': b, **r})
+note = f'RapidFuzz 3.14.7: {n} random pairs a metric, distance and normalized_similarity, fuzz_py scorers divided by 100, rounded to 6 places.'
+json.dump({'note': note, 'vectors': vectors}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'random-pairs.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

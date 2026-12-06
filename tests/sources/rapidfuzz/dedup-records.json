@@ -1,0 +1,940 @@
+{
+ "operation": "dedupRecords",
+ "note": "Own records and requests. Expected pairs from RapidFuzz 3.14.7 (JaroWinkler with prefix weight 0.1, Levenshtein.normalized_similarity, the pure-Python fuzz_py scorers divided by 100, utils.default_process) weighted as the contract says, rounded to 6 places; soundex blocking keys from Apache Commons Codec 1.23.0.",
+ "cases": [
+  {
+   "request": {
+    "fields": [
+     {
+      "name": "name",
+      "metric": "jaro_winkler",
+      "weight": 2
+     },
+     {
+      "name": "city",
+      "metric": "ratio"
+     },
+     {
+      "name": "born",
+      "metric": "levenshtein"
+     }
+    ],
+    "threshold": 0.85,
+    "records": [
+     {
+      "name": "John Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Jon Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Smith John",
+      "city": "NYC",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Jane Doe",
+      "city": "Boston",
+      "born": "1975-02-11"
+     },
+     {
+      "name": "Jane Do",
+      "city": "Boston",
+      "born": ""
+     },
+     {
+      "name": "Robert Brown",
+      "city": "Chicago",
+      "born": "1990-12-12"
+     },
+     {
+      "name": "Rupert Brown",
+      "city": "Chicago",
+      "born": "1990-12-12"
+     },
+     {
+      "name": "Bob Brown"
+     },
+     {
+      "name": "张伟",
+      "city": "北京",
+      "born": "1985-03-03"
+     },
+     {
+      "name": "张 伟",
+      "city": "北京市",
+      "born": "1985-03-03"
+     },
+     {
+      "name": "Maria Garcia",
+      "city": "Madrid",
+      "born": "1970-07-07"
+     },
+     {
+      "name": "María García",
+      "city": "Madrid",
+      "born": "1970-07-07",
+      "note": "ignored"
+     },
+     {}
+    ]
+   },
+   "pairs": [
+    {
+     "a": 0,
+     "b": 1,
+     "similarity": 0.986667
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "similarity": 0.983333
+    },
+    {
+     "a": 5,
+     "b": 6,
+     "similarity": 0.95
+    },
+    {
+     "a": 10,
+     "b": 11,
+     "similarity": 0.961111
+    }
+   ],
+   "clusters": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     10,
+     11
+    ]
+   ]
+  },
+  {
+   "request": {
+    "fields": [
+     {
+      "name": "name",
+      "metric": "jaro_winkler",
+      "weight": 2
+     },
+     {
+      "name": "city",
+      "metric": "ratio"
+     },
+     {
+      "name": "born",
+      "metric": "levenshtein"
+     }
+    ],
+    "blocking": [
+     {
+      "field": "name",
+      "method": "prefix",
+      "length": 2
+     }
+    ],
+    "threshold": 0.85,
+    "records": [
+     {
+      "name": "John Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Jon Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Smith John",
+      "city": "NYC",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Jane Doe",
+      "city": "Boston",
+      "born": "1975-02-11"
+     },
+     {
+      "name": "Jane Do",
+      "city": "Boston",
+      "born": ""
+     },
+     {
+      "name": "Robert Brown",
+      "city": "Chicago",
+      "born": "1990-12-12"
+     },
+     {
+      "name": "Rupert Brown",
+      "city": "Chicago",
+      "born": "1990-12-12"
+     },
+     {
+      "name": "Bob Brown"
+     },
+     {
+      "name": "张伟",
+      "city": "北京",
+      "born": "1985-03-03"
+     },
+     {
+      "name": "张 伟",
+      "city": "北京市",
+      "born": "1985-03-03"
+     },
+     {
+      "name": "Maria Garcia",
+      "city": "Madrid",
+      "born": "1970-07-07"
+     },
+     {
+      "name": "María García",
+      "city": "Madrid",
+      "born": "1970-07-07",
+      "note": "ignored"
+     },
+     {}
+    ]
+   },
+   "pairs": [
+    {
+     "a": 0,
+     "b": 1,
+     "similarity": 0.986667
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "similarity": 0.983333
+    },
+    {
+     "a": 10,
+     "b": 11,
+     "similarity": 0.961111
+    }
+   ],
+   "clusters": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     10,
+     11
+    ]
+   ]
+  },
+  {
+   "request": {
+    "fields": [
+     {
+      "name": "name",
+      "metric": "token_sort_ratio",
+      "preprocess": "default"
+     }
+    ],
+    "blocking": [
+     {
+      "field": "name",
+      "method": "phonetic",
+      "algorithm": "soundex"
+     }
+    ],
+    "threshold": 0.9,
+    "records": [
+     {
+      "name": "John Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Jon Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Smith John",
+      "city": "NYC",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Jane Doe",
+      "city": "Boston",
+      "born": "1975-02-11"
+     },
+     {
+      "name": "Jane Do",
+      "city": "Boston",
+      "born": ""
+     },
+     {
+      "name": "Robert Brown",
+      "city": "Chicago",
+      "born": "1990-12-12"
+     },
+     {
+      "name": "Rupert Brown",
+      "city": "Chicago",
+      "born": "1990-12-12"
+     },
+     {
+      "name": "Bob Brown"
+     },
+     {
+      "name": "张伟",
+      "city": "北京",
+      "born": "1985-03-03"
+     },
+     {
+      "name": "张 伟",
+      "city": "北京市",
+      "born": "1985-03-03"
+     },
+     {
+      "name": "Maria Garcia",
+      "city": "Madrid",
+      "born": "1970-07-07"
+     },
+     {
+      "name": "María García",
+      "city": "Madrid",
+      "born": "1970-07-07",
+      "note": "ignored"
+     },
+     {}
+    ]
+   },
+   "pairs": [
+    {
+     "a": 0,
+     "b": 1,
+     "similarity": 0.947368
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "similarity": 0.933333
+    }
+   ],
+   "clusters": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "request": {
+    "fields": [
+     {
+      "name": "name",
+      "metric": "wratio",
+      "preprocess": "default"
+     },
+     {
+      "name": "city",
+      "metric": "jaro"
+     }
+    ],
+    "blocking": [
+     {
+      "field": "born",
+      "method": "exact"
+     },
+     {
+      "field": "city",
+      "method": "prefix"
+     }
+    ],
+    "threshold": 0.6,
+    "records": [
+     {
+      "name": "John Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Jon Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Smith John",
+      "city": "NYC",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Jane Doe",
+      "city": "Boston",
+      "born": "1975-02-11"
+     },
+     {
+      "name": "Jane Do",
+      "city": "Boston",
+      "born": ""
+     },
+     {
+      "name": "Robert Brown",
+      "city": "Chicago",
+      "born": "1990-12-12"
+     },
+     {
+      "name": "Rupert Brown",
+      "city": "Chicago",
+      "born": "1990-12-12"
+     },
+     {
+      "name": "Bob Brown"
+     },
+     {
+      "name": "张伟",
+      "city": "北京",
+      "born": "1985-03-03"
+     },
+     {
+      "name": "张 伟",
+      "city": "北京市",
+      "born": "1985-03-03"
+     },
+     {
+      "name": "Maria Garcia",
+      "city": "Madrid",
+      "born": "1970-07-07"
+     },
+     {
+      "name": "María García",
+      "city": "Madrid",
+      "born": "1970-07-07",
+      "note": "ignored"
+     },
+     {}
+    ]
+   },
+   "pairs": [
+    {
+     "a": 0,
+     "b": 1,
+     "similarity": 0.973684
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "similarity": 0.794444
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "similarity": 0.769444
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "similarity": 0.966667
+    },
+    {
+     "a": 5,
+     "b": 6,
+     "similarity": 0.916667
+    },
+    {
+     "a": 8,
+     "b": 9,
+     "similarity": 0.844444
+    },
+    {
+     "a": 10,
+     "b": 11,
+     "similarity": 0.916667
+    }
+   ],
+   "clusters": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ]
+   ]
+  },
+  {
+   "request": {
+    "fields": [
+     {
+      "name": "name",
+      "metric": "ratio"
+     }
+    ],
+    "threshold": 0,
+    "records": [
+     {
+      "name": "John Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Jon Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Smith John",
+      "city": "NYC",
+      "born": "1980-05-01"
+     },
+     {
+      "name": "Jane Doe",
+      "city": "Boston",
+      "born": "1975-02-11"
+     },
+     {
+      "name": "Jane Do",
+      "city": "Boston",
+      "born": ""
+     },
+     {
+      "name": "Robert Brown",
+      "city": "Chicago",
+      "born": "1990-12-12"
+     },
+     {
+      "name": "Rupert Brown",
+      "city": "Chicago",
+      "born": "1990-12-12"
+     },
+     {
+      "name": "Bob Brown"
+     },
+     {
+      "name": "张伟",
+      "city": "北京",
+      "born": "1985-03-03"
+     },
+     {
+      "name": "张 伟",
+      "city": "北京市",
+      "born": "1985-03-03"
+     },
+     {
+      "name": "Maria Garcia",
+      "city": "Madrid",
+      "born": "1970-07-07"
+     },
+     {
+      "name": "María García",
+      "city": "Madrid",
+      "born": "1970-07-07",
+      "note": "ignored"
+     },
+     {}
+    ]
+   },
+   "pairs": [
+    {
+     "a": 0,
+     "b": 1,
+     "similarity": 0.947368
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "similarity": 0.5
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "similarity": 0.333333
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "similarity": 0.352941
+    },
+    {
+     "a": 0,
+     "b": 5,
+     "similarity": 0.181818
+    },
+    {
+     "a": 0,
+     "b": 6,
+     "similarity": 0.181818
+    },
+    {
+     "a": 0,
+     "b": 7,
+     "similarity": 0.210526
+    },
+    {
+     "a": 0,
+     "b": 8,
+     "similarity": 0.0
+    },
+    {
+     "a": 0,
+     "b": 9,
+     "similarity": 0.153846
+    },
+    {
+     "a": 0,
+     "b": 10,
+     "similarity": 0.181818
+    },
+    {
+     "a": 0,
+     "b": 11,
+     "similarity": 0.090909
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "similarity": 0.526316
+    },
+    {
+     "a": 1,
+     "b": 3,
+     "similarity": 0.352941
+    },
+    {
+     "a": 1,
+     "b": 4,
+     "similarity": 0.375
+    },
+    {
+     "a": 1,
+     "b": 5,
+     "similarity": 0.190476
+    },
+    {
+     "a": 1,
+     "b": 6,
+     "similarity": 0.190476
+    },
+    {
+     "a": 1,
+     "b": 7,
+     "similarity": 0.222222
+    },
+    {
+     "a": 1,
+     "b": 8,
+     "similarity": 0.0
+    },
+    {
+     "a": 1,
+     "b": 9,
+     "similarity": 0.166667
+    },
+    {
+     "a": 1,
+     "b": 10,
+     "similarity": 0.190476
+    },
+    {
+     "a": 1,
+     "b": 11,
+     "similarity": 0.095238
+    },
+    {
+     "a": 2,
+     "b": 3,
+     "similarity": 0.222222
+    },
+    {
+     "a": 2,
+     "b": 4,
+     "similarity": 0.235294
+    },
+    {
+     "a": 2,
+     "b": 5,
+     "similarity": 0.363636
+    },
+    {
+     "a": 2,
+     "b": 6,
+     "similarity": 0.363636
+    },
+    {
+     "a": 2,
+     "b": 7,
+     "similarity": 0.315789
+    },
+    {
+     "a": 2,
+     "b": 8,
+     "similarity": 0.0
+    },
+    {
+     "a": 2,
+     "b": 9,
+     "similarity": 0.153846
+    },
+    {
+     "a": 2,
+     "b": 10,
+     "similarity": 0.181818
+    },
+    {
+     "a": 2,
+     "b": 11,
+     "similarity": 0.090909
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "similarity": 0.933333
+    },
+    {
+     "a": 3,
+     "b": 5,
+     "similarity": 0.3
+    },
+    {
+     "a": 3,
+     "b": 6,
+     "similarity": 0.3
+    },
+    {
+     "a": 3,
+     "b": 7,
+     "similarity": 0.235294
+    },
+    {
+     "a": 3,
+     "b": 8,
+     "similarity": 0.0
+    },
+    {
+     "a": 3,
+     "b": 9,
+     "similarity": 0.181818
+    },
+    {
+     "a": 3,
+     "b": 10,
+     "similarity": 0.2
+    },
+    {
+     "a": 3,
+     "b": 11,
+     "similarity": 0.2
+    },
+    {
+     "a": 4,
+     "b": 5,
+     "similarity": 0.315789
+    },
+    {
+     "a": 4,
+     "b": 6,
+     "similarity": 0.315789
+    },
+    {
+     "a": 4,
+     "b": 7,
+     "similarity": 0.25
+    },
+    {
+     "a": 4,
+     "b": 8,
+     "similarity": 0.0
+    },
+    {
+     "a": 4,
+     "b": 9,
+     "similarity": 0.2
+    },
+    {
+     "a": 4,
+     "b": 10,
+     "similarity": 0.210526
+    },
+    {
+     "a": 4,
+     "b": 11,
+     "similarity": 0.210526
+    },
+    {
+     "a": 5,
+     "b": 6,
+     "similarity": 0.833333
+    },
+    {
+     "a": 5,
+     "b": 7,
+     "similarity": 0.761905
+    },
+    {
+     "a": 5,
+     "b": 8,
+     "similarity": 0.0
+    },
+    {
+     "a": 5,
+     "b": 9,
+     "similarity": 0.133333
+    },
+    {
+     "a": 5,
+     "b": 10,
+     "similarity": 0.25
+    },
+    {
+     "a": 5,
+     "b": 11,
+     "similarity": 0.25
+    },
+    {
+     "a": 6,
+     "b": 7,
+     "similarity": 0.571429
+    },
+    {
+     "a": 6,
+     "b": 8,
+     "similarity": 0.0
+    },
+    {
+     "a": 6,
+     "b": 9,
+     "similarity": 0.133333
+    },
+    {
+     "a": 6,
+     "b": 10,
+     "similarity": 0.25
+    },
+    {
+     "a": 6,
+     "b": 11,
+     "similarity": 0.25
+    },
+    {
+     "a": 7,
+     "b": 8,
+     "similarity": 0.0
+    },
+    {
+     "a": 7,
+     "b": 9,
+     "similarity": 0.166667
+    },
+    {
+     "a": 7,
+     "b": 10,
+     "similarity": 0.190476
+    },
+    {
+     "a": 7,
+     "b": 11,
+     "similarity": 0.190476
+    },
+    {
+     "a": 8,
+     "b": 9,
+     "similarity": 0.8
+    },
+    {
+     "a": 8,
+     "b": 10,
+     "similarity": 0.0
+    },
+    {
+     "a": 8,
+     "b": 11,
+     "similarity": 0.0
+    },
+    {
+     "a": 9,
+     "b": 10,
+     "similarity": 0.133333
+    },
+    {
+     "a": 9,
+     "b": 11,
+     "similarity": 0.133333
+    },
+    {
+     "a": 10,
+     "b": 11,
+     "similarity": 0.833333
+    }
+   ],
+   "clusters": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   ]
+  },
+  {
+   "request": {
+    "fields": [
+     {
+      "name": "name",
+      "metric": "ratio"
+     }
+    ],
+    "threshold": 0.5,
+    "records": [
+     {
+      "name": "John Smith",
+      "city": "New York",
+      "born": "1980-05-01"
+     }
+    ]
+   },
+   "pairs": [],
+   "clusters": []
+  }
+ ]
+}

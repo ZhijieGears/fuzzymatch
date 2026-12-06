@@ -3,19 +3,28 @@ import java.nio.charset.StandardCharsets;
 import java.util.StringTokenizer;
 
 // findBestLongForm and the checks of extractAbbrPair and isValidShortForm, transcribed from Schwartz and Hearst's
-// ExtractAbbrev.java (as in TeamCohen/MinorThird). Reads "short<TAB>long", prints the long form or nothing.
+// ExtractAbbrev.java (as in TeamCohen/MinorThird), with the contract's extension: every Han character, kana and
+// Hangul syllable starts a word (the lines marked contract). Reads "short<TAB>long", prints the long form or nothing.
 public class SH {
+    static boolean unspaced(char c) { // contract
+        Character.UnicodeScript s = Character.UnicodeScript.of(c);
+        return s == Character.UnicodeScript.HAN || s == Character.UnicodeScript.HIRAGANA ||
+               s == Character.UnicodeScript.KATAKANA || s == Character.UnicodeScript.HANGUL;
+    }
     static String findBestLongForm(String shortForm, String longForm) {
-        int sIndex = shortForm.length() - 1, lIndex = longForm.length() - 1;
+        int sIndex = shortForm.length() - 1, lIndex = longForm.length() - 1, first = -1;
         for (; sIndex >= 0; sIndex--) {
             char currChar = Character.toLowerCase(shortForm.charAt(sIndex));
             if (!Character.isLetterOrDigit(currChar)) continue;
             while (((lIndex >= 0) && (Character.toLowerCase(longForm.charAt(lIndex)) != currChar)) ||
-                   ((sIndex == 0) && (lIndex > 0) && (Character.isLetterOrDigit(longForm.charAt(lIndex - 1)))))
+                   ((sIndex == 0) && (lIndex > 0) && (Character.isLetterOrDigit(longForm.charAt(lIndex - 1)))
+                    && !unspaced(longForm.charAt(lIndex - 1)) && !unspaced(longForm.charAt(lIndex)))) // contract
                 lIndex--;
             if (lIndex < 0) return null;
+            first = lIndex; // contract
             lIndex--;
         }
+        if (first >= 0 && unspaced(longForm.charAt(first))) return longForm.substring(first); // contract
         lIndex = longForm.lastIndexOf(" ", lIndex) + 1;
         return longForm.substring(lIndex);
     }

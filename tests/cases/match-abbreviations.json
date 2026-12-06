@@ -1,248 +1,291 @@
 {
- "operation": "matchAbbreviations",
- "note": "Latin-script pairs: own examples in the manner of Schwartz and Hearst (2003), expected results from the transcription of their findBestLongForm and the checks of extractAbbrPair (ExtractAbbrev.java as in https://github.com/TeamCohen/MinorThird); 'HSF, heat shock transcription factor' is the paper's example. Han, kana and Hangul pairs follow the contract's extension (every such character starts a word) and were worked out by hand.",
  "cases": [
   {
-   "short": "HSF",
    "long": "heat shock transcription factor",
+   "long_form": "heat shock transcription factor",
    "match": true,
-   "long_form": "heat shock transcription factor"
-  },
-  {
    "short": "HSF",
+   "source": "reference"
+  },
+  {
    "long": "heat shock factor",
+   "long_form": "heat shock factor",
    "match": true,
-   "long_form": "heat shock factor"
+   "short": "HSF",
+   "source": "reference"
   },
   {
-   "short": "IBM",
    "long": "International Business Machines",
+   "long_form": "International Business Machines",
    "match": true,
-   "long_form": "International Business Machines"
-  },
-  {
-   "short": "AT&T",
-   "long": "American Telephone and Telegraph",
-   "match": true,
-   "long_form": "American Telephone and Telegraph"
-  },
-  {
-   "short": "NASA",
-   "long": "National Aeronautics and Space Administration",
-   "match": true,
-   "long_form": "National Aeronautics and Space Administration"
-  },
-  {
-   "short": "WHO",
-   "long": "World Health Organization",
-   "match": true,
-   "long_form": "World Health Organization"
-  },
-  {
-   "short": "UNESCO",
-   "long": "United Nations Educational, Scientific and Cultural Organization",
-   "match": true,
-   "long_form": "United Nations Educational, Scientific and Cultural Organization"
-  },
-  {
-   "short": "PKU",
-   "long": "Peking University",
-   "match": true,
-   "long_form": "Peking University"
-  },
-  {
-   "short": "Inc.",
-   "long": "Incorporated",
-   "match": true,
-   "long_form": "Incorporated"
-  },
-  {
-   "short": "Ltd",
-   "long": "Limited",
-   "match": true,
-   "long_form": "Limited"
-  },
-  {
-   "short": "Corp.",
-   "long": "Corporation",
-   "match": true,
-   "long_form": "Corporation"
-  },
-  {
-   "short": "ONU",
-   "long": "Organización de las Naciones Unidas",
-   "match": true,
-   "long_form": "Organización de las Naciones Unidas"
-  },
-  {
-   "short": "UE",
-   "long": "Unión Europea",
-   "match": true,
-   "long_form": "Unión Europea"
-  },
-  {
-   "short": "BBVA",
-   "long": "Banco Bilbao Vizcaya Argentaria",
-   "match": true,
-   "long_form": "Bilbao Vizcaya Argentaria"
-  },
-  {
-   "short": "GmbH",
-   "long": "Gesellschaft mit beschränkter Haftung",
-   "match": true,
-   "long_form": "Gesellschaft mit beschränkter Haftung"
-  },
-  {
-   "short": "S.A.",
-   "long": "Sociedad Anónima",
-   "match": true,
-   "long_form": "Sociedad Anónima"
-  },
-  {
-   "short": "5-HT",
-   "long": "5-hydroxytryptamine",
-   "match": true,
-   "long_form": "5-hydroxytryptamine"
-  },
-  {
-   "short": "ABC",
-   "long": "Beijing",
-   "match": false
-  },
-  {
-   "short": "MIT",
-   "long": "Harvard University",
-   "match": false
-  },
-  {
-   "short": "test",
-   "long": "a test case",
-   "match": false
-  },
-  {
-   "short": "a",
-   "long": "apple",
-   "match": false
-  },
-  {
-   "short": "123",
-   "long": "one two three",
-   "match": false
-  },
-  {
-   "short": "HS",
-   "long": "the anti-heat shock",
-   "match": true,
-   "long_form": "anti-heat shock"
-  },
-  {
    "short": "IBM",
+   "source": "reference"
+  },
+  {
+   "long": "American Telephone and Telegraph",
+   "long_form": "American Telephone and Telegraph",
+   "match": true,
+   "short": "AT&T",
+   "source": "reference"
+  },
+  {
+   "long": "National Aeronautics and Space Administration",
+   "long_form": "National Aeronautics and Space Administration",
+   "match": true,
+   "short": "NASA",
+   "source": "reference"
+  },
+  {
+   "long": "World Health Organization",
+   "long_form": "World Health Organization",
+   "match": true,
+   "short": "WHO",
+   "source": "reference"
+  },
+  {
+   "long": "United Nations Educational, Scientific and Cultural Organization",
+   "long_form": "United Nations Educational, Scientific and Cultural Organization",
+   "match": true,
+   "short": "UNESCO",
+   "source": "reference"
+  },
+  {
+   "long": "Peking University",
+   "long_form": "Peking University",
+   "match": true,
+   "short": "PKU",
+   "source": "reference"
+  },
+  {
+   "long": "Incorporated",
+   "long_form": "Incorporated",
+   "match": true,
+   "short": "Inc.",
+   "source": "reference"
+  },
+  {
+   "long": "Limited",
+   "long_form": "Limited",
+   "match": true,
+   "short": "Ltd",
+   "source": "reference"
+  },
+  {
+   "long": "Corporation",
+   "long_form": "Corporation",
+   "match": true,
+   "short": "Corp.",
+   "source": "reference"
+  },
+  {
+   "long": "Organización de las Naciones Unidas",
+   "long_form": "Organización de las Naciones Unidas",
+   "match": true,
+   "short": "ONU",
+   "source": "reference"
+  },
+  {
+   "long": "Unión Europea",
+   "long_form": "Unión Europea",
+   "match": true,
+   "short": "UE",
+   "source": "reference"
+  },
+  {
+   "long": "Banco Bilbao Vizcaya Argentaria",
+   "long_form": "Bilbao Vizcaya Argentaria",
+   "match": true,
+   "short": "BBVA",
+   "source": "reference"
+  },
+  {
+   "long": "Gesellschaft mit beschränkter Haftung",
+   "long_form": "Gesellschaft mit beschränkter Haftung",
+   "match": true,
+   "short": "GmbH",
+   "source": "reference"
+  },
+  {
+   "long": "Sociedad Anónima",
+   "long_form": "Sociedad Anónima",
+   "match": true,
+   "short": "S.A.",
+   "source": "reference"
+  },
+  {
+   "long": "5-hydroxytryptamine",
+   "long_form": "5-hydroxytryptamine",
+   "match": true,
+   "short": "5-HT",
+   "source": "reference"
+  },
+  {
+   "long": "Beijing",
+   "match": false,
+   "short": "ABC",
+   "source": "reference"
+  },
+  {
+   "long": "Harvard University",
+   "match": false,
+   "short": "MIT",
+   "source": "reference"
+  },
+  {
+   "long": "a test case",
+   "match": false,
+   "short": "test",
+   "source": "reference"
+  },
+  {
+   "long": "apple",
+   "match": false,
+   "short": "a",
+   "source": "reference"
+  },
+  {
+   "long": "one two three",
+   "match": false,
+   "short": "123",
+   "source": "reference"
+  },
+  {
+   "long": "the anti-heat shock",
+   "long_form": "anti-heat shock",
+   "match": true,
+   "short": "HS",
+   "source": "reference"
+  },
+  {
    "long": "International Business",
-   "match": false
+   "match": false,
+   "short": "IBM",
+   "source": "reference"
   },
   {
-   "short": "NY",
    "long": "the city of New York",
+   "long_form": "New York",
    "match": true,
-   "long_form": "New York"
+   "short": "NY",
+   "source": "reference"
   },
   {
-   "short": "UN",
    "long": "United Nations of the world and its many other peoples",
-   "match": false
+   "match": false,
+   "short": "UN",
+   "source": "reference"
   },
   {
-   "short": "ABCDEFGHIJK",
    "long": "a b c d e f g h i j k",
-   "match": false
+   "match": false,
+   "short": "ABCDEFGHIJK",
+   "source": "reference"
   },
   {
-   "short": "ca",
    "long": "cancer",
+   "long_form": "cancer",
    "match": true,
-   "long_form": "cancer"
+   "short": "ca",
+   "source": "reference"
   },
   {
-   "short": "USA",
    "long": "United States of America",
+   "long_form": "United States of America",
    "match": true,
-   "long_form": "United States of America"
+   "short": "USA",
+   "source": "reference"
   },
   {
-   "short": "Dr",
    "long": "Doctor",
+   "long_form": "Doctor",
    "match": true,
-   "long_form": "Doctor"
+   "short": "Dr",
+   "source": "reference"
   },
   {
-   "short": "St",
    "long": "Street",
+   "long_form": "Street",
    "match": true,
-   "long_form": "Street"
+   "short": "St",
+   "source": "reference"
   },
   {
-   "short": "Ave",
    "long": "Avenue",
+   "long_form": "Avenue",
    "match": true,
-   "long_form": "Avenue"
+   "short": "Ave",
+   "source": "reference"
   },
   {
-   "short": "北大",
    "long": "北京大学",
+   "long_form": "北京大学",
    "match": true,
-   "long_form": "北京大学"
+   "short": "北大",
+   "source": "reference"
   },
   {
-   "short": "中石化",
    "long": "中国石油化工集团有限公司",
+   "long_form": "中国石油化工集团有限公司",
    "match": true,
-   "long_form": "中国石油化工集团有限公司"
+   "short": "中石化",
+   "source": "reference"
   },
   {
-   "short": "清华",
    "long": "清华大学",
+   "long_form": "清华大学",
    "match": true,
-   "long_form": "清华大学"
+   "short": "清华",
+   "source": "reference"
   },
   {
-   "short": "港大",
    "long": "香港大学",
+   "long_form": "港大学",
    "match": true,
-   "long_form": "港大学"
+   "short": "港大",
+   "source": "reference"
   },
   {
-   "short": "北大",
    "long": "国立北京大学",
+   "long_form": "北京大学",
    "match": true,
-   "long_form": "北京大学"
-  },
-  {
-   "short": "서울대",
-   "long": "서울대학교",
-   "match": true,
-   "long_form": "서울대학교"
-  },
-  {
-   "short": "東大",
-   "long": "東京大学",
-   "match": true,
-   "long_form": "東京大学"
-  },
-  {
    "short": "北大",
-   "long": "南京大学",
-   "match": false
+   "source": "reference"
   },
   {
-   "short": "工行",
-   "long": "中国工商银行",
+   "long": "서울대학교",
+   "long_form": "서울대학교",
    "match": true,
-   "long_form": "工商银行"
+   "short": "서울대",
+   "source": "reference"
   },
   {
-   "short": "大学",
+   "long": "東京大学",
+   "long_form": "東京大学",
+   "match": true,
+   "short": "東大",
+   "source": "reference"
+  },
+  {
+   "long": "南京大学",
+   "match": false,
+   "short": "北大",
+   "source": "reference"
+  },
+  {
+   "long": "中国工商银行",
+   "long_form": "工商银行",
+   "match": true,
+   "short": "工行",
+   "source": "reference"
+  },
+  {
    "long": "北京大学",
-   "match": false
+   "match": false,
+   "short": "大学",
+   "source": "reference"
   }
- ]
+ ],
+ "echo": [],
+ "note": "Latin-script pairs: own examples in the manner of Schwartz and Hearst (2003), expected results from the transcription of their findBestLongForm and the checks of extractAbbrPair (ExtractAbbrev.java as in https://github.com/TeamCohen/MinorThird); 'HSF, heat shock transcription factor' is the paper's example. Han, kana and Hangul pairs: the same transcription with the contract's extension (every such character starts a word).",
+ "operation": "matchAbbreviations"
 }

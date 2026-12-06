@@ -1,6 +1,7 @@
-# Builds tests/cases/match-abbreviations.json; Latin-script pairs checked against SH.java, the transcription of Schwartz and Hearst (2003).
+# Writes match-abbreviations.json here with SH.java, the transcription of Schwartz and Hearst (2003) with the
+# contract's extension, as the reference: python3 -I abbreviations.py (Java 25 on the path).
 import json, os, subprocess, sys
-java, out = sys.argv[1], sys.argv[2]
+here = os.path.dirname(os.path.abspath(__file__))
 latin = [
     ('HSF', 'heat shock transcription factor'), ('HSF', 'heat shock factor'), ('IBM', 'International Business Machines'),
     ('AT&T', 'American Telephone and Telegraph'), ('NASA', 'National Aeronautics and Space Administration'),
@@ -13,24 +14,20 @@ latin = [
     ('UN', 'United Nations of the world and its many other peoples'), ('ABCDEFGHIJK', 'a b c d e f g h i j k'),
     ('ca', 'cancer'), ('USA', 'United States of America'), ('Dr', 'Doctor'), ('St', 'Street'), ('Ave', 'Avenue'),
 ]
-res = subprocess.run(['java', java], input=''.join(f'{s}\t{l}\n' for s, l in latin), capture_output=True, text=True, check=True).stdout.split('\n')
-cases = []
-for (s, l), r in zip(latin, res):
-    c = {'short': s, 'long': l, 'match': r != ''}
-    if r: c['long_form'] = r
-    cases.append(c)
 unspaced = [
-    ('北大', '北京大学', '北京大学'), ('中石化', '中国石油化工集团有限公司', '中国石油化工集团有限公司'), ('清华', '清华大学', '清华大学'),
-    ('港大', '香港大学', '港大学'), ('北大', '国立北京大学', '北京大学'), ('서울대', '서울대학교', '서울대학교'),
-    ('東大', '東京大学', '東京大学'), ('北大', '南京大学', None), ('工行', '中国工商银行', '工商银行'), ('大学', '北京大学', None),
+    ('北大', '北京大学'), ('中石化', '中国石油化工集团有限公司'), ('清华', '清华大学'), ('港大', '香港大学'), ('北大', '国立北京大学'),
+    ('서울대', '서울대학교'), ('東大', '東京大学'), ('北大', '南京大学'), ('工行', '中国工商银行'), ('大学', '北京大学'),
 ]
-for s, l, r in unspaced:
-    c = {'short': s, 'long': l, 'match': r is not None}
+pairs = latin + unspaced
+res = subprocess.run(['java', os.path.join(here, 'SH.java')], input=''.join(f'{s}\t{l}\n' for s, l in pairs), capture_output=True, text=True, check=True).stdout.split('\n')
+cases = []
+for (s, l), r in zip(pairs, res):
+    c = {'short': s, 'long': l, 'match': r != ''}
     if r: c['long_form'] = r
     cases.append(c)
 note = ("Latin-script pairs: own examples in the manner of Schwartz and Hearst (2003), expected results from the "
         "transcription of their findBestLongForm and the checks of extractAbbrPair (ExtractAbbrev.java as in "
         "https://github.com/TeamCohen/MinorThird); 'HSF, heat shock transcription factor' is the paper's example. "
-        "Han, kana and Hangul pairs follow the contract's extension (every such character starts a word) and were "
-        "worked out by hand.")
-json.dump({'operation': 'matchAbbreviations', 'note': note, 'cases': cases}, open(os.path.join(out, 'match-abbreviations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        "Han, kana and Hangul pairs: the same transcription with the contract's extension (every such character starts "
+        "a word).")
+json.dump({'operation': 'matchAbbreviations', 'note': note, 'cases': cases}, open(os.path.join(here, 'match-abbreviations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

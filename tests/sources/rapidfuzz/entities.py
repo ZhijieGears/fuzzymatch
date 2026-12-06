@@ -1,4 +1,5 @@
-# Builds tests/cases/compare-entities.json: cores and forms reviewed by hand, similarity from RapidFuzz 3.14.7.
+# Writes compare-entities.json here: cores and forms reviewed by hand in entities-reviewed.json, similarity from
+# RapidFuzz 3.14.7: uv run --no-project --with rapidfuzz==3.14.7 python -I entities.py.
 import json, os, sys, unicodedata
 from rapidfuzz import fuzz_py
 from rapidfuzz.distance import JaroWinkler
@@ -38,7 +39,8 @@ def name_similarity(a, b):
             n += 1
     return total / n
 
-reviewed, out = sys.argv[1], sys.argv[2]
+here = os.path.dirname(os.path.abspath(__file__))
+reviewed = os.path.join(here, 'entities-reviewed.json')
 cases = []
 for m in json.load(open(reviewed, encoding='utf-8')):
     a, b = m['a']['core'], m['b']['core']
@@ -54,9 +56,9 @@ for m in json.load(open(reviewed, encoding='utf-8')):
             c[k] = m[k]
     cases.append(c)
 note = ("Pairs: own, in English, German, French, Spanish, Chinese, Japanese and Korean. Cores and forms worked out by "
-        "hand from the contract's rules and the data packages entityforms-country-<CC> (GLEIF ELF code list v1.6; for CN "
+        "hand from the contract's rules and the data packages legalforms (GLEIF ELF code list v1.6, https://www.gleif.org/en/about-lei/code-lists/iso-20275-entity-legal-forms-code-list; for CN "
         "also the 2023 classification of entity types, Company Law article 7 and the partnership registration rules) "
-        "and entityforms-lang-<language> (libpostal v1.1.4 dictionaries); without country or languages, all of them. Similarity: RapidFuzz 3.14.7 fuzz_py.token_sort_ratio / 100 of the cores (company, address); "
+        "and libpostal (libpostal v1.1.4 dictionaries, https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries); without country or languages, all of them. Similarity: RapidFuzz 3.14.7 fuzz_py.token_sort_ratio / 100 of the cores (company, address); "
         "for person the pairing of words in the contract, with RapidFuzz's JaroWinkler (prefix weight 0.1).")
-json.dump({'operation': 'compareEntities', 'note': note, 'cases': cases}, open(os.path.join(out, 'compare-entities.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'operation': 'compareEntities', 'note': note, 'cases': cases}, open(os.path.join(here, 'compare-entities.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(cases))

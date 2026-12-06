@@ -1,0 +1,1200 @@
+{
+ "operation": "compareEntities",
+ "note": "Pairs: own, in English, German, French, Spanish, Chinese, Japanese and Korean. Cores and forms worked out by hand from the contract's rules and the data packages legalforms (GLEIF ELF code list v1.6, https://www.gleif.org/en/about-lei/code-lists/iso-20275-entity-legal-forms-code-list; for CN also the 2023 classification of entity types, Company Law article 7 and the partnership registration rules) and libpostal (libpostal v1.1.4 dictionaries, https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries); without country or languages, all of them. Similarity: RapidFuzz 3.14.7 fuzz_py.token_sort_ratio / 100 of the cores (company, address); for person the pairing of words in the contract, with RapidFuzz's JaroWinkler (prefix weight 0.1).",
+ "cases": [
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Siemens Aktiengesellschaft",
+   "b_text": "SIEMENS AG",
+   "similarity": 1.0,
+   "a": {
+    "core": "siemens",
+    "forms": [
+     "aktiengesellschaft"
+    ]
+   },
+   "b": {
+    "core": "siemens",
+    "forms": [
+     "ag"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Acme Corp.",
+   "b_text": "ACME Corporation",
+   "similarity": 1.0,
+   "a": {
+    "core": "acme",
+    "forms": [
+     "corp"
+    ]
+   },
+   "b": {
+    "core": "acme",
+    "forms": [
+     "corporation"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Acme, Inc.",
+   "b_text": "Acme Incorporated",
+   "similarity": 1.0,
+   "a": {
+    "core": "acme",
+    "forms": [
+     "inc"
+    ]
+   },
+   "b": {
+    "core": "acme",
+    "forms": [
+     "incorporated"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Bank of America Corporation",
+   "b_text": "Bank of America Corp",
+   "similarity": 1.0,
+   "a": {
+    "core": "of america",
+    "forms": [
+     "bank",
+     "corporation"
+    ]
+   },
+   "b": {
+    "core": "of america",
+    "forms": [
+     "bank",
+     "corp"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Foo GmbH",
+   "b_text": "Foo Gesellschaft mit beschränkter Haftung",
+   "similarity": 1.0,
+   "a": {
+    "core": "foo",
+    "forms": [
+     "gmbh"
+    ]
+   },
+   "b": {
+    "core": "foo",
+    "forms": [
+     "gesellschaft mit beschränkter haftung"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Foo GmbH",
+   "b_text": "Foo Ltd.",
+   "similarity": 1.0,
+   "a": {
+    "core": "foo",
+    "forms": [
+     "gmbh"
+    ]
+   },
+   "b": {
+    "core": "foo",
+    "forms": [
+     "ltd"
+    ]
+   },
+   "forms_match": false
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "トヨタ自動車株式会社",
+   "b_text": "株式会社トヨタ自動車",
+   "similarity": 1.0,
+   "a": {
+    "core": "トヨタ自動車",
+    "forms": [
+     "株式会社"
+    ]
+   },
+   "b": {
+    "core": "トヨタ自動車",
+    "forms": [
+     "株式会社"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "北京字节跳动科技有限公司",
+   "b_text": "北京字节跳动科技有限责任公司",
+   "similarity": 1.0,
+   "a": {
+    "core": "北京字节跳动科技",
+    "forms": [
+     "有限公司"
+    ]
+   },
+   "b": {
+    "core": "北京字节跳动科技",
+    "forms": [
+     "有限责任公司"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "The Coca-Cola Company",
+   "b_text": "Coca Cola Co",
+   "similarity": 0.818182,
+   "a": {
+    "core": "the coca cola",
+    "forms": [
+     "company"
+    ]
+   },
+   "b": {
+    "core": "coca cola",
+    "forms": [
+     "co"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Banco Bilbao Vizcaya Argentaria, S.A.",
+   "b_text": "BBVA SA",
+   "similarity": 0.228571,
+   "a": {
+    "core": "banco bilbao vizcaya argentaria",
+    "forms": [
+     "s a"
+    ]
+   },
+   "b": {
+    "core": "bbva",
+    "forms": [
+     "sa"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "주식회사 삼성전자",
+   "b_text": "삼성전자 주식회사",
+   "similarity": 1.0,
+   "a": {
+    "core": "삼성전자",
+    "forms": [
+     "주식회사"
+    ]
+   },
+   "b": {
+    "core": "삼성전자",
+    "forms": [
+     "주식회사"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Nestlé S.A.",
+   "b_text": "Nestle SA",
+   "similarity": 0.833333,
+   "a": {
+    "core": "nestlé",
+    "forms": [
+     "s a"
+    ]
+   },
+   "b": {
+    "core": "nestle",
+    "forms": [
+     "sa"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Foo Co., Ltd.",
+   "b_text": "Foo Company Limited",
+   "similarity": 1.0,
+   "a": {
+    "core": "foo",
+    "forms": [
+     "co",
+     "ltd"
+    ]
+   },
+   "b": {
+    "core": "foo",
+    "forms": [
+     "company",
+     "limited"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "ABC Pte. Ltd.",
+   "b_text": "ABC Private Limited",
+   "similarity": 1.0,
+   "a": {
+    "core": "abc",
+    "forms": [
+     "pte ltd"
+    ]
+   },
+   "b": {
+    "core": "abc",
+    "forms": [
+     "private limited"
+    ]
+   },
+   "forms_match": false
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "XYZ LLC",
+   "b_text": "XYZ L.L.C.",
+   "similarity": 1.0,
+   "a": {
+    "core": "xyz",
+    "forms": [
+     "llc"
+    ]
+   },
+   "b": {
+    "core": "xyz",
+    "forms": [
+     "l l c"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Inc.",
+   "b_text": "Inc",
+   "similarity": 1.0,
+   "a": {
+    "core": "inc",
+    "forms": []
+   },
+   "b": {
+    "core": "inc",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "",
+   "b_text": "",
+   "similarity": 1.0,
+   "a": {
+    "core": "",
+    "forms": []
+   },
+   "b": {
+    "core": "",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Müller GmbH & Co. KG",
+   "b_text": "Mueller GmbH & Co KG",
+   "similarity": 0.769231,
+   "a": {
+    "core": "müller",
+    "forms": [
+     "gmbh & co kg"
+    ]
+   },
+   "b": {
+    "core": "mueller",
+    "forms": [
+     "gmbh & co kg"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Apple Inc.",
+   "b_text": "Microsoft Corporation",
+   "similarity": 0.0,
+   "a": {
+    "core": "apple",
+    "forms": [
+     "inc"
+    ]
+   },
+   "b": {
+    "core": "microsoft",
+    "forms": [
+     "corporation"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Tencent Holdings Limited",
+   "b_text": "騰訊控股有限公司",
+   "similarity": 0.0,
+   "a": {
+    "core": "tencent holdings",
+    "forms": [
+     "limited"
+    ]
+   },
+   "b": {
+    "core": "騰訊控股",
+    "forms": [
+     "有限公司"
+    ]
+   },
+   "forms_match": false
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Dr. John A. Smith Jr.",
+   "b_text": "Smith, John, Jr.",
+   "similarity": 1.0,
+   "a": {
+    "core": "john a smith",
+    "forms": [
+     "dr",
+     "jr"
+    ]
+   },
+   "b": {
+    "core": "john smith",
+    "forms": [
+     "jr"
+    ]
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "J. Smith",
+   "b_text": "John Smith",
+   "similarity": 1.0,
+   "a": {
+    "core": "j smith",
+    "forms": []
+   },
+   "b": {
+    "core": "john smith",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Mr John Smith",
+   "b_text": "Jon Smyth",
+   "similarity": 0.913333,
+   "a": {
+    "core": "john smith",
+    "forms": [
+     "mr"
+    ]
+   },
+   "b": {
+    "core": "jon smyth",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Smith, John",
+   "b_text": "John Smith",
+   "similarity": 1.0,
+   "a": {
+    "core": "john smith",
+    "forms": []
+   },
+   "b": {
+    "core": "john smith",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Prof. Dr. Hans Müller",
+   "b_text": "Hans Mueller",
+   "similarity": 0.902143,
+   "a": {
+    "core": "hans müller",
+    "forms": [
+     "prof",
+     "dr"
+    ]
+   },
+   "b": {
+    "core": "hans mueller",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "张伟",
+   "b_text": "张 伟",
+   "similarity": 1.0,
+   "a": {
+    "core": "张伟",
+    "forms": []
+   },
+   "b": {
+    "core": "张伟",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "María José García López",
+   "b_text": "Garcia Lopez, Maria Jose",
+   "similarity": 0.900833,
+   "a": {
+    "core": "maría josé garcía lópez",
+    "forms": []
+   },
+   "b": {
+    "core": "maria jose garcia lopez",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Mrs. Jane Doe-Smith",
+   "b_text": "Jane Doe Smith",
+   "similarity": 1.0,
+   "a": {
+    "core": "jane doe smith",
+    "forms": [
+     "mrs"
+    ]
+   },
+   "b": {
+    "core": "jane doe smith",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Ms. Ana Maria Silva, PhD",
+   "b_text": "Silva, Ana Maria",
+   "similarity": 1.0,
+   "a": {
+    "core": "ana maria silva",
+    "forms": [
+     "ms",
+     "phd"
+    ]
+   },
+   "b": {
+    "core": "ana maria silva",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Wolfgang Amadeus Mozart",
+   "b_text": "W. A. Mozart",
+   "similarity": 1.0,
+   "a": {
+    "core": "wolfgang amadeus mozart",
+    "forms": []
+   },
+   "b": {
+    "core": "w a mozart",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "John Smith",
+   "b_text": "Jane Smith",
+   "similarity": 0.833333,
+   "a": {
+    "core": "john smith",
+    "forms": []
+   },
+   "b": {
+    "core": "jane smith",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "John Smith",
+   "b_text": "Smith John",
+   "similarity": 1.0,
+   "a": {
+    "core": "john smith",
+    "forms": []
+   },
+   "b": {
+    "core": "smith john",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "",
+   "b_text": "",
+   "similarity": 1.0,
+   "a": {
+    "core": "",
+    "forms": []
+   },
+   "b": {
+    "core": "",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "李小龙",
+   "b_text": "李 小 龍",
+   "similarity": 0.666667,
+   "a": {
+    "core": "李小龙",
+    "forms": []
+   },
+   "b": {
+    "core": "李小龍",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Sir Elton John",
+   "b_text": "Elton John",
+   "similarity": 1.0,
+   "a": {
+    "core": "elton john",
+    "forms": [
+     "sir"
+    ]
+   },
+   "b": {
+    "core": "elton john",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "123 Main Street",
+   "b_text": "123 Main St.",
+   "similarity": 1.0,
+   "a": {
+    "core": "123 main street",
+    "forms": []
+   },
+   "b": {
+    "core": "123 main street",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "123 North Main Street Apt 4",
+   "b_text": "123 N Main St Apartment 4",
+   "similarity": 1.0,
+   "a": {
+    "core": "123 north main street apartment 4",
+    "forms": []
+   },
+   "b": {
+    "core": "123 north main street apartment 4",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Hauptstraße 5",
+   "b_text": "Hauptstr. 5",
+   "similarity": 1.0,
+   "a": {
+    "core": "haupt strasse 5",
+    "forms": []
+   },
+   "b": {
+    "core": "haupt strasse 5",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "12 Elm Terrace",
+   "b_text": "12 Elm Ter",
+   "similarity": 1.0,
+   "a": {
+    "core": "12 elm terrace",
+    "forms": []
+   },
+   "b": {
+    "core": "12 elm terrace",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "12 Elm Trail",
+   "b_text": "12 Elm Tr",
+   "similarity": 1.0,
+   "a": {
+    "core": "12 elm trail",
+    "forms": []
+   },
+   "b": {
+    "core": "12 elm trail",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "12 Main Ave",
+   "b_text": "21 Main Avenue",
+   "similarity": 0.928571,
+   "a": {
+    "core": "12 main avenue",
+    "forms": []
+   },
+   "b": {
+    "core": "21 main avenue",
+    "forms": []
+   },
+   "numbers_match": false
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Avenida de la Constitución 5",
+   "b_text": "Av. de la Constitución 5",
+   "similarity": 1.0,
+   "a": {
+    "core": "avenida de la constitución 5",
+    "forms": []
+   },
+   "b": {
+    "core": "avenida de la constitución 5",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "北京市海淀区中关村大街1号",
+   "b_text": "北京市海淀区中关村大街1号",
+   "similarity": 1.0,
+   "a": {
+    "core": "北京市海淀区中关村大街 1 号",
+    "forms": []
+   },
+   "b": {
+    "core": "北京市海淀区中关村大街 1 号",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Rue de Rivoli 10",
+   "b_text": "10 r. de Rivoli",
+   "similarity": 1.0,
+   "a": {
+    "core": "rue de rivoli 10",
+    "forms": []
+   },
+   "b": {
+    "core": "10 rue de rivoli",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "1600 Pennsylvania Ave NW",
+   "b_text": "1600 Pennsylvania Avenue Northwest",
+   "similarity": 1.0,
+   "a": {
+    "core": "1600 pennsylvania avenue northwest",
+    "forms": []
+   },
+   "b": {
+    "core": "1600 pennsylvania avenue northwest",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Calle Mayor 3",
+   "b_text": "C/ Mayor 3",
+   "similarity": 1.0,
+   "a": {
+    "core": "calle mayor 3",
+    "forms": []
+   },
+   "b": {
+    "core": "calle mayor 3",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Bahnhofstr. 1",
+   "b_text": "Bahnhofstrasse 1",
+   "similarity": 1.0,
+   "a": {
+    "core": "bahnhof strasse 1",
+    "forms": []
+   },
+   "b": {
+    "core": "bahnhof strasse 1",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Suite 200, 55 Water St",
+   "b_text": "55 Water Street Ste 200",
+   "similarity": 1.0,
+   "a": {
+    "core": "suite 200 55 water street",
+    "forms": []
+   },
+   "b": {
+    "core": "55 water street suite 200",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "PO Box 123",
+   "b_text": "P.O. Box 123",
+   "similarity": 1.0,
+   "a": {
+    "core": "post office box 123",
+    "forms": []
+   },
+   "b": {
+    "core": "post office box 123",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "",
+   "b_text": "",
+   "similarity": 1.0,
+   "a": {
+    "core": "",
+    "forms": []
+   },
+   "b": {
+    "core": "",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Saint Paul St",
+   "b_text": "St Paul Street",
+   "similarity": 0.903226,
+   "a": {
+    "core": "saint paul street",
+    "forms": []
+   },
+   "b": {
+    "core": "st paul street",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "5 Oak Rd",
+   "b_text": "5 Oak Road Unit 2",
+   "similarity": 0.740741,
+   "a": {
+    "core": "5 oak road",
+    "forms": []
+   },
+   "b": {
+    "core": "5 oak road unit 2",
+    "forms": []
+   },
+   "numbers_match": false
+  },
+  {
+   "params": {
+    "country": "CN",
+    "kind": "company"
+   },
+   "a_text": "北京字节跳动科技有限公司",
+   "b_text": "北京字节跳动科技有限责任公司",
+   "similarity": 1.0,
+   "a": {
+    "core": "北京字节跳动科技",
+    "forms": [
+     "有限公司"
+    ]
+   },
+   "b": {
+    "core": "北京字节跳动科技",
+    "forms": [
+     "有限责任公司"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "country": "CN",
+    "kind": "company"
+   },
+   "a_text": "中国石油化工股份有限公司",
+   "b_text": "中国石油化工股份公司",
+   "similarity": 1.0,
+   "a": {
+    "core": "中国石油化工",
+    "forms": [
+     "股份有限公司"
+    ]
+   },
+   "b": {
+    "core": "中国石油化工",
+    "forms": [
+     "股份公司"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "country": "CN",
+    "kind": "company"
+   },
+   "a_text": "深圳市某某投资合伙企业（有限合伙）",
+   "b_text": "深圳市某某投资合伙企业",
+   "similarity": 1.0,
+   "a": {
+    "core": "深圳市某某投资",
+    "forms": [
+     "合伙企业",
+     "有限合伙"
+    ]
+   },
+   "b": {
+    "core": "深圳市某某投资",
+    "forms": [
+     "合伙企业"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "country": "DE",
+    "kind": "company"
+   },
+   "a_text": "Siemens AG",
+   "b_text": "Siemens Aktiengesellschaft",
+   "similarity": 1.0,
+   "a": {
+    "core": "siemens",
+    "forms": [
+     "ag"
+    ]
+   },
+   "b": {
+    "core": "siemens",
+    "forms": [
+     "aktiengesellschaft"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "country": "DE",
+    "kind": "company"
+   },
+   "a_text": "Foo GmbH",
+   "b_text": "Foo Ltd.",
+   "similarity": 0.6,
+   "a": {
+    "core": "foo",
+    "forms": [
+     "gmbh"
+    ]
+   },
+   "b": {
+    "core": "foo ltd",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "country": "US",
+    "kind": "company"
+   },
+   "a_text": "Acme Inc.",
+   "b_text": "Acme Incorporated",
+   "similarity": 1.0,
+   "a": {
+    "core": "acme",
+    "forms": [
+     "inc"
+    ]
+   },
+   "b": {
+    "core": "acme",
+    "forms": [
+     "incorporated"
+    ]
+   },
+   "forms_match": true
+  },
+  {
+   "params": {
+    "kind": "address",
+    "languages": [
+     "en"
+    ]
+   },
+   "a_text": "123 Main St",
+   "b_text": "123 Main Street",
+   "similarity": 1.0,
+   "a": {
+    "core": "123 main street",
+    "forms": []
+   },
+   "b": {
+    "core": "123 main street",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address",
+    "languages": [
+     "en"
+    ]
+   },
+   "a_text": "Saint Paul St",
+   "b_text": "St Paul Street",
+   "similarity": 0.8,
+   "a": {
+    "core": "saint paul street",
+    "forms": []
+   },
+   "b": {
+    "core": "street paul street",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "address",
+    "languages": [
+     "de"
+    ]
+   },
+   "a_text": "Hauptstr. 5",
+   "b_text": "Hauptstraße 5",
+   "similarity": 1.0,
+   "a": {
+    "core": "haupt strasse 5",
+    "forms": []
+   },
+   "b": {
+    "core": "haupt strasse 5",
+    "forms": []
+   },
+   "numbers_match": true
+  },
+  {
+   "params": {
+    "kind": "person",
+    "languages": [
+     "de"
+    ]
+   },
+   "a_text": "Prof. Dr. Hans Müller",
+   "b_text": "Hans Müller",
+   "similarity": 1.0,
+   "a": {
+    "core": "hans müller",
+    "forms": [
+     "prof",
+     "dr"
+    ]
+   },
+   "b": {
+    "core": "hans müller",
+    "forms": []
+   }
+  },
+  {
+   "params": {
+    "kind": "person",
+    "languages": [
+     "en"
+    ]
+   },
+   "a_text": "Dr. Jane Roe, PhD",
+   "b_text": "Jane Roe",
+   "similarity": 1.0,
+   "a": {
+    "core": "jane roe",
+    "forms": [
+     "dr",
+     "phd"
+    ]
+   },
+   "b": {
+    "core": "jane roe",
+    "forms": []
+   }
+  }
+ ]
+}

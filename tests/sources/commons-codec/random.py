@@ -1,6 +1,9 @@
-# Random names for every algorithm, encoded by Apache Commons Codec 1.23.0; one JSON object a line.
-import json, random, subprocess, sys, unicodedata
-java, jar, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+# Writes random-names.json here: random names for every algorithm, encoded by Apache Commons Codec 1.23.0, for the
+# differential test (sources_test.go): python3 -I random.py <commons-codec-1.23.0.jar> 200.
+import json, os, random, subprocess, sys, unicodedata
+here = os.path.dirname(os.path.abspath(__file__))
+java, jar, n = os.path.join(here, 'Ref.java'), sys.argv[1], int(sys.argv[2])
+vectors = []
 FOLDS = {'Æ': 'AE', 'Œ': 'OE', 'Ø': 'O', 'Ł': 'L', 'Đ': 'D', 'Þ': 'TH'}
 def latin_words(s, keep=''):
     res, space = '', False
@@ -34,4 +37,6 @@ for (a, v, inp), r in zip(rows, res):
         for c in r.split('\t'):
             c = c.replace(' ', '') if a == 'double_metaphone' else c
             if c and c not in codes: codes.append(c)
-    print(json.dumps({'algorithm': a, 'value': v, 'codes': codes}, ensure_ascii=False))
+    vectors.append({'algorithm': a, 'value': v, 'codes': codes})
+note = f'Apache Commons Codec 1.23.0: {n} random names an algorithm, prepared as in encode-phonetic.json.'
+json.dump({'note': note, 'vectors': vectors}, open(os.path.join(here, 'random-names.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

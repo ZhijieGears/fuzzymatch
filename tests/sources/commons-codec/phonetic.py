@@ -1,7 +1,12 @@
-# Builds tests/cases/encode-phonetic.json with Apache Commons Codec 1.23.0 as the reference.
+# Writes encode-phonetic.json here with Apache Commons Codec 1.23.0 as the reference: python3 -I phonetic.py <dir>
+# <commons-codec-1.23.0.jar>, where <dir>/codectest holds src/test/java/org/apache/commons/codec/language/ of
+# https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0 and <dir>/jellyfish the testdata CSVs of
+# https://github.com/jamesturk/jellyfish/tree/v1.3.0/testdata.
 import csv, json, os, re, subprocess, sys, unicodedata, random
 
-src, java, jar, out = sys.argv[1:5]
+src, jar = sys.argv[1:3]
+here = os.path.dirname(os.path.abspath(__file__))
+java = os.path.join(here, 'Ref.java')
 FOLDS = {'Æ': 'AE', 'Œ': 'OE', 'Ø': 'O', 'Ł': 'L', 'Đ': 'D', 'Þ': 'TH'}
 
 def latin_words(s, keep=''):
@@ -70,5 +75,5 @@ note = ("Expected codes from Apache Commons Codec 1.23.0 (org.apache.commons.cod
         "https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0), at most 80 per algorithm, the inputs of "
         "jellyfish v1.3.0's soundex, metaphone, nysiis and match_rating_codex testdata, and own names with diacritics, "
         "in other scripts and without letters.")
-json.dump({'operation': 'encodePhonetic', 'note': note, 'cases': cases}, open(os.path.join(out, 'encode-phonetic.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'operation': 'encodePhonetic', 'note': note, 'cases': cases}, open(os.path.join(here, 'encode-phonetic.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(cases), {a: len(v) for a, v in values.items()})

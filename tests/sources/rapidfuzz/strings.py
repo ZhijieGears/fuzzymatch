@@ -1,10 +1,13 @@
-# Builds tests/cases/compare-strings.json and match-strings.json from RapidFuzz 3.14.7 as the reference.
+# Writes compare-strings.json and match-strings.json here with RapidFuzz 3.14.7 (and regex 2026.12.2) as the reference:
+# uv run --no-project --with rapidfuzz==3.14.7 --with regex==2026.12.2 python -I strings.py <dir>, where <dir>/jellyfish
+# holds the testdata CSVs of https://github.com/jamesturk/jellyfish/tree/v1.3.0/testdata.
 import csv, json, sys, os
 import regex
 from rapidfuzz import fuzz, fuzz_py, process, utils
 from rapidfuzz.distance import Levenshtein, DamerauLevenshtein, OSA, Hamming, LCSseq, Indel, Jaro, JaroWinkler
 
-src, out = sys.argv[1], sys.argv[2]
+src = sys.argv[1]
+here = os.path.dirname(os.path.abspath(__file__))
 pairs = []
 def add(a, b):
     if (a, b) not in pairs: pairs.append((a, b))
@@ -85,7 +88,7 @@ note = ("Expected values from RapidFuzz 3.14.7 (rapidfuzz.distance, and the pure
         "extended grapheme clusters that the regex module's \\X gives. preprocess default: RapidFuzz's "
         "utils.default_process. fuzz_py rather than the C++ fuzz: the C++ scorers do not split tokens at U+0085 and U+00A0 "
         "(jellyfish's 'Hello,Â\\u00a0world!'), and for needles over 64 symbols try only some alignments of partial_ratio.")
-json.dump({'operation': 'compareStrings', 'note': note, 'cases': cases}, open(os.path.join(out, 'compare-strings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'operation': 'compareStrings', 'note': note, 'cases': cases}, open(os.path.join(here, 'compare-strings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 choices = ['New York Mets', 'New York Yankees', 'Atlanta Braves', 'New York Giants', 'Dallas Cowboys', 'new york mets',
            'Mets', '北京大学', '北京大學', '北京理工大学', '清华大学']
@@ -128,5 +131,5 @@ for c in mcases:
 mnote = ("Expected values from RapidFuzz 3.14.7: each choice scored as in compare-strings.json, those at or above cutoff "
          "sorted by similarity, then by position; where no similarities tie the order is the one of "
          "rapidfuzz.process.extract. Queries and choices are own examples; four cases score 1000 choices built from fixed word lists.")
-json.dump({'operation': 'matchStrings', 'note': mnote, 'cases': mcases}, open(os.path.join(out, 'match-strings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'operation': 'matchStrings', 'note': mnote, 'cases': mcases}, open(os.path.join(here, 'match-strings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(cases), len(mcases))

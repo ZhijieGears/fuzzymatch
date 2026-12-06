@@ -1,9 +1,11 @@
-# Builds tests/cases/dedup-records.json with RapidFuzz 3.14.7 and Apache Commons Codec 1.23.0 (Ref.java) for soundex keys.
+# Writes dedup-records.json here with RapidFuzz 3.14.7 and Apache Commons Codec 1.23.0 (../commons-codec/Ref.java) for
+# soundex keys: uv run --no-project --with rapidfuzz==3.14.7 python -I dedup.py <commons-codec-1.23.0.jar>.
 import json, os, re, subprocess, sys, unicodedata
 from rapidfuzz import fuzz_py, utils
 from rapidfuzz.distance import JaroWinkler, Levenshtein
 
-java, jar, out = sys.argv[1], sys.argv[2], sys.argv[3]
+here = os.path.dirname(os.path.abspath(__file__))
+java, jar = os.path.join(here, '..', 'commons-codec', 'Ref.java'), sys.argv[1]
 records = [
     {"name": "John Smith", "city": "New York", "born": "1980-05-01"},
     {"name": "Jon Smith", "city": "New York", "born": "1980-05-01"},
@@ -95,5 +97,5 @@ cases = [dict(request=q, **dedup(q)) for q in requests]
 note = ("Own records and requests. Expected pairs from RapidFuzz 3.14.7 (JaroWinkler with prefix weight 0.1, "
         "Levenshtein.normalized_similarity, the pure-Python fuzz_py scorers divided by 100, utils.default_process) "
         "weighted as the contract says, rounded to 6 places; soundex blocking keys from Apache Commons Codec 1.23.0.")
-json.dump({'operation': 'dedupRecords', 'note': note, 'cases': cases}, open(os.path.join(out, 'dedup-records.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'operation': 'dedupRecords', 'note': note, 'cases': cases}, open(os.path.join(here, 'dedup-records.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c in cases: print(len(c['pairs']), c['clusters'])
