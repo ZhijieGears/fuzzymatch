@@ -1,5 +1,10 @@
 {
- "reference": "RapidFuzz 3.14.7 (CPython 3.14.4): rapidfuzz.distance, and the pure-Python rapidfuzz.fuzz_py scorers divided by 100; similarities rounded to 6 places by Python round; each choice scored as in rapidfuzz-compare-strings.json, those at or above cutoff ordered by similarity, then by position, the first limit; where no similarities tie that is the order of rapidfuzz.process.extract (checked when exported)",
+ "reference": {
+  "name": "RapidFuzz",
+  "version": "3.14.7",
+  "runtime": "CPython 3.14.4",
+  "settings": "rapidfuzz.distance, and the pure-Python rapidfuzz.fuzz_py scorers divided by 100; similarities rounded to 6 places by Python round; each choice scored as in rapidfuzz-compare-strings.json, those at or above cutoff ordered by similarity, then by position, the first limit; where no similarities tie that is the order of rapidfuzz.process.extract (checked when exported)"
+ },
  "cases": "match-strings.json",
  "not_expressed": {},
  "entries": [

@@ -1,5 +1,10 @@
 {
- "reference": "Apache Commons Codec 1.23.0 (OpenJDK 25.0.4.1+1-1-26.04.4-Ubuntu): org.apache.commons.codec.language with default settings, asked for the value as the contract prepares it (upper case, diacritics removed, other letters dropped; daitch_mokotoff reads the value itself); a double_metaphone answer is the primary and the alternate code, a daitch_mokotoff one its codes split at |, each code once",
+ "reference": {
+  "name": "Apache Commons Codec",
+  "version": "1.23.0",
+  "runtime": "OpenJDK 25.0.4.1+1-1-26.04.4-Ubuntu",
+  "settings": "org.apache.commons.codec.language with default settings, asked for the value as the contract prepares it (upper case, diacritics removed, other letters dropped; daitch_mokotoff reads the value itself); a double_metaphone answer is the primary and the alternate code, a daitch_mokotoff one its codes split at |, each code once"
+ },
  "cases": "encode-phonetic.json",
  "not_expressed": {},
  "entries": [

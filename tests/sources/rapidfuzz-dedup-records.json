@@ -1,5 +1,10 @@
 {
- "reference": "RapidFuzz 3.14.7 (CPython 3.14.4): rapidfuzz.distance, and the pure-Python rapidfuzz.fuzz_py scorers divided by 100; similarities rounded to 6 places by Python round; JaroWinkler with prefix weight 0.1 (jaro: 0), Levenshtein.normalized_similarity, utils.default_process, weighted as the contract says; soundex blocking keys from Apache Commons Codec 1.23.0 (OpenJDK 25.0.4.1+1-1-26.04.4-Ubuntu) on the name upper-cased, without diacritics and other letters; pairs and clusters as the contract builds them",
+ "reference": {
+  "name": "RapidFuzz",
+  "version": "3.14.7",
+  "runtime": "CPython 3.14.4",
+  "settings": "rapidfuzz.distance, and the pure-Python rapidfuzz.fuzz_py scorers divided by 100; similarities rounded to 6 places by Python round; JaroWinkler with prefix weight 0.1 (jaro: 0), Levenshtein.normalized_similarity, utils.default_process, weighted as the contract says; soundex blocking keys from Apache Commons Codec 1.23.0 (OpenJDK 25.0.4.1+1-1-26.04.4-Ubuntu) on the name upper-cased, without diacritics and other letters; pairs and clusters as the contract builds them"
+ },
  "cases": "dedup-records.json",
  "not_expressed": {},
  "entries": [

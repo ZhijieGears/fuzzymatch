@@ -1,5 +1,10 @@
 {
- "reference": "SH.java (OpenJDK 25.0.4.1+1-1-26.04.4-Ubuntu): findBestLongForm and the checks of extractAbbrPair and isValidShortForm transcribed from Schwartz and Hearst's ExtractAbbrev.java (as in https://github.com/TeamCohen/MinorThird), with the contract's extension that every Han character, kana and Hangul syllable starts a word",
+ "reference": {
+  "name": "ExtractAbbrev.java",
+  "version": "20120806",
+  "runtime": "OpenJDK 25.0.4.1+1-1-26.04.4-Ubuntu",
+  "settings": "SH.java: findBestLongForm and the checks of extractAbbrPair and isValidShortForm transcribed from Schwartz and Hearst's ExtractAbbrev.java (as in https://github.com/TeamCohen/MinorThird), with the contract's extension that every Han character, kana and Hangul syllable starts a word"
+ },
  "cases": "match-abbreviations.json",
  "not_expressed": {},
  "entries": [

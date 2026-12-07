@@ -17,18 +17,25 @@ import (
 )
 
 // referenceFile holds the answers of another implementation, run in its own runtime (launchpad
-// docs/platform/gears.md section 2.4, differential checks kept as tests). Reference names it with its exact version
-// and runtime; the fields asked are the case fields (dotted paths) the reference was given besides the input, which
-// must still be the case's. With Cases, every case of that file has one entry and the entry's result must be the case's
+// docs/platform/gears.md section 2.4, differential checks kept as tests). Reference names it as candidates.yaml does,
+// with its exact version and runtime and how it was called; the fields asked are the case fields (dotted paths) the
+// reference was given besides the input, which must still be the case's. With Cases, every case of that file has one entry and the entry's result must be the case's
 // expected values; without it, the entries are inputs of Operation and the result must be the Gear's own answer.
 // NotExpressed are the answer fields the reference does not give; an entry's Differs are the fields where it answers
 // otherwise, and Skip says why an entry is not compared. Each reason is written next to the field.
 type referenceFile struct {
-	Reference    string            `json:"reference"`
+	Reference    referenceHeader   `json:"reference"`
 	Cases        string            `json:"cases"`
 	Operation    string            `json:"operation"`
 	NotExpressed map[string]string `json:"not_expressed"`
 	Entries      []map[string]any  `json:"entries"`
+}
+
+type referenceHeader struct {
+	Name     string `json:"name"`
+	Version  string `json:"version"`
+	Runtime  string `json:"runtime"`
+	Settings string `json:"settings"`
 }
 
 var entryFields = []string{"result", "differs", "skip", "asked"}
@@ -107,7 +114,7 @@ func ownProblems(s *httptest.Server, paths map[string]string, lim map[string]int
 // differs exactly where the entry says why.
 func referenceProblems(r referenceFile, op string, cases []map[string]any, echo []string) []string {
 	var out []string
-	if r.Reference == "" {
+	if r.Reference.Name == "" || r.Reference.Version == "" || r.Reference.Runtime == "" {
 		out = append(out, "no reference name, version and runtime")
 	}
 	for f, why := range r.NotExpressed {

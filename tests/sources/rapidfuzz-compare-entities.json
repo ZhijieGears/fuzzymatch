@@ -1,5 +1,10 @@
 {
- "reference": "RapidFuzz 3.14.7 (CPython 3.14.4): rapidfuzz.distance, and the pure-Python rapidfuzz.fuzz_py scorers divided by 100; similarities rounded to 6 places by Python round; asked for the similarity of the two cores of the case (asked): company and address fuzz_py.token_sort_ratio, person the pairing of words in the contract with JaroWinkler (prefix weight 0.1), words split as the contract splits Han, kana and Hangul",
+ "reference": {
+  "name": "RapidFuzz",
+  "version": "3.14.7",
+  "runtime": "CPython 3.14.4",
+  "settings": "rapidfuzz.distance, and the pure-Python rapidfuzz.fuzz_py scorers divided by 100; similarities rounded to 6 places by Python round; asked for the similarity of the two cores of the case (asked): company and address fuzz_py.token_sort_ratio, person the pairing of words in the contract with JaroWinkler (prefix weight 0.1), words split as the contract splits Han, kana and Hangul"
+ },
  "cases": "compare-entities.json",
  "not_expressed": {
   "a": "worked out by hand from the contract and the code lists, with the source the case names; RapidFuzz is asked only for the similarity of the cores",
