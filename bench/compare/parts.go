@@ -28,7 +28,6 @@ type Candidate struct {
 	Footprint string
 	Prepare   func(c map[string]any) any
 	Run       func(in any) any
-	Same      bool
 }
 
 func (c Candidate) Input(k map[string]any) any {
@@ -65,14 +64,15 @@ func footprint(c Candidate, program string) Candidate {
 	return c
 }
 
-// Parts lists, for the parts timed under the gate of launchpad docs/platform/gears.md section 2.3 (at least two
-// candidates pass fit: Levenshtein 距离, Damerau–Levenshtein 与 OSA 距离), only those candidates, each with its
-// footprint program; the other parts list every candidate without one, for their case counts.
+// Parts lists every candidate of each part for its case count. Only the candidates of the parts timed under the gate
+// of launchpad docs/platform/gears.md section 2.3 (at least two candidates pass fit: Levenshtein 距离,
+// Damerau–Levenshtein 与 OSA 距离) that pass fit have a footprint program, and only they are timed.
 var Parts = []Part{
 	{Name: "Levenshtein 距离", Input: pairInput, Candidates: []Candidate{
 		footprint(ownPair, "own-levenshtein"), pair("agnivade/levenshtein", "agnivade-levenshtein", agnivade.Run),
 		pair("hbollon/go-edlib", "edlib-levenshtein", edlib.Run),
 		{Name: "adrg/strutil", Footprint: "strutil-levenshtein", Prepare: strutil.Prepare, Run: strutil.Run},
+		pair("xrash/smetrics", "", smetrics.Run),
 	}},
 	{Name: "Damerau–Levenshtein 与 OSA 距离", Input: pairInput, Candidates: []Candidate{
 		footprint(ownPair, "own-transpositions"), pair("hbollon/go-edlib", "edlib-transpositions", edlib.Run),
@@ -127,10 +127,6 @@ func Find(names []string) ([]Part, error) {
 	return out, nil
 }
 
-func (p Part) OwnIndex() int {
-	return slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own })
-}
-
 func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	src, err := cases.Of(p.Name)
 	if err != nil {
@@ -139,15 +135,18 @@ func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	return src.Read(p.Name, root)
 }
 
-func (p Part) BenchCandidates(cs []map[string]any, echo []string) []bench.Candidate {
-	out := make([]bench.Candidate, len(p.Candidates))
+func (p Part) BenchCandidates(cs []map[string]any) []bench.Candidate {
+	var out []bench.Candidate
 	for i, c := range p.Candidates {
-		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
+		if c.Footprint == "" {
+			continue
+		}
+		b := bench.Candidate{Index: i, Calls: make([]func(), len(cs))}
 		for j, k := range cs {
 			in := c.Input(k)
-			out[i].Calls[j] = func() { c.Run(in) }
-			out[i].Pass[j] = p.Passes(c, in, k, echo)
+			b.Calls[j] = func() { c.Run(in) }
 		}
+		out = append(out, b)
 	}
 	return out
 }

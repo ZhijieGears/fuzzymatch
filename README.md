@@ -29,7 +29,7 @@
 - **`legalforms`**（CC0）：各国的组织形式，取自 GLEIF 发布的 ISO 20275 组织形式代码表 v1.6（本地名称、转写与缩写）。中国另加国家统计局与市场监管总局的《关于市场主体统计分类的划分规定》（2023）里的登记类型、《公司法》第七条的“有限公司”“股份公司”与《合伙企业登记管理办法》第七条的“普通合伙”“特殊普通合伙”“有限合伙”（法律、法规与规范性文件不受著作权保护，《著作权法》第五条）；每个名称构建时都核对在存档的原文里。代码表里有的词都算组织形式，Bank 在一些国家是组织形式，所以没给国家时 Bank of America 的核心部分是 of america（两边一样去掉，不影响比较）。libpostal 的 `company_types` 没有用：其中有 group、chartered 这类不是组织形式的词。
 - **`libpostal`**（MIT）：各语言的称谓、后缀、学位与地址用词，取自 libpostal v1.1.4 的词表（`personal_titles`、`personal_suffixes`、`academic_degrees`、`street_types`、`directionals`、单元、楼层、邮政信箱与连写后缀）。
 - **包里的行**：每个国家或语言一组行，另有全部国家或语言合起来的一组（请求没给 `country` 或 `languages` 时用），构建时就合好，查询只按键查一次。
-- **构建与发布**：来源原文存档在 `data/<表>/sources/`（各带 `sources.json`），随包带上。`go run ./data/build build <表> data/<表>/sources <目录>` 建包，`go run ./data/build list <表> <目录> https://github.com/ZhijieGears/fuzzymatch gear.yaml` 写好 `gear.yaml` 的条目（gearkit go/v0.4.5）。它们是快照：只在需要时重取来源、发新的一版；照 Gear 规范 3.3 节，先发数据包（标签 `data/<表>/<版本>`），再改清单、测试在新数据上跑过，发 Gear 的末位版本。
+- **构建与发布**：来源原文存档在 `data/<表>/sources/`（各带 `sources.json`），随包带上。`go run ./data/build build <表> data/<表>/sources <目录>` 建包，`go run ./data/build list <表> <目录> https://github.com/ZhijieGears/fuzzymatch gear.yaml` 写好 `gear.yaml` 的条目（gearkit go/v0.5.1）。它们是快照：只在需要时重取来源、发新的一版；照 Gear 规范 3.3 节，先发数据包（标签 `data/<表>/<版本>`），再改清单、测试在新数据上跑过，发 Gear 的末位版本。
 - **请求用哪些**：`compareEntities` 的公司比较用 `legalforms` 里请求的 `country` 的组织形式，没给就用全部国家的；人名与地址用 `libpostal` 里 `languages` 的词，没给就用全部语言的。包里没有的国家或语言列在结果的 `no_data_for`，不加词，照样比较。要用的包没装时报 `data_missing`（503），不退回到不去组织形式的比较：结果会悄悄变差，调用方看不出来。其余操作照常。
 - **加载**（launchpad 性能规范第 2 节）：两个包与 Daitch–Mokotoff 的规则表各是一个加载单位；加载一个包时映射（mmap）它、取出查询要用的索引。默认启动时加载全部单位；配置 `lazy`（gearkit 的共用配置，`serve --config FILE`，例如 `{"lazy":["libpostal"]}`）列出的单位第一次用到时才加载。全部用例在启动时加载的方式下跑，每个单位另有一个用例在懒加载的方式下跑（`gear_test.go` 的 `unitCase`）。三个单位一起加载约 0.74 ms、堆约 172 KB（Daitch–Mokotoff 约 77 µs，legalforms 约 0.2 ms，libpostal 约 0.6 ms；`bench/load`，2026-12-06 在 949b51c 上量）。
 
@@ -47,7 +47,7 @@
 
 ## 候选与选择
 
-对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖），照 devkit 的约定：`bench/compare/parts.go` 列出各部分与候选，`bench/cases` 读用例；`bench/adapt/<候选>` 的 `Prepare` 在计时之外读用例，`Run` 计时，把库的输出写成契约的结果；常驻内存由 `bench/footprint/<候选>` 量。用法见 devkit 的 README，原始输出在 `bench/results/`；RapidFuzz 的原生基准（`bench/native/rapidfuzz_extract.py`，`bench/native.yaml`）要 `uv`。
+对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖），照 devkit 的约定：`bench/compare/parts.go` 列出各部分与候选，`bench/cases` 读用例；`bench/adapt/<候选>` 的 `Prepare` 在计时之外读用例，`Run` 计时，把库的输出写成契约的结果；常驻内存由 `bench/footprint/<候选>` 量。用法见 devkit 的 README，原始输出在 `bench/results/`。
 
 每个部分都选了自己写的，各候选不选的理由在 `candidates.yaml` 的 `why` 与 `out`。只有 Levenshtein 距离与 Damerau–Levenshtein 与 OSA 距离有不止一个候选用例全过（agnivade/levenshtein、go-edlib、adrg/strutil），计时比较（`bench/results/2026-12-06-949b51c/`）：Levenshtein 自己写的每个值约 203 ns，agnivade/levenshtein 约 230 ns（慢约 12%，两轮的波动在 1% 以内），go-edlib 约 0.89 µs，adrg/strutil 约 1.6 µs；Damerau–Levenshtein 与 OSA 自己写的约 1.7 µs，go-edlib 约 3.0–3.2 µs（慢约 75%）。都选自己写的；别的部分只有自己写的用例全过或别的候选有硬性缺陷，适配已定，不测（launchpad `docs/platform/gears.md` 2.3 节）。
 
