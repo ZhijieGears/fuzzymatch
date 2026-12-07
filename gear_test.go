@@ -293,8 +293,6 @@ func caseProblems(s *httptest.Server, paths map[string]string, f caseFile, limit
 	return out
 }
 
-// answers asks the Gear for every case and gives its answer to each, in the cases' order: a batch operation takes
-// the cases with the same params together, at most limits[op] in one request.
 func answers(s *httptest.Server, paths map[string]string, op string, cases []map[string]any, limits map[string]int) ([]map[string]any, error) {
 	in, ok := batch[op]
 	if !ok {
@@ -304,8 +302,14 @@ func answers(s *httptest.Server, paths map[string]string, op string, cases []map
 	if in.field == "" {
 		for i, c := range cases {
 			code, _, body, err := post(s.URL+paths[op], c["request"])
-			if err != nil || code != http.StatusOK || casejson.Decode(body, &out[i]) != nil {
-				return nil, fmt.Errorf("%s: status %d %s %v", op, code, body, err)
+			if err == nil && code != http.StatusOK {
+				err = fmt.Errorf("status %d %s", code, body)
+			}
+			if err == nil {
+				err = casejson.Decode(body, &out[i])
+			}
+			if err != nil {
+				return nil, fmt.Errorf("%s: %w", op, err)
 			}
 		}
 		return out, nil
@@ -331,8 +335,11 @@ func answers(s *httptest.Server, paths map[string]string, op string, cases []map
 			}
 			req[in.field] = items
 			code, _, body, err := post(s.URL+paths[op], req)
-			if err != nil || code != http.StatusOK {
-				return nil, fmt.Errorf("%s: status %d %s %v", op, code, body, err)
+			if err == nil && code != http.StatusOK {
+				err = fmt.Errorf("status %d %s", code, body)
+			}
+			if err != nil {
+				return nil, fmt.Errorf("%s: %w", op, err)
 			}
 			var got struct{ Results []map[string]any }
 			if err := casejson.Decode(body, &got); err != nil {

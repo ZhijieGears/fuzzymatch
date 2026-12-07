@@ -18,7 +18,8 @@ import (
 
 // referenceFile holds the answers of another implementation, run in its own runtime (launchpad
 // docs/platform/gears.md section 2.4, differential checks kept as tests). Reference names it with its exact version
-// and runtime. With Cases, every case of that file has one entry and the entry's result must be the case's
+// and runtime; the fields asked are the case fields (dotted paths) the reference was given besides the input, which
+// must still be the case's. With Cases, every case of that file has one entry and the entry's result must be the case's
 // expected values; without it, the entries are inputs of Operation and the result must be the Gear's own answer.
 // NotExpressed are the answer fields the reference does not give; an entry's Differs are the fields where it answers
 // otherwise, and Skip says why an entry is not compared. Each reason is written next to the field.
@@ -30,8 +31,6 @@ type referenceFile struct {
 	Entries      []map[string]any  `json:"entries"`
 }
 
-// The fields of an entry that are not its input: the reference's answer, the reasons, and the case fields (dotted
-// paths) the reference was asked with besides the input, which must still be the case's.
 var entryFields = []string{"result", "differs", "skip", "asked"}
 
 func inputFields(op string) []string {
@@ -83,8 +82,6 @@ func TestReferenceOutputs(t *testing.T) {
 	}
 }
 
-// ownProblems compares a file without cases with the Gear's own answers to its entries' inputs, each taken as a
-// case expecting that answer.
 func ownProblems(s *httptest.Server, paths map[string]string, lim map[string]int, r referenceFile) []string {
 	cases := make([]map[string]any, len(r.Entries))
 	for i, e := range r.Entries {
@@ -105,8 +102,9 @@ func ownProblems(s *httptest.Server, paths map[string]string, lim map[string]int
 	return referenceProblems(r, r.Operation, cases, nil)
 }
 
-// referenceProblems compares each entry with the case of the same input: every case has one entry, every answer
-// field of the case is in the result or not expressed, and a field differs exactly where the entry says why.
+// referenceProblems compares each entry with the case of the same input (launchpad docs/platform/gears.md section
+// 2.4): every case has one entry, every answer field of the case is in the result or not expressed, and a field
+// differs exactly where the entry says why.
 func referenceProblems(r referenceFile, op string, cases []map[string]any, echo []string) []string {
 	var out []string
 	if r.Reference == "" {
@@ -211,7 +209,6 @@ func entryProblems(k string, notExpressed map[string]string, e, c, want map[stri
 	return out
 }
 
-// at gives the value at a dotted path through objects.
 func at(c map[string]any, path string) any {
 	var v any = c
 	for _, p := range strings.Split(path, ".") {
