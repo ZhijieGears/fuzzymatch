@@ -1,10 +1,10 @@
 lang: go
 load:
-  all: {ns: [735730], mem: [172072]}
+  all: {ns: [609320], mem: [160976]}
   units:
-    - {unit: daitch_mokotoff, ns: [77372], cpu: [88000], mem: [38000]}
-    - {unit: legalforms, ns: [202816], cpu: [226000], mem: [22968]}
-    - {unit: libpostal, ns: [592224], cpu: [834000], mem: [140520]}
+    - {unit: daitch_mokotoff, ns: [62461], cpu: [71000], mem: [26832]}
+    - {unit: legalforms, ns: [129595], cpu: [135000], mem: [11872]}
+    - {unit: libpostal, ns: [526989], cpu: [526000], mem: [129648]}
 functions:
   "模糊字符串匹配：编辑距离、读音（转写后比）、简称":
     - part: Levenshtein 距离

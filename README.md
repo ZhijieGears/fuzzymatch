@@ -31,7 +31,7 @@
 - **包里的行**：每个国家或语言一组行，另有全部国家或语言合起来的一组（请求没给 `country` 或 `languages` 时用），构建时就合好，查询只按键查一次。
 - **构建与发布**：来源原文存档在 `data/<表>/sources/`（各带 `sources.json`），随包带上。`go run ./data/build build <表> data/<表>/sources <目录>` 建包，`go run ./data/build list <表> <目录> https://github.com/ZhijieGears/fuzzymatch gear.yaml` 写好 `gear.yaml` 的条目（gearkit go/v0.5.1）。它们是快照：只在需要时重取来源、发新的一版。两张表都不设更新周期（gearkit 的 `Recipe.Updates`），也不写内容截至的日期（`Meta.Covers`）：GLEIF 只说会不定期（“periodically”）发布代码表的新版，中国的组织形式随法规修改，libpostal 不按计划发版（最近的发布 v1.1 在 2018 年），来源都没有说内容截至哪天；照 Gear 规范 3.3 节，先发数据包（标签 `data/<表>/<版本>`），再改清单、测试在新数据上跑过，发 Gear 的末位版本。
 - **请求用哪些**：`compareEntities` 的公司比较用 `legalforms` 里请求的 `country` 的组织形式，没给就用全部国家的；人名与地址用 `libpostal` 里 `languages` 的词，没给就用全部语言的。包里没有的国家或语言列在结果的 `no_data_for`，不加词，照样比较。要用的包没装时报 `data_missing`（503），不退回到不去组织形式的比较：结果会悄悄变差，调用方看不出来。其余操作照常。
-- **加载**（launchpad 性能规范第 2 节）：两个包与 Daitch–Mokotoff 的规则表各是一个加载单位；加载一个包时映射（mmap）它、取出查询要用的索引。默认启动时加载全部单位；配置 `lazy`（gearkit 的共用配置，`serve --config FILE`，例如 `{"lazy":["libpostal"]}`）列出的单位第一次用到时才加载。全部用例在启动时加载的方式下跑，每个单位另有一个用例在懒加载的方式下跑（`gear_test.go` 的 `unitCase`）。三个单位一起加载约 0.74 ms、堆约 172 KB（Daitch–Mokotoff 约 77 µs，legalforms 约 0.2 ms，libpostal 约 0.6 ms；`bench/load`，2026-12-06 在 949b51c 上量）。
+- **加载**（launchpad 性能规范第 2 节）：两个包与 Daitch–Mokotoff 的规则表各是一个加载单位；加载一个包时映射（mmap）它、取出查询要用的索引。默认启动时加载全部单位；配置 `lazy`（gearkit 的共用配置，`serve --config FILE`，例如 `{"lazy":["libpostal"]}`）列出的单位第一次用到时才加载。全部用例在启动时加载的方式下跑，每个单位另有一个用例在懒加载的方式下跑（`gear_test.go` 的 `unitCase`）。三个单位一起加载约 0.61 ms、堆约 161 KB（Daitch–Mokotoff 约 62 µs，legalforms 约 0.13 ms，libpostal 约 0.53 ms；`bench/load`，2026-12-07 在 10a5176 上量）。
 
 ## 用例
 

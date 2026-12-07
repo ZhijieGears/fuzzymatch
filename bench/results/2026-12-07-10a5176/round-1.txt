@@ -1,0 +1,25 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 10a5176; 2026-12-07T14:59:08Z
+# parts: ; load: true; round 1 of 2
+load-all ns 602156 cpu 606000 heap_bytes 160928
+load-all ns 609871 cpu 614000 heap_bytes 160976
+load-all ns 609320 cpu 613000 heap_bytes 161024
+load-all ns 592096 cpu 596000 heap_bytes 160816
+load-all ns 881548 cpu 922000 heap_bytes 160992
+load-unit daitch_mokotoff ns 54856 cpu 58000 heap_bytes 26832
+load-unit daitch_mokotoff ns 62461 cpu 71000 heap_bytes 26832
+load-unit daitch_mokotoff ns 106430 cpu 109000 heap_bytes 26848
+load-unit daitch_mokotoff ns 60910 cpu 65000 heap_bytes 26832
+load-unit daitch_mokotoff ns 87788 cpu 93000 heap_bytes 26832
+load-unit legalforms ns 107843 cpu 112000 heap_bytes 11600
+load-unit legalforms ns 129595 cpu 135000 heap_bytes 12096
+load-unit legalforms ns 121936 cpu 125000 heap_bytes 11920
+load-unit legalforms ns 144404 cpu 150000 heap_bytes 11872
+load-unit legalforms ns 156161 cpu 161000 heap_bytes 11760
+load-unit libpostal ns 603047 cpu 606000 heap_bytes 129648
+load-unit libpostal ns 381953 cpu 392000 heap_bytes 129504
+load-unit libpostal ns 399343 cpu 403000 heap_bytes 129520
+load-unit libpostal ns 526989 cpu 526000 heap_bytes 130000
+load-unit libpostal ns 542756 cpu 537000 heap_bytes 129920
+# other programs used 0.85 cores during the round
