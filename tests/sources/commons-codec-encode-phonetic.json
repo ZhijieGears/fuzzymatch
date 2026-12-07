@@ -1,8240 +1,10106 @@
 {
- "operation": "encodePhonetic",
- "note": "Expected codes from Apache Commons Codec 1.23.0 (org.apache.commons.codec.language, default settings) on the value as the contract prepares it (upper case, diacritics removed, other letters dropped; daitch_mokotoff reads the value itself); double_metaphone without the space Commons Codec adds to the alternate code after a final J. Values: the string literals of Commons Codec's tests (src/test/java/org/apache/commons/codec/language/, https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0), at most 80 per algorithm, the inputs of jellyfish v1.3.0's soundex, metaphone, nysiis and match_rating_codex testdata, and own names with diacritics, in other scripts and without letters.",
- "cases": [
+ "reference": "Apache Commons Codec 1.23.0 (OpenJDK 25.0.4.1+1-1-26.04.4-Ubuntu): org.apache.commons.codec.language with default settings, asked for the value as the contract prepares it (upper case, diacritics removed, other letters dropped; daitch_mokotoff reads the value itself); a double_metaphone answer is the primary and the alternate code, a daitch_mokotoff one its codes split at |, each code once",
+ "cases": "encode-phonetic.json",
+ "not_expressed": {},
+ "entries": [
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "License",
-   "codes": [
-    "L252"
-   ]
+   "result": {
+    "codes": [
+     "L252"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "AS IS",
-   "codes": [
-    "A220"
-   ]
+   "result": {
+    "codes": [
+     "A220"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BARHAM",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BARONE",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BARRON",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BERNA",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BIRNEY",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BIRNIE",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BOOROM",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BOREN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BORN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BOURN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BOURNE",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BOWRON",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRAIN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRAME",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRANN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRAUN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BREEN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRIEN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRIM",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRIMM",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRINN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRION",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BROOM",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BROOME",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BROWN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BROWNE",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRUEN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRUHN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRUIN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRUMM",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRUN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRUNO",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BRYAN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BURIAN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BURN",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BURNEY",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BYRAM",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BYRNE",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "quick",
-   "codes": [
-    "Q200"
-   ]
+   "result": {
+    "codes": [
+     "Q200"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Blackman",
-   "codes": [
-    "B425"
-   ]
+   "result": {
+    "codes": [
+     "B425"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Michael",
-   "codes": [
-    "M240"
-   ]
+   "result": {
+    "codes": [
+     "M240"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Erickson",
-   "codes": [
-    "E625"
-   ]
+   "result": {
+    "codes": [
+     "E625"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "SHOLAR",
-   "codes": [
-    "S460"
-   ]
+   "result": {
+    "codes": [
+     "S460"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Green",
-   "codes": [
-    "G650"
-   ]
+   "result": {
+    "codes": [
+     "G650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Lind",
-   "codes": [
-    "L530"
-   ]
+   "result": {
+    "codes": [
+     "L530"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "testing",
-   "codes": [
-    "T235"
-   ]
+   "result": {
+    "codes": [
+     "T235"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "K-INGSMITH",
-   "codes": [
-    "K525"
-   ]
+   "result": {
+    "codes": [
+     "K525"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BARAGWANATH",
-   "codes": [
-    "B625"
-   ]
+   "result": {
+    "codes": [
+     "B625"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "O'Brien",
-   "codes": [
-    "O165"
-   ]
+   "result": {
+    "codes": [
+     "O165"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "OBri'en",
-   "codes": [
-    "O165"
-   ]
+   "result": {
+    "codes": [
+     "O165"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BOOTH-DAVIS",
-   "codes": [
-    "B312"
-   ]
+   "result": {
+    "codes": [
+     "B312"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "HOLMES",
-   "codes": [
-    "H452"
-   ]
+   "result": {
+    "codes": [
+     "H452"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "SILER",
-   "codes": [
-    "S460"
-   ]
+   "result": {
+    "codes": [
+     "S460"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Eberhard",
-   "codes": [
-    "E166"
-   ]
+   "result": {
+    "codes": [
+     "E166"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Smythers",
-   "codes": [
-    "S536"
-   ]
+   "result": {
+    "codes": [
+     "S536"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "KINGSMITH",
-   "codes": [
-    "K525"
-   ]
+   "result": {
+    "codes": [
+     "K525"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Smythe",
-   "codes": [
-    "S530"
-   ]
+   "result": {
+    "codes": [
+     "S530"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "ADOMOMI",
-   "codes": [
-    "A355"
-   ]
+   "result": {
+    "codes": [
+     "A355"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "SAINTJOHN",
-   "codes": [
-    "S532"
-   ]
+   "result": {
+    "codes": [
+     "S532"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Dwdds",
-   "codes": [
-    "D200"
-   ]
+   "result": {
+    "codes": [
+     "D200"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BYRON",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "SCHALLER",
-   "codes": [
-    "S460"
-   ]
+   "result": {
+    "codes": [
+     "S460"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "LLOYD",
-   "codes": [
-    "L300"
-   ]
+   "result": {
+    "codes": [
+     "L300"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "McDonnell",
-   "codes": [
-    "M235"
-   ]
+   "result": {
+    "codes": [
+     "M235"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "SCHOOLER",
-   "codes": [
-    "S460"
-   ]
+   "result": {
+    "codes": [
+     "S460"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Hanselmann",
-   "codes": [
-    "H524"
-   ]
+   "result": {
+    "codes": [
+     "H524"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Dodds",
-   "codes": [
-    "D320"
-   ]
+   "result": {
+    "codes": [
+     "D320"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Anothers",
-   "codes": [
-    "A536"
-   ]
+   "result": {
+    "codes": [
+     "A536"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Zitzmeinn",
-   "codes": [
-    "Z325"
-   ]
+   "result": {
+    "codes": [
+     "Z325"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Ericson",
-   "codes": [
-    "E625"
-   ]
+   "result": {
+    "codes": [
+     "E625"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Smith",
-   "codes": [
-    "S530"
-   ]
+   "result": {
+    "codes": [
+     "S530"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "SALYER",
-   "codes": [
-    "S460"
-   ]
+   "result": {
+    "codes": [
+     "S460"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Ericsen",
-   "codes": [
-    "E625"
-   ]
+   "result": {
+    "codes": [
+     "E625"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "KINGSMI-TH",
-   "codes": [
-    "K525"
-   ]
+   "result": {
+    "codes": [
+     "K525"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "BYRUM",
-   "codes": [
-    "B650"
-   ]
+   "result": {
+    "codes": [
+     "B650"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Ericksen",
-   "codes": [
-    "E625"
-   ]
+   "result": {
+    "codes": [
+     "E625"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Engebrethson",
-   "codes": [
-    "E521"
-   ]
+   "result": {
+    "codes": [
+     "E521"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "SCANLON",
-   "codes": [
-    "S545"
-   ]
+   "result": {
+    "codes": [
+     "S545"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Washington",
-   "codes": [
-    "W252"
-   ]
+   "result": {
+    "codes": [
+     "W252"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Lee",
-   "codes": [
-    "L000"
-   ]
+   "result": {
+    "codes": [
+     "L000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Gutierrez",
-   "codes": [
-    "G362"
-   ]
+   "result": {
+    "codes": [
+     "G362"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Pfister",
-   "codes": [
-    "P236"
-   ]
+   "result": {
+    "codes": [
+     "P236"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Jackson",
-   "codes": [
-    "J250"
-   ]
+   "result": {
+    "codes": [
+     "J250"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Tymczak",
-   "codes": [
-    "T522"
-   ]
+   "result": {
+    "codes": [
+     "T522"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "A",
-   "codes": [
-    "A000"
-   ]
+   "result": {
+    "codes": [
+     "A000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Çáŕẗéř",
-   "codes": [
-    "C636"
-   ]
+   "result": {
+    "codes": [
+     "C636"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Ashcroft",
-   "codes": [
-    "A261"
-   ]
+   "result": {
+    "codes": [
+     "A261"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "¿",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Müller",
-   "codes": [
-    "M460"
-   ]
+   "result": {
+    "codes": [
+     "M460"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Mueller",
-   "codes": [
-    "M460"
-   ]
+   "result": {
+    "codes": [
+     "M460"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Ærøskøbing",
-   "codes": [
-    "A621"
-   ]
+   "result": {
+    "codes": [
+     "A621"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Łódź",
-   "codes": [
-    "L320"
-   ]
+   "result": {
+    "codes": [
+     "L320"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Zoë Saldaña",
-   "codes": [
-    "Z243"
-   ]
+   "result": {
+    "codes": [
+     "Z243"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Smith-Jones",
-   "codes": [
-    "S532"
-   ]
+   "result": {
+    "codes": [
+     "S532"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "José García",
-   "codes": [
-    "J226"
-   ]
+   "result": {
+    "codes": [
+     "J226"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "François",
-   "codes": [
-    "F652"
-   ]
+   "result": {
+    "codes": [
+     "F652"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Straße",
-   "codes": [
-    "S362"
-   ]
+   "result": {
+    "codes": [
+     "S362"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Raj",
-   "codes": [
-    "R200"
-   ]
+   "result": {
+    "codes": [
+     "R200"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Kowalczyk",
-   "codes": [
-    "K422"
-   ]
+   "result": {
+    "codes": [
+     "K422"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Schwarzenegger",
-   "codes": [
-    "S625"
-   ]
+   "result": {
+    "codes": [
+     "S625"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "王小明",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Wang Xiaoming",
-   "codes": [
-    "W525"
-   ]
+   "result": {
+    "codes": [
+     "W525"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Иванов",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "123",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "soundex"
    },
    "value": "Marc-Antoine",
-   "codes": [
-    "M625"
-   ]
+   "result": {
+    "codes": [
+     "M625"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "License",
-   "codes": [
-    "L7030830"
-   ]
+   "result": {
+    "codes": [
+     "L7030830"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "AS IS",
-   "codes": [
-    "A0303"
-   ]
+   "result": {
+    "codes": [
+     "A0303"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Smith",
-   "codes": [
-    "S38060"
-   ]
+   "result": {
+    "codes": [
+     "S38060"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Smythe",
-   "codes": [
-    "S38060"
-   ]
+   "result": {
+    "codes": [
+     "S38060"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Ann",
-   "codes": [
-    "A08"
-   ]
+   "result": {
+    "codes": [
+     "A08"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Andrew",
-   "codes": [
-    "A08690"
-   ]
+   "result": {
+    "codes": [
+     "A08690"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Margaret",
-   "codes": [
-    "M80940906"
-   ]
+   "result": {
+    "codes": [
+     "M80940906"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Janet",
-   "codes": [
-    "J40806"
-   ]
+   "result": {
+    "codes": [
+     "J40806"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Green",
-   "codes": [
-    "G4908"
-   ]
+   "result": {
+    "codes": [
+     "G4908"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Greene",
-   "codes": [
-    "G49080"
-   ]
+   "result": {
+    "codes": [
+     "G49080"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Blotchet-Halls",
-   "codes": [
-    "B1706306073"
-   ]
+   "result": {
+    "codes": [
+     "B1706306073"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Smithers",
-   "codes": [
-    "S3806093"
-   ]
+   "result": {
+    "codes": [
+     "S3806093"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Smythers",
-   "codes": [
-    "S3806093"
-   ]
+   "result": {
+    "codes": [
+     "S3806093"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Anothers",
-   "codes": [
-    "A0806093"
-   ]
+   "result": {
+    "codes": [
+     "A0806093"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Brothers",
-   "codes": [
-    "B1906093"
-   ]
+   "result": {
+    "codes": [
+     "B1906093"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "differenceCases",
-   "codes": [
-    "D60209083030303"
-   ]
+   "result": {
+    "codes": [
+     "D60209083030303"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "dogs",
-   "codes": [
-    "D6043"
-   ]
+   "result": {
+    "codes": [
+     "D6043"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Müller",
-   "codes": [
-    "M80709"
-   ]
+   "result": {
+    "codes": [
+     "M80709"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Mueller",
-   "codes": [
-    "M80709"
-   ]
+   "result": {
+    "codes": [
+     "M80709"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Ærøskøbing",
-   "codes": [
-    "A090301084"
-   ]
+   "result": {
+    "codes": [
+     "A090301084"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Łódź",
-   "codes": [
-    "L7065"
-   ]
+   "result": {
+    "codes": [
+     "L7065"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Zoë Saldaña",
-   "codes": [
-    "Z503076080"
-   ]
+   "result": {
+    "codes": [
+     "Z503076080"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "O'Brien",
-   "codes": [
-    "O01908"
-   ]
+   "result": {
+    "codes": [
+     "O01908"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Smith-Jones",
-   "codes": [
-    "S3806040803"
-   ]
+   "result": {
+    "codes": [
+     "S3806040803"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "José García",
-   "codes": [
-    "J403040930"
-   ]
+   "result": {
+    "codes": [
+     "J403040930"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "François",
-   "codes": [
-    "F2908303"
-   ]
+   "result": {
+    "codes": [
+     "F2908303"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Straße",
-   "codes": [
-    "S369030"
-   ]
+   "result": {
+    "codes": [
+     "S369030"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Raj",
-   "codes": [
-    "R904"
-   ]
+   "result": {
+    "codes": [
+     "R904"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Kowalczyk",
-   "codes": [
-    "K3073503"
-   ]
+   "result": {
+    "codes": [
+     "K3073503"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Schwarzenegger",
-   "codes": [
-    "S3095080409"
-   ]
+   "result": {
+    "codes": [
+     "S3095080409"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "王小明",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Wang Xiaoming",
-   "codes": [
-    "W084508084"
-   ]
+   "result": {
+    "codes": [
+     "W084508084"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Иванов",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "123",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "refined_soundex"
    },
    "value": "Marc-Antoine",
-   "codes": [
-    "M8093086080"
-   ]
+   "result": {
+    "codes": [
+     "M8093086080"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "License",
-   "codes": [
-    "LSNS"
-   ]
+   "result": {
+    "codes": [
+     "LSNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "AS IS",
-   "codes": [
-    "ASS"
-   ]
+   "result": {
+    "codes": [
+     "ASS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "SNS",
-   "codes": [
-    "SNS"
-   ]
+   "result": {
+    "codes": [
+     "SNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "SCIENCE",
-   "codes": [
-    "SNS"
-   ]
+   "result": {
+    "codes": [
+     "SNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "SN",
-   "codes": [
-    "SN"
-   ]
+   "result": {
+    "codes": [
+     "SN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "SCENE",
-   "codes": [
-    "SN"
-   ]
+   "result": {
+    "codes": [
+     "SN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "SCY",
-   "codes": [
-    "S"
-   ]
+   "result": {
+    "codes": [
+     "S"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "GNU",
-   "codes": [
-    "N"
-   ]
+   "result": {
+    "codes": [
+     "N"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "SNT",
-   "codes": [
-    "SNT"
-   ]
+   "result": {
+    "codes": [
+     "SNT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "SIGNED",
-   "codes": [
-    "SNT"
-   ]
+   "result": {
+    "codes": [
+     "SNT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "KNT",
-   "codes": [
-    "NT"
-   ]
+   "result": {
+    "codes": [
+     "NT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "GHENT",
-   "codes": [
-    "KNT"
-   ]
+   "result": {
+    "codes": [
+     "KNT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "BAUGH",
-   "codes": [
-    "B"
-   ]
+   "result": {
+    "codes": [
+     "B"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "AKSK",
-   "codes": [
-    "AKSK"
-   ]
+   "result": {
+    "codes": [
+     "AKSK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "AXEAXE",
-   "codes": [
-    "AKSK"
-   ]
+   "result": {
+    "codes": [
+     "AKSK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Case",
-   "codes": [
-    "KS"
-   ]
+   "result": {
+    "codes": [
+     "KS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "case",
-   "codes": [
-    "KS"
-   ]
+   "result": {
+    "codes": [
+     "KS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "CASE",
-   "codes": [
-    "KS"
-   ]
+   "result": {
+    "codes": [
+     "KS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "caSe",
-   "codes": [
-    "KS"
-   ]
+   "result": {
+    "codes": [
+     "KS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "cAsE",
-   "codes": [
-    "KS"
-   ]
+   "result": {
+    "codes": [
+     "KS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "quick",
-   "codes": [
-    "KK"
-   ]
+   "result": {
+    "codes": [
+     "KK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "cookie",
-   "codes": [
-    "KK"
-   ]
+   "result": {
+    "codes": [
+     "KK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Lawrence",
-   "codes": [
-    "LRNS"
-   ]
+   "result": {
+    "codes": [
+     "LRNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Lorenza",
-   "codes": [
-    "LRNS"
-   ]
+   "result": {
+    "codes": [
+     "LRNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Gary",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Cahra",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Aero",
-   "codes": [
-    "ER"
-   ]
+   "result": {
+    "codes": [
+     "ER"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Eure",
-   "codes": [
-    "ER"
-   ]
+   "result": {
+    "codes": [
+     "ER"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Albert",
-   "codes": [
-    "ALBR"
-   ]
+   "result": {
+    "codes": [
+     "ALBR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Ailbert",
-   "codes": [
-    "ALBR"
-   ]
+   "result": {
+    "codes": [
+     "ALBR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Alberik",
-   "codes": [
-    "ALBR"
-   ]
+   "result": {
+    "codes": [
+     "ALBR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Alberto",
-   "codes": [
-    "ALBR"
-   ]
+   "result": {
+    "codes": [
+     "ALBR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Albrecht",
-   "codes": [
-    "ALBR"
-   ]
+   "result": {
+    "codes": [
+     "ALBR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Cara",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Carey",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Cari",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Caria",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Carie",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Caro",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Carree",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Kara",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Mary",
-   "codes": [
-    "MR"
-   ]
+   "result": {
+    "codes": [
+     "MR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "WX",
-   "codes": [
-    "KS"
-   ]
+   "result": {
+    "codes": [
+     "KS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "TJ",
-   "codes": [
-    "TJ"
-   ]
+   "result": {
+    "codes": [
+     "TJ"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Maria",
-   "codes": [
-    "MR"
-   ]
+   "result": {
+    "codes": [
+     "MR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Wood",
-   "codes": [
-    "WT"
-   ]
+   "result": {
+    "codes": [
+     "WT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Mari",
-   "codes": [
-    "MR"
-   ]
+   "result": {
+    "codes": [
+     "MR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Nydia",
-   "codes": [
-    "NT"
-   ]
+   "result": {
+    "codes": [
+     "NT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "SCHEMATIC",
-   "codes": [
-    "SKMT"
-   ]
+   "result": {
+    "codes": [
+     "SKMT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Piotr",
-   "codes": [
-    "PTR"
-   ]
+   "result": {
+    "codes": [
+     "PTR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Corry",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "PHISH",
-   "codes": [
-    "FX"
-   ]
+   "result": {
+    "codes": [
+     "FX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "AKSKSK",
-   "codes": [
-    "AKSK"
-   ]
+   "result": {
+    "codes": [
+     "AKSK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "SKMT",
-   "codes": [
-    "SKMT"
-   ]
+   "result": {
+    "codes": [
+     "SKMT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Peder",
-   "codes": [
-    "PTR"
-   ]
+   "result": {
+    "codes": [
+     "PTR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "TSKR",
-   "codes": [
-    "TSKR"
-   ]
+   "result": {
+    "codes": [
+     "TSKR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Suzanne",
-   "codes": [
-    "SSN"
-   ]
+   "result": {
+    "codes": [
+     "SSN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Kerri",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Ginni",
-   "codes": [
-    "JN"
-   ]
+   "result": {
+    "codes": [
+     "JN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Susanne",
-   "codes": [
-    "SSN"
-   ]
+   "result": {
+    "codes": [
+     "SSN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Celina",
-   "codes": [
-    "SLN"
-   ]
+   "result": {
+    "codes": [
+     "SLN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "PLXN",
-   "codes": [
-    "PLKS"
-   ]
+   "result": {
+    "codes": [
+     "PLKS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Jenny",
-   "codes": [
-    "JN"
-   ]
+   "result": {
+    "codes": [
+     "JN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Kora",
-   "codes": [
-    "KR"
-   ]
+   "result": {
+    "codes": [
+     "KR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Seline",
-   "codes": [
-    "SLN"
-   ]
+   "result": {
+    "codes": [
+     "SLN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Joanna",
-   "codes": [
-    "JN"
-   ]
+   "result": {
+    "codes": [
+     "JN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "PORTION",
-   "codes": [
-    "PRXN"
-   ]
+   "result": {
+    "codes": [
+     "PRXN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Celene",
-   "codes": [
-    "SLN"
-   ]
+   "result": {
+    "codes": [
+     "SLN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Ryde",
-   "codes": [
-    "RT"
-   ]
+   "result": {
+    "codes": [
+     "RT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Mora",
-   "codes": [
-    "MR"
-   ]
+   "result": {
+    "codes": [
+     "MR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Netti",
-   "codes": [
-    "NT"
-   ]
+   "result": {
+    "codes": [
+     "NT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Moria",
-   "codes": [
-    "MR"
-   ]
+   "result": {
+    "codes": [
+     "MR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "FX",
-   "codes": [
-    "FKS"
-   ]
+   "result": {
+    "codes": [
+     "FKS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "SCHEDULE",
-   "codes": [
-    "SKTL"
-   ]
+   "result": {
+    "codes": [
+     "SKTL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Whit",
-   "codes": [
-    "WT"
-   ]
+   "result": {
+    "codes": [
+     "WT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Ginnie",
-   "codes": [
-    "JN"
-   ]
+   "result": {
+    "codes": [
+     "JN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Jo Ann",
-   "codes": [
-    "JN"
-   ]
+   "result": {
+    "codes": [
+     "JN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Jennee",
-   "codes": [
-    "JN"
-   ]
+   "result": {
+    "codes": [
+     "JN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Rey",
-   "codes": [
-    "R"
-   ]
+   "result": {
+    "codes": [
+     "R"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "WATCH",
-   "codes": [
-    "WX"
-   ]
+   "result": {
+    "codes": [
+     "WX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "DGIB",
-   "codes": [
-    "JB"
-   ]
+   "result": {
+    "codes": [
+     "JB"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "metaphone",
-   "codes": [
-    "MTFN"
-   ]
+   "result": {
+    "codes": [
+     "MTFN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "wHErE",
-   "codes": [
-    "WR"
-   ]
+   "result": {
+    "codes": [
+     "WR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "shell",
-   "codes": [
-    "XL"
-   ]
+   "result": {
+    "codes": [
+     "XL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "this is a difficult string",
-   "codes": [
-    "0SST"
-   ]
+   "result": {
+    "codes": [
+     "0SST"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "aeromancy",
-   "codes": [
-    "ERMN"
-   ]
+   "result": {
+    "codes": [
+     "ERMN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Antidisestablishmentarianism",
-   "codes": [
-    "ANTT"
-   ]
+   "result": {
+    "codes": [
+     "ANTT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "sunlight labs",
-   "codes": [
-    "SNLT"
-   ]
+   "result": {
+    "codes": [
+     "SNLT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "sonlite laabz",
-   "codes": [
-    "SNLT"
-   ]
+   "result": {
+    "codes": [
+     "SNLT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Çáŕẗéř",
-   "codes": [
-    "KRTR"
-   ]
+   "result": {
+    "codes": [
+     "KRTR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "kentucky",
-   "codes": [
-    "KNTK"
-   ]
+   "result": {
+    "codes": [
+     "KNTK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "KENTUCKY",
-   "codes": [
-    "KNTK"
-   ]
+   "result": {
+    "codes": [
+     "KNTK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "NXNXNX",
-   "codes": [
-    "NKSN"
-   ]
+   "result": {
+    "codes": [
+     "NKSN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Aapti",
-   "codes": [
-    "APT"
-   ]
+   "result": {
+    "codes": [
+     "APT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Aarti",
-   "codes": [
-    "ART"
-   ]
+   "result": {
+    "codes": [
+     "ART"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "CIAB",
-   "codes": [
-    "XB"
-   ]
+   "result": {
+    "codes": [
+     "XB"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "NQ",
-   "codes": [
-    "NK"
-   ]
+   "result": {
+    "codes": [
+     "NK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "sian",
-   "codes": [
-    "XN"
-   ]
+   "result": {
+    "codes": [
+     "XN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "gek",
-   "codes": [
-    "JK"
-   ]
+   "result": {
+    "codes": [
+     "JK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Hb",
-   "codes": [
-    "B"
-   ]
+   "result": {
+    "codes": [
+     "B"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Bho",
-   "codes": [
-    "BH"
-   ]
+   "result": {
+    "codes": [
+     "BH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Tiavyi",
-   "codes": [
-    "XFY"
-   ]
+   "result": {
+    "codes": [
+     "XFY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Xhot",
-   "codes": [
-    "XT"
-   ]
+   "result": {
+    "codes": [
+     "XT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Xnot",
-   "codes": [
-    "SNT"
-   ]
+   "result": {
+    "codes": [
+     "SNT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "g",
-   "codes": [
-    "G"
-   ]
+   "result": {
+    "codes": [
+     "G"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "8 queens",
-   "codes": [
-    "KNS"
-   ]
+   "result": {
+    "codes": [
+     "KNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Utah",
-   "codes": [
-    "UT"
-   ]
+   "result": {
+    "codes": [
+     "UT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "WH",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "walt",
-   "codes": [
-    "WLT"
-   ]
+   "result": {
+    "codes": [
+     "WLT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "ANDREW",
-   "codes": [
-    "ANTR"
-   ]
+   "result": {
+    "codes": [
+     "ANTR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "why",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "whynot",
-   "codes": [
-    "NT"
-   ]
+   "result": {
+    "codes": [
+     "NT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "acceptingness",
-   "codes": [
-    "AKSP"
-   ]
+   "result": {
+    "codes": [
+     "AKSP"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "high",
-   "codes": [
-    "H"
-   ]
+   "result": {
+    "codes": [
+     "H"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "sigh",
-   "codes": [
-    "S"
-   ]
+   "result": {
+    "codes": [
+     "S"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "thigh",
-   "codes": [
-    "0"
-   ]
+   "result": {
+    "codes": [
+     "0"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "weigh",
-   "codes": [
-    "W"
-   ]
+   "result": {
+    "codes": [
+     "W"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "sleigh",
-   "codes": [
-    "SL"
-   ]
+   "result": {
+    "codes": [
+     "SL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "ugh",
-   "codes": [
-    "U"
-   ]
+   "result": {
+    "codes": [
+     "U"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "laugh",
-   "codes": [
-    "L"
-   ]
+   "result": {
+    "codes": [
+     "L"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "rough",
-   "codes": [
-    "R"
-   ]
+   "result": {
+    "codes": [
+     "R"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "tough",
-   "codes": [
-    "T"
-   ]
+   "result": {
+    "codes": [
+     "T"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "cough",
-   "codes": [
-    "K"
-   ]
+   "result": {
+    "codes": [
+     "K"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "dough",
-   "codes": [
-    "T"
-   ]
+   "result": {
+    "codes": [
+     "T"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "though",
-   "codes": [
-    "0"
-   ]
+   "result": {
+    "codes": [
+     "0"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "through",
-   "codes": [
-    "0R"
-   ]
+   "result": {
+    "codes": [
+     "0R"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "thorough",
-   "codes": [
-    "0R"
-   ]
+   "result": {
+    "codes": [
+     "0R"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "borough",
-   "codes": [
-    "BR"
-   ]
+   "result": {
+    "codes": [
+     "BR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "gough",
-   "codes": [
-    "K"
-   ]
+   "result": {
+    "codes": [
+     "K"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "gh",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "night",
-   "codes": [
-    "NT"
-   ]
+   "result": {
+    "codes": [
+     "NT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "knight",
-   "codes": [
-    "NT"
-   ]
+   "result": {
+    "codes": [
+     "NT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "eight",
-   "codes": [
-    "ET"
-   ]
+   "result": {
+    "codes": [
+     "ET"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "neighbor",
-   "codes": [
-    "NBR"
-   ]
+   "result": {
+    "codes": [
+     "NBR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "daughter",
-   "codes": [
-    "TTR"
-   ]
+   "result": {
+    "codes": [
+     "TTR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "laughter",
-   "codes": [
-    "LTR"
-   ]
+   "result": {
+    "codes": [
+     "LTR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "brought",
-   "codes": [
-    "BRT"
-   ]
+   "result": {
+    "codes": [
+     "BRT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "ghost",
-   "codes": [
-    "KST"
-   ]
+   "result": {
+    "codes": [
+     "KST"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "ghoul",
-   "codes": [
-    "KL"
-   ]
+   "result": {
+    "codes": [
+     "KL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "aghast",
-   "codes": [
-    "AKST"
-   ]
+   "result": {
+    "codes": [
+     "AKST"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "higher",
-   "codes": [
-    "HKR"
-   ]
+   "result": {
+    "codes": [
+     "HKR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Müller",
-   "codes": [
-    "MLR"
-   ]
+   "result": {
+    "codes": [
+     "MLR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Mueller",
-   "codes": [
-    "MLR"
-   ]
+   "result": {
+    "codes": [
+     "MLR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Ærøskøbing",
-   "codes": [
-    "ERSK"
-   ]
+   "result": {
+    "codes": [
+     "ERSK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Łódź",
-   "codes": [
-    "LTS"
-   ]
+   "result": {
+    "codes": [
+     "LTS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Zoë Saldaña",
-   "codes": [
-    "SSLT"
-   ]
+   "result": {
+    "codes": [
+     "SSLT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "O'Brien",
-   "codes": [
-    "OBRN"
-   ]
+   "result": {
+    "codes": [
+     "OBRN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Smith-Jones",
-   "codes": [
-    "SM0J"
-   ]
+   "result": {
+    "codes": [
+     "SM0J"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "José García",
-   "codes": [
-    "JSKR"
-   ]
+   "result": {
+    "codes": [
+     "JSKR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "François",
-   "codes": [
-    "FRNK"
-   ]
+   "result": {
+    "codes": [
+     "FRNK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Straße",
-   "codes": [
-    "STRS"
-   ]
+   "result": {
+    "codes": [
+     "STRS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Raj",
-   "codes": [
-    "RJ"
-   ]
+   "result": {
+    "codes": [
+     "RJ"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Kowalczyk",
-   "codes": [
-    "KWLK"
-   ]
+   "result": {
+    "codes": [
+     "KWLK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Schwarzenegger",
-   "codes": [
-    "SKWR"
-   ]
+   "result": {
+    "codes": [
+     "SKWR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "王小明",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Wang Xiaoming",
-   "codes": [
-    "WNKK"
-   ]
+   "result": {
+    "codes": [
+     "WNKK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Иванов",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "123",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "metaphone"
    },
    "value": "Marc-Antoine",
-   "codes": [
-    "MRKN"
-   ]
+   "result": {
+    "codes": [
+     "MRKN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "License",
-   "codes": [
-    "LSNS"
-   ]
+   "result": {
+    "codes": [
+     "LSNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "AS IS",
-   "codes": [
-    "ASS"
-   ]
+   "result": {
+    "codes": [
+     "ASS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Accosinly",
-   "codes": [
-    "AKSN"
-   ]
+   "result": {
+    "codes": [
+     "AKSN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Occasionally",
-   "codes": [
-    "AKSN",
-    "AKXN"
-   ]
+   "result": {
+    "codes": [
+     "AKSN",
+     "AKXN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Ciculer",
-   "codes": [
-    "SKLR"
-   ]
+   "result": {
+    "codes": [
+     "SKLR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Circler",
-   "codes": [
-    "SRKL"
-   ]
+   "result": {
+    "codes": [
+     "SRKL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Circue",
-   "codes": [
-    "SRK"
-   ]
+   "result": {
+    "codes": [
+     "SRK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Circle",
-   "codes": [
-    "SRKL"
-   ]
+   "result": {
+    "codes": [
+     "SRKL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Maddness",
-   "codes": [
-    "MTNS"
-   ]
+   "result": {
+    "codes": [
+     "MTNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Madness",
-   "codes": [
-    "MTNS"
-   ]
+   "result": {
+    "codes": [
+     "MTNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Occusionaly",
-   "codes": [
-    "AKSN",
-    "AKXN"
-   ]
+   "result": {
+    "codes": [
+     "AKSN",
+     "AKXN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Steffen",
-   "codes": [
-    "STFN"
-   ]
+   "result": {
+    "codes": [
+     "STFN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Stephen",
-   "codes": [
-    "STFN"
-   ]
+   "result": {
+    "codes": [
+     "STFN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Thw",
-   "codes": [
-    "0",
-    "T"
-   ]
+   "result": {
+    "codes": [
+     "0",
+     "T"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "The",
-   "codes": [
-    "0",
-    "T"
-   ]
+   "result": {
+    "codes": [
+     "0",
+     "T"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Unformanlly",
-   "codes": [
-    "ANFR"
-   ]
+   "result": {
+    "codes": [
+     "ANFR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Unfortunately",
-   "codes": [
-    "ANFR"
-   ]
+   "result": {
+    "codes": [
+     "ANFR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Unfortally",
-   "codes": [
-    "ANFR"
-   ]
+   "result": {
+    "codes": [
+     "ANFR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "abilitey",
-   "codes": [
-    "APLT"
-   ]
+   "result": {
+    "codes": [
+     "APLT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "ability",
-   "codes": [
-    "APLT"
-   ]
+   "result": {
+    "codes": [
+     "APLT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "abouy",
-   "codes": [
-    "AP"
-   ]
+   "result": {
+    "codes": [
+     "AP"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "about",
-   "codes": [
-    "APT"
-   ]
+   "result": {
+    "codes": [
+     "APT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "absorbtion",
-   "codes": [
-    "APSR"
-   ]
+   "result": {
+    "codes": [
+     "APSR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "absorption",
-   "codes": [
-    "APSR"
-   ]
+   "result": {
+    "codes": [
+     "APSR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "accidently",
-   "codes": [
-    "AKST"
-   ]
+   "result": {
+    "codes": [
+     "AKST"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "accidentally",
-   "codes": [
-    "AKST"
-   ]
+   "result": {
+    "codes": [
+     "AKST"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "accomodate",
-   "codes": [
-    "AKMT"
-   ]
+   "result": {
+    "codes": [
+     "AKMT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "accommodate",
-   "codes": [
-    "AKMT"
-   ]
+   "result": {
+    "codes": [
+     "AKMT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "acommadate",
-   "codes": [
-    "AKMT"
-   ]
+   "result": {
+    "codes": [
+     "AKMT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "acord",
-   "codes": [
-    "AKRT"
-   ]
+   "result": {
+    "codes": [
+     "AKRT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "accord",
-   "codes": [
-    "AKRT"
-   ]
+   "result": {
+    "codes": [
+     "AKRT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "adultry",
-   "codes": [
-    "ATLT"
-   ]
+   "result": {
+    "codes": [
+     "ATLT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "adultery",
-   "codes": [
-    "ATLT"
-   ]
+   "result": {
+    "codes": [
+     "ATLT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "aggresive",
-   "codes": [
-    "AKRS"
-   ]
+   "result": {
+    "codes": [
+     "AKRS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "aggressive",
-   "codes": [
-    "AKRS"
-   ]
+   "result": {
+    "codes": [
+     "AKRS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "alchohol",
-   "codes": [
-    "ALXH",
-    "ALKH"
-   ]
+   "result": {
+    "codes": [
+     "ALXH",
+     "ALKH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "alcohol",
-   "codes": [
-    "ALKH"
-   ]
+   "result": {
+    "codes": [
+     "ALKH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "alchoholic",
-   "codes": [
-    "ALXH",
-    "ALKH"
-   ]
+   "result": {
+    "codes": [
+     "ALXH",
+     "ALKH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "alcoholic",
-   "codes": [
-    "ALKH"
-   ]
+   "result": {
+    "codes": [
+     "ALKH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "allieve",
-   "codes": [
-    "ALF"
-   ]
+   "result": {
+    "codes": [
+     "ALF"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Martha",
-   "codes": [
-    "MR0",
-    "MRT"
-   ]
+   "result": {
+    "codes": [
+     "MR0",
+     "MRT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "MSLR",
-   "codes": [
-    "MSLR"
-   ]
+   "result": {
+    "codes": [
+     "MSLR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Frey",
-   "codes": [
-    "FR"
-   ]
+   "result": {
+    "codes": [
+     "FR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Spofford",
-   "codes": [
-    "SPFR"
-   ]
+   "result": {
+    "codes": [
+     "SPFR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "companies",
-   "codes": [
-    "KMPN"
-   ]
+   "result": {
+    "codes": [
+     "KMPN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Lippincott",
-   "codes": [
-    "LPNK"
-   ]
+   "result": {
+    "codes": [
+     "LPNK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "lazy",
-   "codes": [
-    "LS"
-   ]
+   "result": {
+    "codes": [
+     "LS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "chorus",
-   "codes": [
-    "KRS"
-   ]
+   "result": {
+    "codes": [
+     "KRS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "JPS",
-   "codes": [
-    "JPS",
-    "APS"
-   ]
+   "result": {
+    "codes": [
+     "JPS",
+     "APS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Gybbes",
-   "codes": [
-    "KPS",
-    "JPS"
-   ]
+   "result": {
+    "codes": [
+     "KPS",
+     "JPS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "TTHM",
-   "codes": [
-    "0M",
-    "TM"
-   ]
+   "result": {
+    "codes": [
+     "0M",
+     "TM"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "preceding",
-   "codes": [
-    "PRST"
-   ]
+   "result": {
+    "codes": [
+     "PRST"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "TRNT",
-   "codes": [
-    "TRNT"
-   ]
+   "result": {
+    "codes": [
+     "TRNT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Rachel",
-   "codes": [
-    "RXL",
-    "RKL"
-   ]
+   "result": {
+    "codes": [
+     "RXL",
+     "RKL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "AFPL",
-   "codes": [
-    "AFPL"
-   ]
+   "result": {
+    "codes": [
+     "AFPL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "de Hooch",
-   "codes": [
-    "TK"
-   ]
+   "result": {
+    "codes": [
+     "TK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "bajador",
-   "codes": [
-    "PJTR",
-    "PHTR"
-   ]
+   "result": {
+    "codes": [
+     "PJTR",
+     "PHTR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "ALSN",
-   "codes": [
-    "ALSN"
-   ]
+   "result": {
+    "codes": [
+     "ALSN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "febuary",
-   "codes": [
-    "FPR"
-   ]
+   "result": {
+    "codes": [
+     "FPR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "How",
-   "codes": [
-    "H",
-    "HF"
-   ]
+   "result": {
+    "codes": [
+     "H",
+     "HF"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "APLR",
-   "codes": [
-    "APLR"
-   ]
+   "result": {
+    "codes": [
+     "APLR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Mendenhall",
-   "codes": [
-    "MNTN"
-   ]
+   "result": {
+    "codes": [
+     "MNTN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "imbed",
-   "codes": [
-    "AMPT"
-   ]
+   "result": {
+    "codes": [
+     "AMPT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "permissible",
-   "codes": [
-    "PRMS"
-   ]
+   "result": {
+    "codes": [
+     "PRMS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "NKMP",
-   "codes": [
-    "NKMP"
-   ]
+   "result": {
+    "codes": [
+     "NKMP"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "FRFL",
-   "codes": [
-    "FRFL"
-   ]
+   "result": {
+    "codes": [
+     "FRFL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "APRP",
-   "codes": [
-    "APRP"
-   ]
+   "result": {
+    "codes": [
+     "APRP"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "MKML",
-   "codes": [
-    "MKML"
-   ]
+   "result": {
+    "codes": [
+     "MKML"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "AJNS",
-   "codes": [
-    "ANS"
-   ]
+   "result": {
+    "codes": [
+     "ANS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "colleaque",
-   "codes": [
-    "KLK"
-   ]
+   "result": {
+    "codes": [
+     "KLK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Laquer",
-   "codes": [
-    "LKR"
-   ]
+   "result": {
+    "codes": [
+     "LKR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "croke",
-   "codes": [
-    "KRK"
-   ]
+   "result": {
+    "codes": [
+     "KRK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Bronson",
-   "codes": [
-    "PRNS"
-   ]
+   "result": {
+    "codes": [
+     "PRNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "AFPR",
-   "codes": [
-    "AFPR"
-   ]
+   "result": {
+    "codes": [
+     "AFPR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Tillieres",
-   "codes": [
-    "TLRS"
-   ]
+   "result": {
+    "codes": [
+     "TLRS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "STNF",
-   "codes": [
-    "STNF"
-   ]
+   "result": {
+    "codes": [
+     "STNF"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Shute",
-   "codes": [
-    "XT"
-   ]
+   "result": {
+    "codes": [
+     "XT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "FR",
-   "codes": [
-    "FR"
-   ]
+   "result": {
+    "codes": [
+     "FR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Wilbur",
-   "codes": [
-    "ALPR",
-    "FLPR"
-   ]
+   "result": {
+    "codes": [
+     "ALPR",
+     "FLPR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "polypropalene",
-   "codes": [
-    "PLPR"
-   ]
+   "result": {
+    "codes": [
+     "PLPR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Müller",
-   "codes": [
-    "MLR"
-   ]
+   "result": {
+    "codes": [
+     "MLR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Mueller",
-   "codes": [
-    "MLR"
-   ]
+   "result": {
+    "codes": [
+     "MLR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Ærøskøbing",
-   "codes": [
-    "ARSK"
-   ]
+   "result": {
+    "codes": [
+     "ARSK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Łódź",
-   "codes": [
-    "LTS"
-   ]
+   "result": {
+    "codes": [
+     "LTS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Zoë Saldaña",
-   "codes": [
-    "SSLT"
-   ]
+   "result": {
+    "codes": [
+     "SSLT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "O'Brien",
-   "codes": [
-    "APRN"
-   ]
+   "result": {
+    "codes": [
+     "APRN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Smith-Jones",
-   "codes": [
-    "SM0J",
-    "XMTJ"
-   ]
+   "result": {
+    "codes": [
+     "SM0J",
+     "XMTJ"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "José García",
-   "codes": [
-    "HSKR"
-   ]
+   "result": {
+    "codes": [
+     "HSKR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "François",
-   "codes": [
-    "FRNS"
-   ]
+   "result": {
+    "codes": [
+     "FRNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Straße",
-   "codes": [
-    "STRS"
-   ]
+   "result": {
+    "codes": [
+     "STRS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Raj",
-   "codes": [
-    "RJ",
-    "R"
-   ]
+   "result": {
+    "codes": [
+     "RJ",
+     "R "
+    ]
+   },
+   "differs": {
+    "codes": "Commons Codec 1.23.0 gives a final J the alternate \" \" (DoubleMetaphone.handleJ: append('J', ' ')), a space inside the alternate code; the contract gives codes of letters only, so the alternate is the code without it"
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Kowalczyk",
-   "codes": [
-    "KLSK",
-    "KLXK"
-   ]
+   "result": {
+    "codes": [
+     "KLSK",
+     "KLXK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Schwarzenegger",
-   "codes": [
-    "XRSN",
-    "XFRT"
-   ]
+   "result": {
+    "codes": [
+     "XRSN",
+     "XFRT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "王小明",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Wang Xiaoming",
-   "codes": [
-    "ANKK",
-    "FNKK"
-   ]
+   "result": {
+    "codes": [
+     "ANKK",
+     "FNKK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Иванов",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "123",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "double_metaphone"
    },
    "value": "Marc-Antoine",
-   "codes": [
-    "MRKN"
-   ]
+   "result": {
+    "codes": [
+     "MRKN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "License",
-   "codes": [
-    "LACANS"
-   ]
+   "result": {
+    "codes": [
+     "LACANS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "AS IS",
-   "codes": [
-    "AS"
-   ]
+   "result": {
+    "codes": [
+     "AS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "MACINTOSH",
-   "codes": [
-    "MCANT"
-   ]
+   "result": {
+    "codes": [
+     "MCANT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "MCANT",
-   "codes": [
-    "MCAD"
-   ]
+   "result": {
+    "codes": [
+     "MCAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "KNUTH",
-   "codes": [
-    "NAT"
-   ]
+   "result": {
+    "codes": [
+     "NAT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "NAT",
-   "codes": [
-    "NAT"
-   ]
+   "result": {
+    "codes": [
+     "NAT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "KOEHN",
-   "codes": [
-    "CAN"
-   ]
+   "result": {
+    "codes": [
+     "CAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "CAN",
-   "codes": [
-    "CAN"
-   ]
+   "result": {
+    "codes": [
+     "CAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "PHILLIPSON",
-   "codes": [
-    "FALAPS"
-   ]
+   "result": {
+    "codes": [
+     "FALAPS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "FALAPSAN",
-   "codes": [
-    "FALAPS"
-   ]
+   "result": {
+    "codes": [
+     "FALAPS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "PFEISTER",
-   "codes": [
-    "FASTAR"
-   ]
+   "result": {
+    "codes": [
+     "FASTAR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "FASTAR",
-   "codes": [
-    "FASTAR"
-   ]
+   "result": {
+    "codes": [
+     "FASTAR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "SCHOENHOEFT",
-   "codes": [
-    "SANAFT"
-   ]
+   "result": {
+    "codes": [
+     "SANAFT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "SANAFT",
-   "codes": [
-    "SANAFT"
-   ]
+   "result": {
+    "codes": [
+     "SANAFT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "MCKEE",
-   "codes": [
-    "MCY"
-   ]
+   "result": {
+    "codes": [
+     "MCY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "MCY",
-   "codes": [
-    "MCY"
-   ]
+   "result": {
+    "codes": [
+     "MCY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "MACKIE",
-   "codes": [
-    "MCY"
-   ]
+   "result": {
+    "codes": [
+     "MCY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "HEITSCHMIDT",
-   "codes": [
-    "HATSNA"
-   ]
+   "result": {
+    "codes": [
+     "HATSNA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "HATSNAD",
-   "codes": [
-    "HATSNA"
-   ]
+   "result": {
+    "codes": [
+     "HATSNA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "BART",
-   "codes": [
-    "BAD"
-   ]
+   "result": {
+    "codes": [
+     "BAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "BAD",
-   "codes": [
-    "BAD"
-   ]
+   "result": {
+    "codes": [
+     "BAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "HURD",
-   "codes": [
-    "HAD"
-   ]
+   "result": {
+    "codes": [
+     "HAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "HAD",
-   "codes": [
-    "HAD"
-   ]
+   "result": {
+    "codes": [
+     "HAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "HUNT",
-   "codes": [
-    "HAD"
-   ]
+   "result": {
+    "codes": [
+     "HAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "WESTERLUND",
-   "codes": [
-    "WASTAR"
-   ]
+   "result": {
+    "codes": [
+     "WASTAR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "WASTARLAD",
-   "codes": [
-    "WASTAR"
-   ]
+   "result": {
+    "codes": [
+     "WASTAR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "CASSTEVENS",
-   "codes": [
-    "CASTAF"
-   ]
+   "result": {
+    "codes": [
+     "CASTAF"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "CASTAFAN",
-   "codes": [
-    "CASTAF"
-   ]
+   "result": {
+    "codes": [
+     "CASTAF"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "VASQUEZ",
-   "codes": [
-    "VASG"
-   ]
+   "result": {
+    "codes": [
+     "VASG"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "VASG",
-   "codes": [
-    "VASG"
-   ]
+   "result": {
+    "codes": [
+     "VASG"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "FRAZIER",
-   "codes": [
-    "FRASAR"
-   ]
+   "result": {
+    "codes": [
+     "FRASAR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "FRASAR",
-   "codes": [
-    "FRASAR"
-   ]
+   "result": {
+    "codes": [
+     "FRASAR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "BOWMAN",
-   "codes": [
-    "BANAN"
-   ]
+   "result": {
+    "codes": [
+     "BANAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "BANAN",
-   "codes": [
-    "BANAN"
-   ]
+   "result": {
+    "codes": [
+     "BANAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "MCKNIGHT",
-   "codes": [
-    "MCNAGT"
-   ]
+   "result": {
+    "codes": [
+     "MCNAGT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "MCNAGT",
-   "codes": [
-    "MCNAGT"
-   ]
+   "result": {
+    "codes": [
+     "MCNAGT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "RICKERT",
-   "codes": [
-    "RACAD"
-   ]
+   "result": {
+    "codes": [
+     "RACAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "RACAD",
-   "codes": [
-    "RACAD"
-   ]
+   "result": {
+    "codes": [
+     "RACAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "DEUTSCH",
-   "codes": [
-    "DAT"
-   ]
+   "result": {
+    "codes": [
+     "DAT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "DAT",
-   "codes": [
-    "DAT"
-   ]
+   "result": {
+    "codes": [
+     "DAT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "FASY",
-   "codes": [
-    "FASY"
-   ]
+   "result": {
+    "codes": [
+     "FASY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Capp",
-   "codes": [
-    "CAP"
-   ]
+   "result": {
+    "codes": [
+     "CAP"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "FX",
-   "codes": [
-    "FX"
-   ]
+   "result": {
+    "codes": [
+     "FX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "WASTFAL",
-   "codes": [
-    "WASTFA"
-   ]
+   "result": {
+    "codes": [
+     "WASTFA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "NX",
-   "codes": [
-    "NX"
-   ]
+   "result": {
+    "codes": [
+     "NX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "DAD",
-   "codes": [
-    "DAD"
-   ]
+   "result": {
+    "codes": [
+     "DAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Dent",
-   "codes": [
-    "DAD"
-   ]
+   "result": {
+    "codes": [
+     "DAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Truman",
-   "codes": [
-    "TRANAN"
-   ]
+   "result": {
+    "codes": [
+     "TRANAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XZ",
-   "codes": [
-    "X"
-   ]
+   "result": {
+    "codes": [
+     "X"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Cope",
-   "codes": [
-    "CAP"
-   ]
+   "result": {
+    "codes": [
+     "CAP"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XAX",
-   "codes": [
-    "XAX"
-   ]
+   "result": {
+    "codes": [
+     "XAX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Dionne",
-   "codes": [
-    "DAN"
-   ]
+   "result": {
+    "codes": [
+     "DAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XEX",
-   "codes": [
-    "XAX"
-   ]
+   "result": {
+    "codes": [
+     "XAX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XA",
-   "codes": [
-    "X"
-   ]
+   "result": {
+    "codes": [
+     "X"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XY",
-   "codes": [
-    "XY"
-   ]
+   "result": {
+    "codes": [
+     "XY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Smith",
-   "codes": [
-    "SNAT"
-   ]
+   "result": {
+    "codes": [
+     "SNAT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "WESTPHAL",
-   "codes": [
-    "WASTFA"
-   ]
+   "result": {
+    "codes": [
+     "WASTFA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XQ",
-   "codes": [
-    "XG"
-   ]
+   "result": {
+    "codes": [
+     "XG"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "othersCases",
-   "codes": [
-    "OTARSC"
-   ]
+   "result": {
+    "codes": [
+     "OTARSC"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "O'Donnel",
-   "codes": [
-    "ODANAL"
-   ]
+   "result": {
+    "codes": [
+     "ODANAL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Copp",
-   "codes": [
-    "CAP"
-   ]
+   "result": {
+    "codes": [
+     "CAP"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "KX",
-   "codes": [
-    "CX"
-   ]
+   "result": {
+    "codes": [
+     "CX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XS",
-   "codes": [
-    "X"
-   ]
+   "result": {
+    "codes": [
+     "X"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "RASAN",
-   "codes": [
-    "RASAN"
-   ]
+   "result": {
+    "codes": [
+     "RASAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Brown",
-   "codes": [
-    "BRAN"
-   ]
+   "result": {
+    "codes": [
+     "BRAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XSS",
-   "codes": [
-    "X"
-   ]
+   "result": {
+    "codes": [
+     "X"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "MCX",
-   "codes": [
-    "MCX"
-   ]
+   "result": {
+    "codes": [
+     "MCX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XDT",
-   "codes": [
-    "XD"
-   ]
+   "result": {
+    "codes": [
+     "XD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XIE",
-   "codes": [
-    "XY"
-   ]
+   "result": {
+    "codes": [
+     "XY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "YAMADA",
-   "codes": [
-    "YANAD"
-   ]
+   "result": {
+    "codes": [
+     "YANAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "SX",
-   "codes": [
-    "SX"
-   ]
+   "result": {
+    "codes": [
+     "SX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Kipp",
-   "codes": [
-    "CAP"
-   ]
+   "result": {
+    "codes": [
+     "CAP"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "SCHX",
-   "codes": [
-    "SX"
-   ]
+   "result": {
+    "codes": [
+     "SX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XM",
-   "codes": [
-    "XN"
-   ]
+   "result": {
+    "codes": [
+     "XN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "MACX",
-   "codes": [
-    "MCX"
-   ]
+   "result": {
+    "codes": [
+     "MCX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XAY",
-   "codes": [
-    "XY"
-   ]
+   "result": {
+    "codes": [
+     "XY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "XN",
-   "codes": [
-    "XN"
-   ]
+   "result": {
+    "codes": [
+     "XN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Dane",
-   "codes": [
-    "DAN"
-   ]
+   "result": {
+    "codes": [
+     "DAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "FAL",
-   "codes": [
-    "FAL"
-   ]
+   "result": {
+    "codes": [
+     "FAL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Dean",
-   "codes": [
-    "DAN"
-   ]
+   "result": {
+    "codes": [
+     "DAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Worthy",
-   "codes": [
-    "WARTY"
-   ]
+   "result": {
+    "codes": [
+     "WARTY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Ogata",
-   "codes": [
-    "OGAT"
-   ]
+   "result": {
+    "codes": [
+     "OGAT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "montgomery",
-   "codes": [
-    "MANTGA"
-   ]
+   "result": {
+    "codes": [
+     "MANTGA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Costales",
-   "codes": [
-    "CASTAL"
-   ]
+   "result": {
+    "codes": [
+     "CASTAL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Tu",
-   "codes": [
-    "T"
-   ]
+   "result": {
+    "codes": [
+     "T"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "martincevic",
-   "codes": [
-    "MARTAN"
-   ]
+   "result": {
+    "codes": [
+     "MARTAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Catherine",
-   "codes": [
-    "CATARA"
-   ]
+   "result": {
+    "codes": [
+     "CATARA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Katherine",
-   "codes": [
-    "CATARA"
-   ]
+   "result": {
+    "codes": [
+     "CATARA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Katerina",
-   "codes": [
-    "CATARA"
-   ]
+   "result": {
+    "codes": [
+     "CATARA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Johnathan",
-   "codes": [
-    "JANATA"
-   ]
+   "result": {
+    "codes": [
+     "JANATA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Jonathan",
-   "codes": [
-    "JANATA"
-   ]
+   "result": {
+    "codes": [
+     "JANATA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "John",
-   "codes": [
-    "JAN"
-   ]
+   "result": {
+    "codes": [
+     "JAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Teresa",
-   "codes": [
-    "TARAS"
-   ]
+   "result": {
+    "codes": [
+     "TARAS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Theresa",
-   "codes": [
-    "TARAS"
-   ]
+   "result": {
+    "codes": [
+     "TARAS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Jessica",
-   "codes": [
-    "JASAC"
-   ]
+   "result": {
+    "codes": [
+     "JASAC"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Joshua",
-   "codes": [
-    "JAS"
-   ]
+   "result": {
+    "codes": [
+     "JAS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Bosch",
-   "codes": [
-    "B"
-   ]
+   "result": {
+    "codes": [
+     "B"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Lapher",
-   "codes": [
-    "LAFAR"
-   ]
+   "result": {
+    "codes": [
+     "LAFAR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "wiyh",
-   "codes": [
-    "WY"
-   ]
+   "result": {
+    "codes": [
+     "WY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "MacArthur",
-   "codes": [
-    "MCARTA"
-   ]
+   "result": {
+    "codes": [
+     "MCARTA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Pheenard",
-   "codes": [
-    "FANAD"
-   ]
+   "result": {
+    "codes": [
+     "FANAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Schmittie",
-   "codes": [
-    "SNATY"
-   ]
+   "result": {
+    "codes": [
+     "SNATY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Knaqze",
-   "codes": [
-    "NAGS"
-   ]
+   "result": {
+    "codes": [
+     "NAGS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Knokno",
-   "codes": [
-    "NAN"
-   ]
+   "result": {
+    "codes": [
+     "NAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Knoko",
-   "codes": [
-    "NAC"
-   ]
+   "result": {
+    "codes": [
+     "NAC"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Macaw",
-   "codes": [
-    "MC"
-   ]
+   "result": {
+    "codes": [
+     "MC"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "T",
-   "codes": [
-    "T"
-   ]
+   "result": {
+    "codes": [
+     "T"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "S",
-   "codes": [
-    "S"
-   ]
+   "result": {
+    "codes": [
+     "S"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "P",
-   "codes": [
-    "P"
-   ]
+   "result": {
+    "codes": [
+     "P"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "K",
-   "codes": [
-    "C"
-   ]
+   "result": {
+    "codes": [
+     "C"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "M",
-   "codes": [
-    "M"
-   ]
+   "result": {
+    "codes": [
+     "M"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "E",
-   "codes": [
-    "E"
-   ]
+   "result": {
+    "codes": [
+     "E"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "SARAH",
-   "codes": [
-    "SAR"
-   ]
+   "result": {
+    "codes": [
+     "SAR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "ç",
-   "codes": [
-    "C"
-   ]
+   "result": {
+    "codes": [
+     "C"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Müller",
-   "codes": [
-    "MALAR"
-   ]
+   "result": {
+    "codes": [
+     "MALAR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Mueller",
-   "codes": [
-    "MALAR"
-   ]
+   "result": {
+    "codes": [
+     "MALAR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Ærøskøbing",
-   "codes": [
-    "ARASCA"
-   ]
+   "result": {
+    "codes": [
+     "ARASCA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Łódź",
-   "codes": [
-    "LAD"
-   ]
+   "result": {
+    "codes": [
+     "LAD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Zoë Saldaña",
-   "codes": [
-    "ZASALD"
-   ]
+   "result": {
+    "codes": [
+     "ZASALD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "O'Brien",
-   "codes": [
-    "OBRAN"
-   ]
+   "result": {
+    "codes": [
+     "OBRAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Smith-Jones",
-   "codes": [
-    "SNATJA"
-   ]
+   "result": {
+    "codes": [
+     "SNATJA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "José García",
-   "codes": [
-    "JASAGA"
-   ]
+   "result": {
+    "codes": [
+     "JASAGA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "François",
-   "codes": [
-    "FRANC"
-   ]
+   "result": {
+    "codes": [
+     "FRANC"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Straße",
-   "codes": [
-    "STRAS"
-   ]
+   "result": {
+    "codes": [
+     "STRAS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Raj",
-   "codes": [
-    "RAJ"
-   ]
+   "result": {
+    "codes": [
+     "RAJ"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Kowalczyk",
-   "codes": [
-    "CALCSY"
-   ]
+   "result": {
+    "codes": [
+     "CALCSY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Schwarzenegger",
-   "codes": [
-    "SWARSA"
-   ]
+   "result": {
+    "codes": [
+     "SWARSA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "王小明",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Wang Xiaoming",
-   "codes": [
-    "WANGXA"
-   ]
+   "result": {
+    "codes": [
+     "WANGXA"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Иванов",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "123",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "nysiis"
    },
    "value": "Marc-Antoine",
-   "codes": [
-    "MARCAN"
-   ]
+   "result": {
+    "codes": [
+     "MARCAN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "License",
-   "codes": [
-    "LCNS"
-   ]
+   "result": {
+    "codes": [
+     "LCNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "AS IS",
-   "codes": [
-    "AS"
-   ]
+   "result": {
+    "codes": [
+     "AS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "corner case",
-   "codes": [
-    "CRNRCS"
-   ]
+   "result": {
+    "codes": [
+     "CRNRCS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "lowercase accents",
-   "codes": [
-    "LWRNTS"
-   ]
+   "result": {
+    "codes": [
+     "LWRNTS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "áéíóú",
-   "codes": [
-    "A"
-   ]
+   "result": {
+    "codes": [
+     "A"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "aeiou",
-   "codes": [
-    "A"
-   ]
+   "result": {
+    "codes": [
+     "A"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "comprehensive accent mix",
-   "codes": [
-    "CMPTMX"
-   ]
+   "result": {
+    "codes": [
+     "CMPTMX"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "äëöüßÄËÖÜñÑà",
-   "codes": [
-    "ASN"
-   ]
+   "result": {
+    "codes": [
+     "ASN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "aeoußAEOUnNa",
-   "codes": [
-    "ASN"
-   ]
+   "result": {
+    "codes": [
+     "ASN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "preserves punctuation",
-   "codes": [
-    "PRSCTN"
-   ]
+   "result": {
+    "codes": [
+     "PRSCTN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "empty input",
-   "codes": [
-    "EMPNPT"
-   ]
+   "result": {
+    "codes": [
+     "EMPNPT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "null input",
-   "codes": [
-    "NLNPT"
-   ]
+   "result": {
+    "codes": [
+     "NLNPT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "preserves case",
-   "codes": [
-    "PRSSCS"
-   ]
+   "result": {
+    "codes": [
+     "PRSSCS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "ÁeíÓuu",
-   "codes": [
-    "A"
-   ]
+   "result": {
+    "codes": [
+     "A"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "AeiOuu",
-   "codes": [
-    "A"
-   ]
+   "result": {
+    "codes": [
+     "A"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "preserves spaces",
-   "codes": [
-    "PRSPCS"
-   ]
+   "result": {
+    "codes": [
+     "PRSPCS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "unaccented input",
-   "codes": [
-    "UNCNPT"
-   ]
+   "result": {
+    "codes": [
+     "UNCNPT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "HARPER",
-   "codes": [
-    "HRPR"
-   ]
+   "result": {
+    "codes": [
+     "HRPR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "HRPR",
-   "codes": [
-    "HRPR"
-   ]
+   "result": {
+    "codes": [
+     "HRPR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "single letter",
-   "codes": [
-    "SNGLTR"
-   ]
+   "result": {
+    "codes": [
+     "SNGLTR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Smith",
-   "codes": [
-    "SMTH"
-   ]
+   "result": {
+    "codes": [
+     "SMTH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "SMTH",
-   "codes": [
-    "SMTH"
-   ]
+   "result": {
+    "codes": [
+     "SMTH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Smyth",
-   "codes": [
-    "SMYTH"
-   ]
+   "result": {
+    "codes": [
+     "SMYTH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "SMYTH",
-   "codes": [
-    "SMYTH"
-   ]
+   "result": {
+    "codes": [
+     "SMYTH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "single space",
-   "codes": [
-    "SNGSPC"
-   ]
+   "result": {
+    "codes": [
+     "SNGSPC"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "AIDAN",
-   "codes": [
-    "ADN"
-   ]
+   "result": {
+    "codes": [
+     "ADN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "ADN",
-   "codes": [
-    "ADN"
-   ]
+   "result": {
+    "codes": [
+     "ADN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "DECLAN",
-   "codes": [
-    "DCLN"
-   ]
+   "result": {
+    "codes": [
+     "DCLN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "DCLN",
-   "codes": [
-    "DCLN"
-   ]
+   "result": {
+    "codes": [
+     "DCLN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "ALESSANDRA",
-   "codes": [
-    "ALSNDR"
-   ]
+   "result": {
+    "codes": [
+     "ALSNDR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "ALSSNDR",
-   "codes": [
-    "ALSNDR"
-   ]
+   "result": {
+    "codes": [
+     "ALSNDR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "THISISATEST",
-   "codes": [
-    "THSTST"
-   ]
+   "result": {
+    "codes": [
+     "THSTST"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Brian",
-   "codes": [
-    "BRN"
-   ]
+   "result": {
+    "codes": [
+     "BRN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Bryan",
-   "codes": [
-    "BRYN"
-   ]
+   "result": {
+    "codes": [
+     "BRYN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Burns",
-   "codes": [
-    "BRNS"
-   ]
+   "result": {
+    "codes": [
+     "BRNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Bourne",
-   "codes": [
-    "BRN"
-   ]
+   "result": {
+    "codes": [
+     "BRN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Catherine",
-   "codes": [
-    "CTHRN"
-   ]
+   "result": {
+    "codes": [
+     "CTHRN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Kathryn",
-   "codes": [
-    "KTHRYN"
-   ]
+   "result": {
+    "codes": [
+     "KTHRYN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "C-olín",
-   "codes": [
-    "CLN"
-   ]
+   "result": {
+    "codes": [
+     "CLN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Sean",
-   "codes": [
-    "SN"
-   ]
+   "result": {
+    "codes": [
+     "SN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Moskowitz",
-   "codes": [
-    "MSKWTZ"
-   ]
+   "result": {
+    "codes": [
+     "MSKWTZ"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "ALEXANDER",
-   "codes": [
-    "ALXNDR"
-   ]
+   "result": {
+    "codes": [
+     "ALXNDR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Oonagh",
-   "codes": [
-    "ONGH"
-   ]
+   "result": {
+    "codes": [
+     "ONGH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Stephen",
-   "codes": [
-    "STPHN"
-   ]
+   "result": {
+    "codes": [
+     "STPHN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Al",
-   "codes": [
-    "AL"
-   ]
+   "result": {
+    "codes": [
+     "AL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Ed",
-   "codes": [
-    "ED"
-   ]
+   "result": {
+    "codes": [
+     "ED"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "McGowan",
-   "codes": [
-    "MCGWN"
-   ]
+   "result": {
+    "codes": [
+     "MCGWN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Zach",
-   "codes": [
-    "ZCH"
-   ]
+   "result": {
+    "codes": [
+     "ZCH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Super-Lyn",
-   "codes": [
-    "SPRLYN"
-   ]
+   "result": {
+    "codes": [
+     "SPRLYN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "accentRemovalCases",
-   "codes": [
-    "ACNLCS"
-   ]
+   "result": {
+    "codes": [
+     "ACNLCS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Aleder",
-   "codes": [
-    "ALDR"
-   ]
+   "result": {
+    "codes": [
+     "ALDR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Zacharia",
-   "codes": [
-    "ZCHR"
-   ]
+   "result": {
+    "codes": [
+     "ZCHR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Peterson",
-   "codes": [
-    "PTRSN"
-   ]
+   "result": {
+    "codes": [
+     "PTRSN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Úna",
-   "codes": [
-    "UN"
-   ]
+   "result": {
+    "codes": [
+     "UN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "encodingCases",
-   "codes": [
-    "ENCGCS"
-   ]
+   "result": {
+    "codes": [
+     "ENCGCS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Moskovitz",
-   "codes": [
-    "MSKVTZ"
-   ]
+   "result": {
+    "codes": [
+     "MSKVTZ"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Franciszek",
-   "codes": [
-    "FRNSZK"
-   ]
+   "result": {
+    "codes": [
+     "FRNSZK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Frances",
-   "codes": [
-    "FRNCS"
-   ]
+   "result": {
+    "codes": [
+     "FRNCS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Pete",
-   "codes": [
-    "PT"
-   ]
+   "result": {
+    "codes": [
+     "PT"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Sofia",
-   "codes": [
-    "SF"
-   ]
+   "result": {
+    "codes": [
+     "SF"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "John",
-   "codes": [
-    "JHN"
-   ]
+   "result": {
+    "codes": [
+     "JHN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Lynch",
-   "codes": [
-    "LYNCH"
-   ]
+   "result": {
+    "codes": [
+     "LYNCH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Peters",
-   "codes": [
-    "PTRS"
-   ]
+   "result": {
+    "codes": [
+     "PTRS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Oona",
-   "codes": [
-    "ON"
-   ]
+   "result": {
+    "codes": [
+     "ON"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Murphy",
-   "codes": [
-    "MRPHY"
-   ]
+   "result": {
+    "codes": [
+     "MRPHY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Alessandro",
-   "codes": [
-    "ALSNDR"
-   ]
+   "result": {
+    "codes": [
+     "ALSNDR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "LEVINSKI",
-   "codes": [
-    "LVNSK"
-   ]
+   "result": {
+    "codes": [
+     "LVNSK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "MISISIPI",
-   "codes": [
-    "MSP"
-   ]
+   "result": {
+    "codes": [
+     "MSP"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "BEETLE",
-   "codes": [
-    "BTL"
-   ]
+   "result": {
+    "codes": [
+     "BTL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Sam",
-   "codes": [
-    "SM"
-   ]
+   "result": {
+    "codes": [
+     "SM"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Alexzander",
-   "codes": [
-    "ALXNDR"
-   ]
+   "result": {
+    "codes": [
+     "ALXNDR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "o'muireadhaigh",
-   "codes": [
-    "OMRHGH"
-   ]
+   "result": {
+    "codes": [
+     "OMRHGH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "LEWINSKY",
-   "codes": [
-    "LWNSKY"
-   ]
+   "result": {
+    "codes": [
+     "LWNSKY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "test",
-   "codes": [
-    "TST"
-   ]
+   "result": {
+    "codes": [
+     "TST"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Uhrbach",
-   "codes": [
-    "UHRBCH"
-   ]
+   "result": {
+    "codes": [
+     "UHRBCH"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Halley",
-   "codes": [
-    "HLY"
-   ]
+   "result": {
+    "codes": [
+     "HLY"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "SZLAMAWICZ",
-   "codes": [
-    "SZLWCZ"
-   ]
+   "result": {
+    "codes": [
+     "SZLWCZ"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "LIPSHITZ",
-   "codes": [
-    "LPSHTZ"
-   ]
+   "result": {
+    "codes": [
+     "LPSHTZ"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "BUBLE",
-   "codes": [
-    "BL"
-   ]
+   "result": {
+    "codes": [
+     "BL"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "LIPPSZYC",
-   "codes": [
-    "LPSZYC"
-   ]
+   "result": {
+    "codes": [
+     "LPSZYC"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Byrne",
-   "codes": [
-    "BYRN"
-   ]
+   "result": {
+    "codes": [
+     "BYRN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Boern",
-   "codes": [
-    "BRN"
-   ]
+   "result": {
+    "codes": [
+     "BRN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Kathrynoglin",
-   "codes": [
-    "KTHGLN"
-   ]
+   "result": {
+    "codes": [
+     "KTHGLN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Ad",
-   "codes": [
-    "AD"
-   ]
+   "result": {
+    "codes": [
+     "AD"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "William",
-   "codes": [
-    "WLM"
-   ]
+   "result": {
+    "codes": [
+     "WLM"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "ä",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Frédéric",
-   "codes": [
-    "FRDRC"
-   ]
+   "result": {
+    "codes": [
+     "FRDRC"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Müller",
-   "codes": [
-    "MLR"
-   ]
+   "result": {
+    "codes": [
+     "MLR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Mueller",
-   "codes": [
-    "MLR"
-   ]
+   "result": {
+    "codes": [
+     "MLR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Ærøskøbing",
-   "codes": [
-    "ARSBNG"
-   ]
+   "result": {
+    "codes": [
+     "ARSBNG"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Łódź",
-   "codes": [
-    "LDZ"
-   ]
+   "result": {
+    "codes": [
+     "LDZ"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Zoë Saldaña",
-   "codes": [
-    "ZSLDN"
-   ]
+   "result": {
+    "codes": [
+     "ZSLDN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "O'Brien",
-   "codes": [
-    "OBRN"
-   ]
+   "result": {
+    "codes": [
+     "OBRN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Smith-Jones",
-   "codes": [
-    "SMTJNS"
-   ]
+   "result": {
+    "codes": [
+     "SMTJNS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "José García",
-   "codes": [
-    "JSGRC"
-   ]
+   "result": {
+    "codes": [
+     "JSGRC"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "François",
-   "codes": [
-    "FRNCS"
-   ]
+   "result": {
+    "codes": [
+     "FRNCS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Straße",
-   "codes": [
-    "STRS"
-   ]
+   "result": {
+    "codes": [
+     "STRS"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Raj",
-   "codes": [
-    "RJ"
-   ]
+   "result": {
+    "codes": [
+     "RJ"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Kowalczyk",
-   "codes": [
-    "KWLZYK"
-   ]
+   "result": {
+    "codes": [
+     "KWLZYK"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Schwarzenegger",
-   "codes": [
-    "SCHNGR"
-   ]
+   "result": {
+    "codes": [
+     "SCHNGR"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "王小明",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Wang Xiaoming",
-   "codes": [
-    "WNGMNG"
-   ]
+   "result": {
+    "codes": [
+     "WNGMNG"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Иванов",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "123",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "match_rating"
    },
    "value": "Marc-Antoine",
-   "codes": [
-    "MRCNTN"
-   ]
+   "result": {
+    "codes": [
+     "MRCNTN"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "License",
-   "codes": [
-    "5868"
-   ]
+   "result": {
+    "codes": [
+     "5868"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "AS IS",
-   "codes": [
-    "08"
-   ]
+   "result": {
+    "codes": [
+     "08"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Aabjoe",
-   "codes": [
-    "01"
-   ]
+   "result": {
+    "codes": [
+     "01"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Aaclan",
-   "codes": [
-    "0856"
-   ]
+   "result": {
+    "codes": [
+     "0856"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Aychlmajr",
-   "codes": [
-    "04567"
-   ]
+   "result": {
+    "codes": [
+     "04567"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "aa",
-   "codes": [
-    "0"
-   ]
+   "result": {
+    "codes": [
+     "0"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "ha",
-   "codes": [
-    "0"
-   ]
+   "result": {
+    "codes": [
+     "0"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "aha",
-   "codes": [
-    "0"
-   ]
+   "result": {
+    "codes": [
+     "0"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "ph",
-   "codes": [
-    "3"
-   ]
+   "result": {
+    "codes": [
+     "3"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "ax",
-   "codes": [
-    "048"
-   ]
+   "result": {
+    "codes": [
+     "048"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "cx",
-   "codes": [
-    "48"
-   ]
+   "result": {
+    "codes": [
+     "48"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "cl",
-   "codes": [
-    "45"
-   ]
+   "result": {
+    "codes": [
+     "45"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "acl",
-   "codes": [
-    "085"
-   ]
+   "result": {
+    "codes": [
+     "085"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "mn",
-   "codes": [
-    "6"
-   ]
+   "result": {
+    "codes": [
+     "6"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "mÜller",
-   "codes": [
-    "657"
-   ]
+   "result": {
+    "codes": [
+     "657"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "müller",
-   "codes": [
-    "657"
-   ]
+   "result": {
+    "codes": [
+     "657"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "schmidt",
-   "codes": [
-    "862"
-   ]
+   "result": {
+    "codes": [
+     "862"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "schneider",
-   "codes": [
-    "8627"
-   ]
+   "result": {
+    "codes": [
+     "8627"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "fischer",
-   "codes": [
-    "387"
-   ]
+   "result": {
+    "codes": [
+     "387"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "weber",
-   "codes": [
-    "317"
-   ]
+   "result": {
+    "codes": [
+     "317"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "wagner",
-   "codes": [
-    "3467"
-   ]
+   "result": {
+    "codes": [
+     "3467"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "becker",
-   "codes": [
-    "147"
-   ]
+   "result": {
+    "codes": [
+     "147"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "hoffmann",
-   "codes": [
-    "036"
-   ]
+   "result": {
+    "codes": [
+     "036"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "schÄfer",
-   "codes": [
-    "837"
-   ]
+   "result": {
+    "codes": [
+     "837"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "schäfer",
-   "codes": [
-    "837"
-   ]
+   "result": {
+    "codes": [
+     "837"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Breschnew",
-   "codes": [
-    "17863"
-   ]
+   "result": {
+    "codes": [
+     "17863"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Wikipedia",
-   "codes": [
-    "3412"
-   ]
+   "result": {
+    "codes": [
+     "3412"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "peter",
-   "codes": [
-    "127"
-   ]
+   "result": {
+    "codes": [
+     "127"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "pharma",
-   "codes": [
-    "376"
-   ]
+   "result": {
+    "codes": [
+     "376"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "mönchengladbach",
-   "codes": [
-    "64645214"
-   ]
+   "result": {
+    "codes": [
+     "64645214"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "deutsch",
-   "codes": [
-    "28"
-   ]
+   "result": {
+    "codes": [
+     "28"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "deutz",
-   "codes": [
-    "28"
-   ]
+   "result": {
+    "codes": [
+     "28"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "hamburg",
-   "codes": [
-    "06174"
-   ]
+   "result": {
+    "codes": [
+     "06174"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "hannover",
-   "codes": [
-    "0637"
-   ]
+   "result": {
+    "codes": [
+     "0637"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "christstollen",
-   "codes": [
-    "478256"
-   ]
+   "result": {
+    "codes": [
+     "478256"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Xanthippe",
-   "codes": [
-    "48621"
-   ]
+   "result": {
+    "codes": [
+     "48621"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Zacharias",
-   "codes": [
-    "8478"
-   ]
+   "result": {
+    "codes": [
+     "8478"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Holzbau",
-   "codes": [
-    "0581"
-   ]
+   "result": {
+    "codes": [
+     "0581"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "matsch",
-   "codes": [
-    "68"
-   ]
+   "result": {
+    "codes": [
+     "68"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "matz",
-   "codes": [
-    "68"
-   ]
+   "result": {
+    "codes": [
+     "68"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Arbeitsamt",
-   "codes": [
-    "071862"
-   ]
+   "result": {
+    "codes": [
+     "071862"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Eberhard",
-   "codes": [
-    "0172"
-   ]
+   "result": {
+    "codes": [
+     "0172"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Eberhardt",
-   "codes": [
-    "0172"
-   ]
+   "result": {
+    "codes": [
+     "0172"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Celsius",
-   "codes": [
-    "858"
-   ]
+   "result": {
+    "codes": [
+     "858"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Ace",
-   "codes": [
-    "08"
-   ]
+   "result": {
+    "codes": [
+     "08"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "shch",
-   "codes": [
-    "84"
-   ]
+   "result": {
+    "codes": [
+     "84"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "xch",
-   "codes": [
-    "484"
-   ]
+   "result": {
+    "codes": [
+     "484"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "heithabu",
-   "codes": [
-    "021"
-   ]
+   "result": {
+    "codes": [
+     "021"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Muller",
-   "codes": [
-    "657"
-   ]
+   "result": {
+    "codes": [
+     "657"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Müller",
-   "codes": [
-    "657"
-   ]
+   "result": {
+    "codes": [
+     "657"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Meyer",
-   "codes": [
-    "67"
-   ]
+   "result": {
+    "codes": [
+     "67"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Mayr",
-   "codes": [
-    "67"
-   ]
+   "result": {
+    "codes": [
+     "67"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "house",
-   "codes": [
-    "08"
-   ]
+   "result": {
+    "codes": [
+     "08"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "House",
-   "codes": [
-    "08"
-   ]
+   "result": {
+    "codes": [
+     "08"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Haus",
-   "codes": [
-    "08"
-   ]
+   "result": {
+    "codes": [
+     "08"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "ganz",
-   "codes": [
-    "468"
-   ]
+   "result": {
+    "codes": [
+     "468"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Gans",
-   "codes": [
-    "468"
-   ]
+   "result": {
+    "codes": [
+     "468"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Gänse",
-   "codes": [
-    "468"
-   ]
+   "result": {
+    "codes": [
+     "468"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Miyagi",
-   "codes": [
-    "64"
-   ]
+   "result": {
+    "codes": [
+     "64"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Miyako",
-   "codes": [
-    "64"
-   ]
+   "result": {
+    "codes": [
+     "64"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Fehler",
-   "codes": [
-    "357"
-   ]
+   "result": {
+    "codes": [
+     "357"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "bergisch-gladbach",
-   "codes": [
-    "174845214"
-   ]
+   "result": {
+    "codes": [
+     "174845214"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Müller-Lüdenscheidt",
-   "codes": [
-    "65752682"
-   ]
+   "result": {
+    "codes": [
+     "65752682"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Test test",
-   "codes": [
-    "28282"
-   ]
+   "result": {
+    "codes": [
+     "28282"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Testtest",
-   "codes": [
-    "28282"
-   ]
+   "result": {
+    "codes": [
+     "28282"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Test-test",
-   "codes": [
-    "28282"
-   ]
+   "result": {
+    "codes": [
+     "28282"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "mella",
-   "codes": [
-    "65"
-   ]
+   "result": {
+    "codes": [
+     "65"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "milah",
-   "codes": [
-    "65"
-   ]
+   "result": {
+    "codes": [
+     "65"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "moulla",
-   "codes": [
-    "65"
-   ]
+   "result": {
+    "codes": [
+     "65"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "mellah",
-   "codes": [
-    "65"
-   ]
+   "result": {
+    "codes": [
+     "65"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "muehle",
-   "codes": [
-    "65"
-   ]
+   "result": {
+    "codes": [
+     "65"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "mule",
-   "codes": [
-    "65"
-   ]
+   "result": {
+    "codes": [
+     "65"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Meier",
-   "codes": [
-    "67"
-   ]
+   "result": {
+    "codes": [
+     "67"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Maier",
-   "codes": [
-    "67"
-   ]
+   "result": {
+    "codes": [
+     "67"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Mair",
-   "codes": [
-    "67"
-   ]
+   "result": {
+    "codes": [
+     "67"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Meyr",
-   "codes": [
-    "67"
-   ]
+   "result": {
+    "codes": [
+     "67"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Mejer",
-   "codes": [
-    "67"
-   ]
+   "result": {
+    "codes": [
+     "67"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Major",
-   "codes": [
-    "67"
-   ]
+   "result": {
+    "codes": [
+     "67"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Mueller",
-   "codes": [
-    "657"
-   ]
+   "result": {
+    "codes": [
+     "657"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Ærøskøbing",
-   "codes": [
-    "0784164"
-   ]
+   "result": {
+    "codes": [
+     "0784164"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Łódź",
-   "codes": [
-    "58"
-   ]
+   "result": {
+    "codes": [
+     "58"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Zoë Saldaña",
-   "codes": [
-    "8526"
-   ]
+   "result": {
+    "codes": [
+     "8526"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "O'Brien",
-   "codes": [
-    "0176"
-   ]
+   "result": {
+    "codes": [
+     "0176"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Smith-Jones",
-   "codes": [
-    "86268"
-   ]
+   "result": {
+    "codes": [
+     "86268"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "José García",
-   "codes": [
-    "08478"
-   ]
+   "result": {
+    "codes": [
+     "08478"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "François",
-   "codes": [
-    "37648"
-   ]
+   "result": {
+    "codes": [
+     "37648"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Straße",
-   "codes": [
-    "8278"
-   ]
+   "result": {
+    "codes": [
+     "8278"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Raj",
-   "codes": [
-    "7"
-   ]
+   "result": {
+    "codes": [
+     "7"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Kowalczyk",
-   "codes": [
-    "43584"
-   ]
+   "result": {
+    "codes": [
+     "43584"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Schwarzenegger",
-   "codes": [
-    "8378647"
-   ]
+   "result": {
+    "codes": [
+     "8378647"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "王小明",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Wang Xiaoming",
-   "codes": [
-    "364864"
-   ]
+   "result": {
+    "codes": [
+     "364864"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Иванов",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "123",
-   "codes": []
+   "result": {
+    "codes": []
+   }
   },
   {
    "params": {
     "algorithm": "cologne"
    },
    "value": "Marc-Antoine",
-   "codes": [
-    "678626"
-   ]
+   "result": {
+    "codes": [
+     "678626"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "License",
-   "codes": [
-    "LSNS111111"
-   ]
+   "result": {
+    "codes": [
+     "LSNS111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "AS IS",
-   "codes": [
-    "ASS1111111"
-   ]
+   "result": {
+    "codes": [
+     "ASS1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "add",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "aid",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "at",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "art",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "eat",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "earth",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "head",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "hit",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "hot",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "hold",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "hard",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "heart",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "it",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "out",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "old",
-   "codes": [
-    "AT11111111"
-   ]
+   "result": {
+    "codes": [
+     "AT11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Stevenson",
-   "codes": [
-    "STFNSN1111"
-   ]
+   "result": {
+    "codes": [
+     "STFNSN1111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Peter",
-   "codes": [
-    "PTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "PTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Cailean",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Calan",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Calen",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Callahan",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Callan",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Callean",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Carleen",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Carlen",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Carlene",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Carlin",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Carline",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Carlyn",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Carlynn",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Carlynne",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Charlean",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Charleen",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Charlene",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Charline",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Cherlyn",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Chirlin",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Clein",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Diann",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Towne",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Thun",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Glynn",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Colin",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Diahann",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Dun",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Dione",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Tann",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Killen",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Dawn",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Glenn",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Darn",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Tildy",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Darda",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Kline",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Doty",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Tenn",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Colene",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Quillan",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Coleen",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Dyan",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Karlin",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Collin",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Kellen",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Thane",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Theta",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Tyne",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Teeter",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Ten",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Didier",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Kylynn",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Taddeo",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Dedie",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Thanh",
-   "codes": [
-    "TN11111111"
-   ]
+   "result": {
+    "codes": [
+     "TN11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Tita",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Deerdre",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Tedda",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Colleen",
-   "codes": [
-    "KLN1111111"
-   ]
+   "result": {
+    "codes": [
+     "KLN1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Tildie",
-   "codes": [
-    "TTA1111111"
-   ]
+   "result": {
+    "codes": [
+     "TTA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Müller",
-   "codes": [
-    "MLA1111111"
-   ]
+   "result": {
+    "codes": [
+     "MLA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Mueller",
-   "codes": [
-    "MLA1111111"
-   ]
+   "result": {
+    "codes": [
+     "MLA1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Ærøskøbing",
-   "codes": [
-    "ARSKPNK111"
-   ]
+   "result": {
+    "codes": [
+     "ARSKPNK111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Łódź",
-   "codes": [
-    "LTS1111111"
-   ]
+   "result": {
+    "codes": [
+     "LTS1111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Zoë Saldaña",
-   "codes": [
-    "SSTNA11111"
-   ]
+   "result": {
+    "codes": [
+     "SSTNA11111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "O'Brien",
-   "codes": [
-    "APRN111111"
-   ]
+   "result": {
+    "codes": [
+     "APRN111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Smith-Jones",
-   "codes": [
-    "SMTNS11111"
-   ]
+   "result": {
+    "codes": [
+     "SMTNS11111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "José García",
-   "codes": [
-    "YSKSA11111"
-   ]
+   "result": {
+    "codes": [
+     "YSKSA11111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "François",
-   "codes": [
-    "FRNKS11111"
-   ]
+   "result": {
+    "codes": [
+     "FRNKS11111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Straße",
-   "codes": [
-    "STRS111111"
-   ]
+   "result": {
+    "codes": [
+     "STRS111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Raj",
-   "codes": [
-    "RA11111111"
-   ]
+   "result": {
+    "codes": [
+     "RA11111111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Kowalczyk",
-   "codes": [
-    "KWKSK11111"
-   ]
+   "result": {
+    "codes": [
+     "KWKSK11111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Schwarzenegger",
-   "codes": [
-    "SKWSNKA111"
-   ]
+   "result": {
+    "codes": [
+     "SKWSNKA111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "王小明",
-   "codes": []
+   "result": {
+    "codes": [
+     "1111111111"
+    ]
+   },
+   "differs": {
+    "codes": "the value has no letter the algorithm reads; the contract gives no code, Commons Codec 1.23.0 encodes the empty or letterless string"
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Wang Xiaoming",
-   "codes": [
-    "WNKMNK1111"
-   ]
+   "result": {
+    "codes": [
+     "WNKMNK1111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Иванов",
-   "codes": []
+   "result": {
+    "codes": [
+     "1111111111"
+    ]
+   },
+   "differs": {
+    "codes": "the value has no letter the algorithm reads; the contract gives no code, Commons Codec 1.23.0 encodes the empty or letterless string"
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "",
-   "codes": []
+   "result": {
+    "codes": [
+     "1111111111"
+    ]
+   },
+   "differs": {
+    "codes": "the value has no letter the algorithm reads; the contract gives no code, Commons Codec 1.23.0 encodes the empty or letterless string"
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "123",
-   "codes": []
+   "result": {
+    "codes": [
+     "1111111111"
+    ]
+   },
+   "differs": {
+    "codes": "the value has no letter the algorithm reads; the contract gives no code, Commons Codec 1.23.0 encodes the empty or letterless string"
+   }
   },
   {
    "params": {
     "algorithm": "caverphone2"
    },
    "value": "Marc-Antoine",
-   "codes": [
-    "MKNTN11111"
-   ]
+   "result": {
+    "codes": [
+     "MKNTN11111"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "License",
-   "codes": [
-    "846400",
-    "856400"
-   ]
+   "result": {
+    "codes": [
+     "846400",
+     "856400"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "AS IS",
-   "codes": [
-    "044000"
-   ]
+   "result": {
+    "codes": [
+     "044000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Straßburg",
-   "codes": [
-    "294795"
-   ]
+   "result": {
+    "codes": [
+     "294795"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Strasburg",
-   "codes": [
-    "294795"
-   ]
+   "result": {
+    "codes": [
+     "294795"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Éregon",
-   "codes": [
-    "095600"
-   ]
+   "result": {
+    "codes": [
+     "095600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Eregon",
-   "codes": [
-    "095600"
-   ]
+   "result": {
+    "codes": [
+     "095600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "AKSSOL",
-   "codes": [
-    "054800"
-   ]
+   "result": {
+    "codes": [
+     "054800"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "GERSCHFELD",
-   "codes": [
-    "547830",
-    "545783",
-    "594783",
-    "594578"
-   ]
+   "result": {
+    "codes": [
+     "547830",
+     "545783",
+     "594783",
+     "594578"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "AUERBACH",
-   "codes": [
-    "097400",
-    "097500"
-   ]
+   "result": {
+    "codes": [
+     "097400",
+     "097500"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "OHRBACH",
-   "codes": [
-    "097400",
-    "097500"
-   ]
+   "result": {
+    "codes": [
+     "097400",
+     "097500"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "LIPSHITZ",
-   "codes": [
-    "874400"
-   ]
+   "result": {
+    "codes": [
+     "874400"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "LIPPSZYC",
-   "codes": [
-    "874400",
-    "874500"
-   ]
+   "result": {
+    "codes": [
+     "874400",
+     "874500"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "LEWINSKY",
-   "codes": [
-    "876450"
-   ]
+   "result": {
+    "codes": [
+     "876450"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "LEVINSKI",
-   "codes": [
-    "876450"
-   ]
+   "result": {
+    "codes": [
+     "876450"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "SZLAMAWICZ",
-   "codes": [
-    "486740"
-   ]
+   "result": {
+    "codes": [
+     "486740"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "SHLAMOVITZ",
-   "codes": [
-    "486740"
-   ]
+   "result": {
+    "codes": [
+     "486740"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "OBrien",
-   "codes": [
-    "079600"
-   ]
+   "result": {
+    "codes": [
+     "079600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "O'Brien",
-   "codes": [
-    "079600"
-   ]
+   "result": {
+    "codes": [
+     "079600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "OB'rien",
-   "codes": [
-    "079600"
-   ]
+   "result": {
+    "codes": [
+     "079600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "OBr'ien",
-   "codes": [
-    "079600"
-   ]
+   "result": {
+    "codes": [
+     "079600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "OBri'en",
-   "codes": [
-    "079600"
-   ]
+   "result": {
+    "codes": [
+     "079600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "OBrie'n",
-   "codes": [
-    "079600"
-   ]
+   "result": {
+    "codes": [
+     "079600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "KINGSMITH",
-   "codes": [
-    "565463"
-   ]
+   "result": {
+    "codes": [
+     "565463"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "K-INGSMITH",
-   "codes": [
-    "565463"
-   ]
+   "result": {
+    "codes": [
+     "565463"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "KI-NGSMITH",
-   "codes": [
-    "565463"
-   ]
+   "result": {
+    "codes": [
+     "565463"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "KIN-GSMITH",
-   "codes": [
-    "565463"
-   ]
+   "result": {
+    "codes": [
+     "565463"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "KING-SMITH",
-   "codes": [
-    "565463"
-   ]
+   "result": {
+    "codes": [
+     "565463"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "KINGS-MITH",
-   "codes": [
-    "565463"
-   ]
+   "result": {
+    "codes": [
+     "565463"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "KINGSM-ITH",
-   "codes": [
-    "565463"
-   ]
+   "result": {
+    "codes": [
+     "565463"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "KINGSMI-TH",
-   "codes": [
-    "565463"
-   ]
+   "result": {
+    "codes": [
+     "565463"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "KINGSMIT-H",
-   "codes": [
-    "565463"
-   ]
+   "result": {
+    "codes": [
+     "565463"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "getNonLetters",
-   "codes": [
-    "536683"
-   ]
+   "result": {
+    "codes": [
+     "536683"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Washington",
-   "codes": [
-    "746536"
-   ]
+   "result": {
+    "codes": [
+     "746536"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Washi",
-   "codes": [
-    "740000"
-   ]
+   "result": {
+    "codes": [
+     "740000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "ngton",
-   "codes": [
-    "653600"
-   ]
+   "result": {
+    "codes": [
+     "653600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "GOLDEN",
-   "codes": [
-    "583600"
-   ]
+   "result": {
+    "codes": [
+     "583600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Alpert",
-   "codes": [
-    "087930"
-   ]
+   "result": {
+    "codes": [
+     "087930"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Breuer",
-   "codes": [
-    "791900"
-   ]
+   "result": {
+    "codes": [
+     "791900"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Haber",
-   "codes": [
-    "579000"
-   ]
+   "result": {
+    "codes": [
+     "579000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Mannheim",
-   "codes": [
-    "665600"
-   ]
+   "result": {
+    "codes": [
+     "665600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Mintz",
-   "codes": [
-    "664000"
-   ]
+   "result": {
+    "codes": [
+     "664000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Topf",
-   "codes": [
-    "370000"
-   ]
+   "result": {
+    "codes": [
+     "370000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Kleinmann",
-   "codes": [
-    "586660"
-   ]
+   "result": {
+    "codes": [
+     "586660"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Ben Aron",
-   "codes": [
-    "769600"
-   ]
+   "result": {
+    "codes": [
+     "769600"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Ceniow",
-   "codes": [
-    "467000",
-    "567000"
-   ]
+   "result": {
+    "codes": [
+     "467000",
+     "567000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Tsenyuv",
-   "codes": [
-    "467000"
-   ]
+   "result": {
+    "codes": [
+     "467000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Holubica",
-   "codes": [
-    "587400",
-    "587500"
-   ]
+   "result": {
+    "codes": [
+     "587400",
+     "587500"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Golubitsa",
-   "codes": [
-    "587400"
-   ]
+   "result": {
+    "codes": [
+     "587400"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Przemysl",
-   "codes": [
-    "746480",
-    "794648"
-   ]
+   "result": {
+    "codes": [
+     "746480",
+     "794648"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Pshemeshil",
-   "codes": [
-    "746480"
-   ]
+   "result": {
+    "codes": [
+     "746480"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Rosochowaciec",
-   "codes": [
-    "944744",
-    "944745",
-    "944754",
-    "944755",
-    "945744",
-    "945745",
-    "945754",
-    "945755"
-   ]
+   "result": {
+    "codes": [
+     "944744",
+     "944745",
+     "944754",
+     "944755",
+     "945744",
+     "945745",
+     "945754",
+     "945755"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Rosokhovatsets",
-   "codes": [
-    "945744"
-   ]
+   "result": {
+    "codes": [
+     "945744"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Peters",
-   "codes": [
-    "734000",
-    "739400"
-   ]
+   "result": {
+    "codes": [
+     "734000",
+     "739400"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Peterson",
-   "codes": [
-    "734600",
-    "739460"
-   ]
+   "result": {
+    "codes": [
+     "734600",
+     "739460"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Moskowitz",
-   "codes": [
-    "645740"
-   ]
+   "result": {
+    "codes": [
+     "645740"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Moskovitz",
-   "codes": [
-    "645740"
-   ]
+   "result": {
+    "codes": [
+     "645740"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Jackson",
-   "codes": [
-    "154600",
-    "145460",
-    "454600",
-    "445460"
-   ]
+   "result": {
+    "codes": [
+     "154600",
+     "145460",
+     "454600",
+     "445460"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Jackson-Jackson",
-   "codes": [
-    "154654",
-    "154645",
-    "154644",
-    "145465",
-    "145464",
-    "454654",
-    "454645",
-    "454644",
-    "445465",
-    "445464"
-   ]
+   "result": {
+    "codes": [
+     "154654",
+     "154645",
+     "154644",
+     "145465",
+     "145464",
+     "454654",
+     "454645",
+     "454644",
+     "445465",
+     "445464"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "JacksonJackson",
-   "codes": [
-    "154654",
-    "154645",
-    "154644",
-    "145465",
-    "145464",
-    "454654",
-    "454645",
-    "454644",
-    "445465",
-    "445464"
-   ]
+   "result": {
+    "codes": [
+     "154654",
+     "154645",
+     "154644",
+     "145465",
+     "145464",
+     "454654",
+     "454645",
+     "454644",
+     "445465",
+     "445464"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "ţamas",
-   "codes": [
-    "364000",
-    "464000"
-   ]
+   "result": {
+    "codes": [
+     "364000",
+     "464000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "țamas",
-   "codes": [
-    "364000",
-    "464000"
-   ]
+   "result": {
+    "codes": [
+     "364000",
+     "464000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Müller",
-   "codes": [
-    "689000"
-   ]
+   "result": {
+    "codes": [
+     "689000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Mueller",
-   "codes": [
-    "689000"
-   ]
+   "result": {
+    "codes": [
+     "689000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Ærøskøbing",
-   "codes": [
-    "094576"
-   ]
+   "result": {
+    "codes": [
+     "094576"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Łódź",
-   "codes": [
-    "840000"
-   ]
+   "result": {
+    "codes": [
+     "840000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Zoë Saldaña",
-   "codes": [
-    "448360"
-   ]
+   "result": {
+    "codes": [
+     "448360"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Smith-Jones",
-   "codes": [
-    "463640",
-    "463464"
-   ]
+   "result": {
+    "codes": [
+     "463640",
+     "463464"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "José García",
-   "codes": [
-    "145940",
-    "145950",
-    "445940",
-    "445950"
-   ]
+   "result": {
+    "codes": [
+     "145940",
+     "145950",
+     "445940",
+     "445950"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "François",
-   "codes": [
-    "796440",
-    "796540"
-   ]
+   "result": {
+    "codes": [
+     "796440",
+     "796540"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Straße",
-   "codes": [
-    "294000"
-   ]
+   "result": {
+    "codes": [
+     "294000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Raj",
-   "codes": [
-    "900000"
-   ]
+   "result": {
+    "codes": [
+     "900000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Kowalczyk",
-   "codes": [
-    "578450"
-   ]
+   "result": {
+    "codes": [
+     "578450"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Schwarzenegger",
-   "codes": [
-    "474659",
-    "479465"
-   ]
+   "result": {
+    "codes": [
+     "474659",
+     "479465"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "王小明",
-   "codes": [
-    "000000"
-   ]
+   "result": {
+    "codes": [
+     "000000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Wang Xiaoming",
-   "codes": [
-    "765546"
-   ]
+   "result": {
+    "codes": [
+     "765546"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Иванов",
-   "codes": [
-    "000000"
-   ]
+   "result": {
+    "codes": [
+     "000000"
+    ]
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "",
-   "codes": []
+   "result": {
+    "codes": [
+     "000000"
+    ]
+   },
+   "differs": {
+    "codes": "the value has no letter the algorithm reads; the contract gives no code, Commons Codec 1.23.0 encodes the empty or letterless string"
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "123",
-   "codes": []
+   "result": {
+    "codes": [
+     "000000"
+    ]
+   },
+   "differs": {
+    "codes": "the value has no letter the algorithm reads; the contract gives no code, Commons Codec 1.23.0 encodes the empty or letterless string"
+   }
   },
   {
    "params": {
     "algorithm": "daitch_mokotoff"
    },
    "value": "Marc-Antoine",
-   "codes": [
-    "694636",
-    "695636"
-   ]
+   "result": {
+    "codes": [
+     "694636",
+     "695636"
+    ]
+   }
   }
  ]
 }

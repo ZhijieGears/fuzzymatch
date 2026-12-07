@@ -279,71 +279,74 @@ func limits(t *testing.T, paths map[string]string) map[string]int {
 }
 
 func caseProblems(s *httptest.Server, paths map[string]string, f caseFile, limits map[string]int) []string {
-	in, ok := batch[f.Operation]
-	if !ok {
-		return []string{fmt.Sprintf("no batch field for %s", f.Operation)}
+	got, err := answers(s, paths, f.Operation, f.Cases, limits)
+	if err != nil {
+		return []string{err.Error()}
 	}
-	if in.field == "" {
-		var out []string
-		for _, c := range f.Cases {
-			code, _, body, err := post(s.URL+paths[f.Operation], c["request"])
-			var got map[string]any
-			if err != nil || code != http.StatusOK || casejson.Decode(body, &got) != nil {
-				out = append(out, fmt.Sprintf("%s: status %d %s %v", f.Operation, code, body, err))
-				continue
-			}
-			if !casejson.Matches(got, c, nil, f.Echo) {
-				out = append(out, fmt.Sprintf("%s %v:\n got  %v\n want %v", f.Operation, c["note"], got, casejson.Expected(c, nil, f.Echo)))
-			}
-		}
-		return out
-	}
-	batches := map[string][]map[string]any{}
-	var order []string
-	for _, c := range f.Cases {
-		key, _ := json.Marshal(c["params"])
-		if _, ok := batches[string(key)]; !ok {
-			order = append(order, string(key))
-		}
-		batches[string(key)] = append(batches[string(key)], c)
-	}
+	keys := batch[f.Operation].item
 	var out []string
-	for _, key := range order {
-		for cases := range slices.Chunk(batches[key], limits[f.Operation]) {
-			out = append(out, batchProblems(s, paths[f.Operation], f, key, in.field, in.item, cases)...)
+	for i, c := range f.Cases {
+		if !casejson.Matches(got[i], c, keys, f.Echo) {
+			out = append(out, fmt.Sprintf("%s %v %v %v:\n got  %v\n want %v", f.Operation, c["note"], item(c, keys), c["params"], got[i], casejson.Expected(c, keys, f.Echo)))
 		}
 	}
 	return out
 }
 
-func batchProblems(s *httptest.Server, path string, f caseFile, key, field string, keys []string, cases []map[string]any) []string {
-	req := map[string]any{}
-	if p, ok := cases[0]["params"].(map[string]any); ok {
-		maps.Copy(req, p)
+// answers asks the Gear for every case and gives its answer to each, in the cases' order: a batch operation takes
+// the cases with the same params together, at most limits[op] in one request.
+func answers(s *httptest.Server, paths map[string]string, op string, cases []map[string]any, limits map[string]int) ([]map[string]any, error) {
+	in, ok := batch[op]
+	if !ok {
+		return nil, fmt.Errorf("no batch field for %s", op)
 	}
-	items := []any{}
-	for _, c := range cases {
-		items = append(items, item(c, keys))
+	out := make([]map[string]any, len(cases))
+	if in.field == "" {
+		for i, c := range cases {
+			code, _, body, err := post(s.URL+paths[op], c["request"])
+			if err != nil || code != http.StatusOK || casejson.Decode(body, &out[i]) != nil {
+				return nil, fmt.Errorf("%s: status %d %s %v", op, code, body, err)
+			}
+		}
+		return out, nil
 	}
-	req[field] = items
-	code, _, body, err := post(s.URL+path, req)
-	if err != nil || code != http.StatusOK {
-		return []string{fmt.Sprintf("%s: status %d %s %v", f.Operation, code, body, err)}
-	}
-	var got struct{ Results []map[string]any }
-	if err := casejson.Decode(body, &got); err != nil {
-		return []string{fmt.Sprintf("%s: %v", f.Operation, err)}
-	}
-	if len(got.Results) != len(cases) {
-		return []string{fmt.Sprintf("%s %s: %d results for %d cases", f.Operation, key, len(got.Results), len(cases))}
-	}
-	var out []string
+	groups := map[string][]int{}
+	var order []string
 	for i, c := range cases {
-		if !casejson.Matches(got.Results[i], c, keys, f.Echo) {
-			out = append(out, fmt.Sprintf("%s %v %v %v:\n got  %v\n want %v", f.Operation, c["note"], item(c, keys), c["params"], got.Results[i], casejson.Expected(c, keys, f.Echo)))
+		key, _ := json.Marshal(c["params"])
+		if _, ok := groups[string(key)]; !ok {
+			order = append(order, string(key))
+		}
+		groups[string(key)] = append(groups[string(key)], i)
+	}
+	for _, key := range order {
+		for idx := range slices.Chunk(groups[key], limits[op]) {
+			req := map[string]any{}
+			if p, ok := cases[idx[0]]["params"].(map[string]any); ok {
+				maps.Copy(req, p)
+			}
+			items := []any{}
+			for _, i := range idx {
+				items = append(items, item(cases[i], in.item))
+			}
+			req[in.field] = items
+			code, _, body, err := post(s.URL+paths[op], req)
+			if err != nil || code != http.StatusOK {
+				return nil, fmt.Errorf("%s: status %d %s %v", op, code, body, err)
+			}
+			var got struct{ Results []map[string]any }
+			if err := casejson.Decode(body, &got); err != nil {
+				return nil, fmt.Errorf("%s: %w", op, err)
+			}
+			if len(got.Results) != len(idx) {
+				return nil, fmt.Errorf("%s %s: %d results for %d cases", op, key, len(got.Results), len(idx))
+			}
+			for j, i := range idx {
+				out[i] = got.Results[j]
+			}
 		}
 	}
-	return out
+	return out, nil
 }
 
 // Each case says where its expected values come from (launchpad docs/platform/gears.md section 2.4): source is an

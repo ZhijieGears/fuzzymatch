@@ -35,13 +35,16 @@
 
 ## 用例
 
-`tests/cases/` 由 [`tests/make/`](tests/make/) 生成（`go run ./tests/make tests`）：期望值是别的语言的参照实现写在 `tests/sources/` 里的输出，用例的 `source` 是 `reference`；`compare-entities.json` 的核心部分与去掉的词按契约的规则对照代码表手算（`tests/sources/rapidfuzz/entities-reviewed.json`），`source` 是组织形式或词表的出处网址。参照与重新生成的命令写在各脚本的开头：
+每个用例写明期望值的出处（`source`）：`compare-entities.json` 的核心部分、去掉的词、`forms_match` 与 `numbers_match` 按契约的规则对照代码表手算，`source` 是组织形式或词表的出处网址；其余是 `reference`，由别的语言的参照实现算出。参照的输出存在 `tests/sources/`（Gear 规范 2.4 节的差分核对），`reference_test.go` 逐条比：带 `cases` 的文件每个用例一条，结果就是用例的期望值；带 `operation` 的文件是随机的输入，结果与本 Gear 自己的回答比。只比参照给得出的字段（`not_expressed` 写明其余的为什么不比），条目的 `differs` 写明参照答得不同的理由、`skip` 写明整条不比的理由、`asked` 记下参照被问到的用例字段（例如实体的核心部分，变了说明向量过时）；缺用例、重复、没写理由、写了不同却一致的，测试都报错。导出的程序不在仓库里：照 v0.2.2 的 `tests/sources/` 里各参照的脚本，对用例的输入问一遍参照，把回答按契约的形状（相似度除以 100、六位小数，读音码去重）原样写出，不改内容，答得不同的写进 `differs`；改了用例或换了参照的版本就重新导出。
 
-- `tests/sources/rapidfuzz/`：RapidFuzz 3.14.7（`uv run --no-project --with rapidfuzz==3.14.7 python -I <脚本>`）算出字符串度量、一对多、实体的相似度与记录去重的期望值。
-- `tests/sources/commons-codec/`：Apache Commons Codec 1.23.0（Java 25）算出读音码。
-- `tests/sources/schwartz-hearst/`：Schwartz 与 Hearst（2003）的算法的 Java 转写，加上契约对不带空格的文字的扩展。
-
-`sources_test.go` 另做差分：每种度量 100 对随机的串（`random-pairs.json`）、每种读音算法 200 个随机名字（`random-names.json`），逐个与参照一致。
+- `rapidfuzz-compare-strings.json`：RapidFuzz 3.14.7（CPython 3.14.4）的 `rapidfuzz.distance` 与纯 Python 的 `fuzz_py`，字素簇由 regex 2026.12.2 的 `\X` 切分，对 `compare-strings.json` 的每个用例。
+- `rapidfuzz-match-strings.json`：同一个 RapidFuzz 逐个候选打分、按契约排序取前 `limit` 个（相似度不并列时与 `process.extract` 的次序核对过），对 `match-strings.json`。
+- `rapidfuzz-compare-entities.json`：同一个 RapidFuzz 在用例的两个核心部分上算的相似度（公司与地址 `token_sort_ratio`，人名按契约逐词配对的 Jaro-Winkler），对 `compare-entities.json`。
+- `rapidfuzz-dedup-records.json`：同一个 RapidFuzz 的打分器照契约加权、成对、并簇，Soundex 分块的键由 Apache Commons Codec 1.23.0 算，对 `dedup-records.json`。
+- `rapidfuzz-random-pairs.json`：同一个 RapidFuzz 在每种度量 100 对随机的串（重复的只留一对）上的回答，与本 Gear 比。
+- `commons-codec-encode-phonetic.json`：Apache Commons Codec 1.23.0（OpenJDK 25.0.4.1）在契约预处理后的值上的读音码，对 `encode-phonetic.json`；双 Metaphone 末尾 J 的备选码带空格、没有可读字母的值它照样给码，这几条写在 `differs`。
+- `commons-codec-random-names.json`：同一个 Commons Codec 在每种算法 200 个随机名字（重复的只留一个）上的读音码，与本 Gear 比。
+- `schwartz-hearst-match-abbreviations.json`：Schwartz 与 Hearst（2003）的 `ExtractAbbrev.java` 的 Java 转写（OpenJDK 25.0.4.1，加上契约对汉字、假名与谚文的扩展），对 `match-abbreviations.json`。
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 

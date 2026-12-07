@@ -1,10 +1,10 @@
 {
- "operation": "matchStrings",
- "note": "Expected values from RapidFuzz 3.14.7: each choice scored as in compare-strings.json, those at or above cutoff sorted by similarity, then by position; where no similarities tie the order is the one of rapidfuzz.process.extract. Queries and choices are own examples; four cases score 1000 choices built from fixed word lists.",
- "cases": [
+ "reference": "RapidFuzz 3.14.7 (CPython 3.14.4): rapidfuzz.distance, and the pure-Python rapidfuzz.fuzz_py scorers divided by 100; similarities rounded to 6 places by Python round; each choice scored as in rapidfuzz-compare-strings.json, those at or above cutoff ordered by similarity, then by position, the first limit; where no similarities tie that is the order of rapidfuzz.process.extract (checked when exported)",
+ "cases": "match-strings.json",
+ "not_expressed": {},
+ "entries": [
   {
    "params": {
-    "metric": "wratio",
     "choices": [
      "New York Mets",
      "New York Yankees",
@@ -18,28 +18,30 @@
      "北京理工大学",
      "清华大学"
     ],
+    "cutoff": 0.5,
     "limit": 3,
-    "cutoff": 0.5
+    "metric": "wratio"
    },
    "query": "new york",
-   "matches": [
-    {
-     "index": 5,
-     "similarity": 0.9
-    },
-    {
-     "index": 0,
-     "similarity": 0.684
-    },
-    {
-     "index": 3,
-     "similarity": 0.684
-    }
-   ]
+   "result": {
+    "matches": [
+     {
+      "index": 5,
+      "similarity": 0.9
+     },
+     {
+      "index": 0,
+      "similarity": 0.684
+     },
+     {
+      "index": 3,
+      "similarity": 0.684
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "ratio",
     "choices": [
      "New York Mets",
      "New York Yankees",
@@ -53,69 +55,39 @@
      "北京理工大学",
      "清华大学"
     ],
-    "limit": 5,
     "cutoff": 0,
-    "preprocess": "default"
-   },
-   "query": "new york",
-   "matches": [
-    {
-     "index": 0,
-     "similarity": 0.761905
-    },
-    {
-     "index": 5,
-     "similarity": 0.761905
-    },
-    {
-     "index": 3,
-     "similarity": 0.695652
-    },
-    {
-     "index": 1,
-     "similarity": 0.666667
-    },
-    {
-     "index": 2,
-     "similarity": 0.272727
-    }
-   ]
-  },
-  {
-   "params": {
-    "metric": "token_set_ratio",
-    "choices": [
-     "New York Mets",
-     "New York Yankees",
-     "Atlanta Braves",
-     "New York Giants",
-     "Dallas Cowboys",
-     "new york mets",
-     "Mets",
-     "北京大学",
-     "北京大學",
-     "北京理工大学",
-     "清华大学"
-    ],
-    "limit": 2,
-    "cutoff": 0.8,
+    "limit": 5,
+    "metric": "ratio",
     "preprocess": "default"
    },
    "query": "new york",
-   "matches": [
-    {
-     "index": 0,
-     "similarity": 1.0
-    },
-    {
-     "index": 1,
-     "similarity": 1.0
-    }
-   ]
+   "result": {
+    "matches": [
+     {
+      "index": 0,
+      "similarity": 0.761905
+     },
+     {
+      "index": 5,
+      "similarity": 0.761905
+     },
+     {
+      "index": 3,
+      "similarity": 0.695652
+     },
+     {
+      "index": 1,
+      "similarity": 0.666667
+     },
+     {
+      "index": 2,
+      "similarity": 0.272727
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "jaro_winkler",
     "choices": [
      "New York Mets",
      "New York Yankees",
@@ -129,32 +101,27 @@
      "北京理工大学",
      "清华大学"
     ],
-    "limit": 4,
-    "cutoff": 0.6
+    "cutoff": 0.8,
+    "limit": 2,
+    "metric": "token_set_ratio",
+    "preprocess": "default"
    },
    "query": "new york",
-   "matches": [
-    {
-     "index": 5,
-     "similarity": 0.923077
-    },
-    {
-     "index": 0,
-     "similarity": 0.737179
-    },
-    {
-     "index": 3,
-     "similarity": 0.716667
-    },
-    {
-     "index": 1,
-     "similarity": 0.708333
-    }
-   ]
+   "result": {
+    "matches": [
+     {
+      "index": 0,
+      "similarity": 1.0
+     },
+     {
+      "index": 1,
+      "similarity": 1.0
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "wratio",
     "choices": [
      "New York Mets",
      "New York Yankees",
@@ -168,28 +135,71 @@
      "北京理工大学",
      "清华大学"
     ],
+    "cutoff": 0.6,
+    "limit": 4,
+    "metric": "jaro_winkler"
+   },
+   "query": "new york",
+   "result": {
+    "matches": [
+     {
+      "index": 5,
+      "similarity": 0.923077
+     },
+     {
+      "index": 0,
+      "similarity": 0.737179
+     },
+     {
+      "index": 3,
+      "similarity": 0.716667
+     },
+     {
+      "index": 1,
+      "similarity": 0.708333
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "choices": [
+     "New York Mets",
+     "New York Yankees",
+     "Atlanta Braves",
+     "New York Giants",
+     "Dallas Cowboys",
+     "new york mets",
+     "Mets",
+     "北京大学",
+     "北京大學",
+     "北京理工大学",
+     "清华大学"
+    ],
+    "cutoff": 0.5,
     "limit": 3,
-    "cutoff": 0.5
+    "metric": "wratio"
    },
    "query": "NY Mets",
-   "matches": [
-    {
-     "index": 6,
-     "similarity": 0.9
-    },
-    {
-     "index": 0,
-     "similarity": 0.855
-    },
-    {
-     "index": 5,
-     "similarity": 0.6
-    }
-   ]
+   "result": {
+    "matches": [
+     {
+      "index": 6,
+      "similarity": 0.9
+     },
+     {
+      "index": 0,
+      "similarity": 0.855
+     },
+     {
+      "index": 5,
+      "similarity": 0.6
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "ratio",
     "choices": [
      "New York Mets",
      "New York Yankees",
@@ -203,65 +213,39 @@
      "北京理工大学",
      "清华大学"
     ],
-    "limit": 5,
     "cutoff": 0,
-    "preprocess": "default"
-   },
-   "query": "NY Mets",
-   "matches": [
-    {
-     "index": 6,
-     "similarity": 0.727273
-    },
-    {
-     "index": 0,
-     "similarity": 0.7
-    },
-    {
-     "index": 5,
-     "similarity": 0.7
-    },
-    {
-     "index": 3,
-     "similarity": 0.454545
-    },
-    {
-     "index": 1,
-     "similarity": 0.434783
-    }
-   ]
-  },
-  {
-   "params": {
-    "metric": "token_set_ratio",
-    "choices": [
-     "New York Mets",
-     "New York Yankees",
-     "Atlanta Braves",
-     "New York Giants",
-     "Dallas Cowboys",
-     "new york mets",
-     "Mets",
-     "北京大学",
-     "北京大學",
-     "北京理工大学",
-     "清华大学"
-    ],
-    "limit": 2,
-    "cutoff": 0.8,
+    "limit": 5,
+    "metric": "ratio",
     "preprocess": "default"
    },
    "query": "NY Mets",
-   "matches": [
-    {
-     "index": 6,
-     "similarity": 1.0
-    }
-   ]
+   "result": {
+    "matches": [
+     {
+      "index": 6,
+      "similarity": 0.727273
+     },
+     {
+      "index": 0,
+      "similarity": 0.7
+     },
+     {
+      "index": 5,
+      "similarity": 0.7
+     },
+     {
+      "index": 3,
+      "similarity": 0.454545
+     },
+     {
+      "index": 1,
+      "similarity": 0.434783
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "jaro_winkler",
     "choices": [
      "New York Mets",
      "New York Yankees",
@@ -275,15 +259,23 @@
      "北京理工大学",
      "清华大学"
     ],
-    "limit": 4,
-    "cutoff": 0.6
+    "cutoff": 0.8,
+    "limit": 2,
+    "metric": "token_set_ratio",
+    "preprocess": "default"
    },
    "query": "NY Mets",
-   "matches": []
+   "result": {
+    "matches": [
+     {
+      "index": 6,
+      "similarity": 1.0
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "wratio",
     "choices": [
      "New York Mets",
      "New York Yankees",
@@ -297,118 +289,50 @@
      "北京理工大学",
      "清华大学"
     ],
-    "limit": 3,
-    "cutoff": 0.5
-   },
-   "query": "braves",
-   "matches": [
-    {
-     "index": 2,
-     "similarity": 0.818182
-    },
-    {
-     "index": 6,
-     "similarity": 0.6
-    }
-   ]
-  },
-  {
-   "params": {
-    "metric": "ratio",
-    "choices": [
-     "New York Mets",
-     "New York Yankees",
-     "Atlanta Braves",
-     "New York Giants",
-     "Dallas Cowboys",
-     "new york mets",
-     "Mets",
-     "北京大学",
-     "北京大學",
-     "北京理工大学",
-     "清华大学"
-    ],
-    "limit": 5,
-    "cutoff": 0,
-    "preprocess": "default"
-   },
-   "query": "braves",
-   "matches": [
-    {
-     "index": 2,
-     "similarity": 0.6
-    },
-    {
-     "index": 6,
-     "similarity": 0.4
-    },
-    {
-     "index": 1,
-     "similarity": 0.363636
-    },
-    {
-     "index": 0,
-     "similarity": 0.315789
-    },
-    {
-     "index": 5,
-     "similarity": 0.315789
-    }
-   ]
-  },
-  {
-   "params": {
-    "metric": "token_set_ratio",
-    "choices": [
-     "New York Mets",
-     "New York Yankees",
-     "Atlanta Braves",
-     "New York Giants",
-     "Dallas Cowboys",
-     "new york mets",
-     "Mets",
-     "北京大学",
-     "北京大學",
-     "北京理工大学",
-     "清华大学"
-    ],
-    "limit": 2,
-    "cutoff": 0.8,
-    "preprocess": "default"
-   },
-   "query": "braves",
-   "matches": [
-    {
-     "index": 2,
-     "similarity": 1.0
-    }
-   ]
-  },
-  {
-   "params": {
-    "metric": "jaro_winkler",
-    "choices": [
-     "New York Mets",
-     "New York Yankees",
-     "Atlanta Braves",
-     "New York Giants",
-     "Dallas Cowboys",
-     "new york mets",
-     "Mets",
-     "北京大学",
-     "北京大學",
-     "北京理工大学",
-     "清华大学"
-    ],
+    "cutoff": 0.6,
     "limit": 4,
-    "cutoff": 0.6
+    "metric": "jaro_winkler"
+   },
+   "query": "NY Mets",
+   "result": {
+    "matches": []
+   }
+  },
+  {
+   "params": {
+    "choices": [
+     "New York Mets",
+     "New York Yankees",
+     "Atlanta Braves",
+     "New York Giants",
+     "Dallas Cowboys",
+     "new york mets",
+     "Mets",
+     "北京大学",
+     "北京大學",
+     "北京理工大学",
+     "清华大学"
+    ],
+    "cutoff": 0.5,
+    "limit": 3,
+    "metric": "wratio"
    },
    "query": "braves",
-   "matches": []
+   "result": {
+    "matches": [
+     {
+      "index": 2,
+      "similarity": 0.818182
+     },
+     {
+      "index": 6,
+      "similarity": 0.6
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "wratio",
     "choices": [
      "New York Mets",
      "New York Yankees",
@@ -422,209 +346,39 @@
      "北京理工大学",
      "清华大学"
     ],
-    "limit": 3,
-    "cutoff": 0.5
-   },
-   "query": "北京大学",
-   "matches": [
-    {
-     "index": 7,
-     "similarity": 1.0
-    },
-    {
-     "index": 9,
-     "similarity": 0.8
-    },
-    {
-     "index": 8,
-     "similarity": 0.75
-    }
-   ]
-  },
-  {
-   "params": {
-    "metric": "ratio",
-    "choices": [
-     "New York Mets",
-     "New York Yankees",
-     "Atlanta Braves",
-     "New York Giants",
-     "Dallas Cowboys",
-     "new york mets",
-     "Mets",
-     "北京大学",
-     "北京大學",
-     "北京理工大学",
-     "清华大学"
-    ],
-    "limit": 5,
     "cutoff": 0,
-    "preprocess": "default"
-   },
-   "query": "北京大学",
-   "matches": [
-    {
-     "index": 7,
-     "similarity": 1.0
-    },
-    {
-     "index": 9,
-     "similarity": 0.8
-    },
-    {
-     "index": 8,
-     "similarity": 0.75
-    },
-    {
-     "index": 10,
-     "similarity": 0.5
-    },
-    {
-     "index": 0,
-     "similarity": 0.0
-    }
-   ]
-  },
-  {
-   "params": {
-    "metric": "token_set_ratio",
-    "choices": [
-     "New York Mets",
-     "New York Yankees",
-     "Atlanta Braves",
-     "New York Giants",
-     "Dallas Cowboys",
-     "new york mets",
-     "Mets",
-     "北京大学",
-     "北京大學",
-     "北京理工大学",
-     "清华大学"
-    ],
-    "limit": 2,
-    "cutoff": 0.8,
-    "preprocess": "default"
-   },
-   "query": "北京大学",
-   "matches": [
-    {
-     "index": 7,
-     "similarity": 1.0
-    },
-    {
-     "index": 9,
-     "similarity": 0.8
-    }
-   ]
-  },
-  {
-   "params": {
-    "metric": "jaro_winkler",
-    "choices": [
-     "New York Mets",
-     "New York Yankees",
-     "Atlanta Braves",
-     "New York Giants",
-     "Dallas Cowboys",
-     "new york mets",
-     "Mets",
-     "北京大学",
-     "北京大學",
-     "北京理工大学",
-     "清华大学"
-    ],
-    "limit": 4,
-    "cutoff": 0.6
-   },
-   "query": "北京大学",
-   "matches": [
-    {
-     "index": 7,
-     "similarity": 1.0
-    },
-    {
-     "index": 9,
-     "similarity": 0.911111
-    },
-    {
-     "index": 8,
-     "similarity": 0.883333
-    },
-    {
-     "index": 10,
-     "similarity": 0.666667
-    }
-   ]
-  },
-  {
-   "params": {
-    "metric": "wratio",
-    "choices": [
-     "New York Mets",
-     "New York Yankees",
-     "Atlanta Braves",
-     "New York Giants",
-     "Dallas Cowboys",
-     "new york mets",
-     "Mets",
-     "北京大学",
-     "北京大學",
-     "北京理工大学",
-     "清华大学"
-    ],
-    "limit": 3,
-    "cutoff": 0.5
-   },
-   "query": "zzz",
-   "matches": []
-  },
-  {
-   "params": {
-    "metric": "ratio",
-    "choices": [
-     "New York Mets",
-     "New York Yankees",
-     "Atlanta Braves",
-     "New York Giants",
-     "Dallas Cowboys",
-     "new york mets",
-     "Mets",
-     "北京大学",
-     "北京大學",
-     "北京理工大学",
-     "清华大学"
-    ],
     "limit": 5,
-    "cutoff": 0,
+    "metric": "ratio",
     "preprocess": "default"
    },
-   "query": "zzz",
-   "matches": [
-    {
-     "index": 0,
-     "similarity": 0.0
-    },
-    {
-     "index": 1,
-     "similarity": 0.0
-    },
-    {
-     "index": 2,
-     "similarity": 0.0
-    },
-    {
-     "index": 3,
-     "similarity": 0.0
-    },
-    {
-     "index": 4,
-     "similarity": 0.0
-    }
-   ]
+   "query": "braves",
+   "result": {
+    "matches": [
+     {
+      "index": 2,
+      "similarity": 0.6
+     },
+     {
+      "index": 6,
+      "similarity": 0.4
+     },
+     {
+      "index": 1,
+      "similarity": 0.363636
+     },
+     {
+      "index": 0,
+      "similarity": 0.315789
+     },
+     {
+      "index": 5,
+      "similarity": 0.315789
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "token_set_ratio",
     "choices": [
      "New York Mets",
      "New York Yankees",
@@ -638,16 +392,23 @@
      "北京理工大学",
      "清华大学"
     ],
-    "limit": 2,
     "cutoff": 0.8,
+    "limit": 2,
+    "metric": "token_set_ratio",
     "preprocess": "default"
    },
-   "query": "zzz",
-   "matches": []
+   "query": "braves",
+   "result": {
+    "matches": [
+     {
+      "index": 2,
+      "similarity": 1.0
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "jaro_winkler",
     "choices": [
      "New York Mets",
      "New York Yankees",
@@ -661,15 +422,294 @@
      "北京理工大学",
      "清华大学"
     ],
+    "cutoff": 0.6,
     "limit": 4,
-    "cutoff": 0.6
+    "metric": "jaro_winkler"
    },
-   "query": "zzz",
-   "matches": []
+   "query": "braves",
+   "result": {
+    "matches": []
+   }
   },
   {
    "params": {
-    "metric": "wratio",
+    "choices": [
+     "New York Mets",
+     "New York Yankees",
+     "Atlanta Braves",
+     "New York Giants",
+     "Dallas Cowboys",
+     "new york mets",
+     "Mets",
+     "北京大学",
+     "北京大學",
+     "北京理工大学",
+     "清华大学"
+    ],
+    "cutoff": 0.5,
+    "limit": 3,
+    "metric": "wratio"
+   },
+   "query": "北京大学",
+   "result": {
+    "matches": [
+     {
+      "index": 7,
+      "similarity": 1.0
+     },
+     {
+      "index": 9,
+      "similarity": 0.8
+     },
+     {
+      "index": 8,
+      "similarity": 0.75
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "choices": [
+     "New York Mets",
+     "New York Yankees",
+     "Atlanta Braves",
+     "New York Giants",
+     "Dallas Cowboys",
+     "new york mets",
+     "Mets",
+     "北京大学",
+     "北京大學",
+     "北京理工大学",
+     "清华大学"
+    ],
+    "cutoff": 0,
+    "limit": 5,
+    "metric": "ratio",
+    "preprocess": "default"
+   },
+   "query": "北京大学",
+   "result": {
+    "matches": [
+     {
+      "index": 7,
+      "similarity": 1.0
+     },
+     {
+      "index": 9,
+      "similarity": 0.8
+     },
+     {
+      "index": 8,
+      "similarity": 0.75
+     },
+     {
+      "index": 10,
+      "similarity": 0.5
+     },
+     {
+      "index": 0,
+      "similarity": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "choices": [
+     "New York Mets",
+     "New York Yankees",
+     "Atlanta Braves",
+     "New York Giants",
+     "Dallas Cowboys",
+     "new york mets",
+     "Mets",
+     "北京大学",
+     "北京大學",
+     "北京理工大学",
+     "清华大学"
+    ],
+    "cutoff": 0.8,
+    "limit": 2,
+    "metric": "token_set_ratio",
+    "preprocess": "default"
+   },
+   "query": "北京大学",
+   "result": {
+    "matches": [
+     {
+      "index": 7,
+      "similarity": 1.0
+     },
+     {
+      "index": 9,
+      "similarity": 0.8
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "choices": [
+     "New York Mets",
+     "New York Yankees",
+     "Atlanta Braves",
+     "New York Giants",
+     "Dallas Cowboys",
+     "new york mets",
+     "Mets",
+     "北京大学",
+     "北京大學",
+     "北京理工大学",
+     "清华大学"
+    ],
+    "cutoff": 0.6,
+    "limit": 4,
+    "metric": "jaro_winkler"
+   },
+   "query": "北京大学",
+   "result": {
+    "matches": [
+     {
+      "index": 7,
+      "similarity": 1.0
+     },
+     {
+      "index": 9,
+      "similarity": 0.911111
+     },
+     {
+      "index": 8,
+      "similarity": 0.883333
+     },
+     {
+      "index": 10,
+      "similarity": 0.666667
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "choices": [
+     "New York Mets",
+     "New York Yankees",
+     "Atlanta Braves",
+     "New York Giants",
+     "Dallas Cowboys",
+     "new york mets",
+     "Mets",
+     "北京大学",
+     "北京大學",
+     "北京理工大学",
+     "清华大学"
+    ],
+    "cutoff": 0.5,
+    "limit": 3,
+    "metric": "wratio"
+   },
+   "query": "zzz",
+   "result": {
+    "matches": []
+   }
+  },
+  {
+   "params": {
+    "choices": [
+     "New York Mets",
+     "New York Yankees",
+     "Atlanta Braves",
+     "New York Giants",
+     "Dallas Cowboys",
+     "new york mets",
+     "Mets",
+     "北京大学",
+     "北京大學",
+     "北京理工大学",
+     "清华大学"
+    ],
+    "cutoff": 0,
+    "limit": 5,
+    "metric": "ratio",
+    "preprocess": "default"
+   },
+   "query": "zzz",
+   "result": {
+    "matches": [
+     {
+      "index": 0,
+      "similarity": 0.0
+     },
+     {
+      "index": 1,
+      "similarity": 0.0
+     },
+     {
+      "index": 2,
+      "similarity": 0.0
+     },
+     {
+      "index": 3,
+      "similarity": 0.0
+     },
+     {
+      "index": 4,
+      "similarity": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "choices": [
+     "New York Mets",
+     "New York Yankees",
+     "Atlanta Braves",
+     "New York Giants",
+     "Dallas Cowboys",
+     "new york mets",
+     "Mets",
+     "北京大学",
+     "北京大學",
+     "北京理工大学",
+     "清华大学"
+    ],
+    "cutoff": 0.8,
+    "limit": 2,
+    "metric": "token_set_ratio",
+    "preprocess": "default"
+   },
+   "query": "zzz",
+   "result": {
+    "matches": []
+   }
+  },
+  {
+   "params": {
+    "choices": [
+     "New York Mets",
+     "New York Yankees",
+     "Atlanta Braves",
+     "New York Giants",
+     "Dallas Cowboys",
+     "new york mets",
+     "Mets",
+     "北京大学",
+     "北京大學",
+     "北京理工大学",
+     "清华大学"
+    ],
+    "cutoff": 0.6,
+    "limit": 4,
+    "metric": "jaro_winkler"
+   },
+   "query": "zzz",
+   "result": {
+    "matches": []
+   }
+  },
+  {
+   "params": {
     "choices": [
      "Acme Star Trading",
      "Northern Star Trading",
@@ -1672,36 +1712,38 @@
      "Royal Forest Media",
      "United Forest Media"
     ],
+    "cutoff": 0.6,
     "limit": 5,
-    "cutoff": 0.6
+    "metric": "wratio"
    },
    "query": "northern star trading co",
-   "matches": [
-    {
-     "index": 1,
-     "similarity": 0.8
-    },
-    {
-     "index": 31,
-     "similarity": 0.723404
-    },
-    {
-     "index": 91,
-     "similarity": 0.723404
-    },
-    {
-     "index": 51,
-     "similarity": 0.711111
-    },
-    {
-     "index": 81,
-     "similarity": 0.711111
-    }
-   ]
+   "result": {
+    "matches": [
+     {
+      "index": 1,
+      "similarity": 0.8
+     },
+     {
+      "index": 31,
+      "similarity": 0.723404
+     },
+     {
+      "index": 91,
+      "similarity": 0.723404
+     },
+     {
+      "index": 51,
+      "similarity": 0.711111
+     },
+     {
+      "index": 81,
+      "similarity": 0.711111
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "ratio",
     "choices": [
      "Acme Star Trading",
      "Northern Star Trading",
@@ -2704,37 +2746,39 @@
      "Royal Forest Media",
      "United Forest Media"
     ],
-    "limit": 5,
     "cutoff": 0,
+    "limit": 5,
+    "metric": "ratio",
     "preprocess": "default"
    },
    "query": "northern star trading co",
-   "matches": [
-    {
-     "index": 1,
-     "similarity": 0.933333
-    },
-    {
-     "index": 71,
-     "similarity": 0.826087
-    },
-    {
-     "index": 31,
-     "similarity": 0.808511
-    },
-    {
-     "index": 91,
-     "similarity": 0.808511
-    },
-    {
-     "index": 51,
-     "similarity": 0.8
-    }
-   ]
+   "result": {
+    "matches": [
+     {
+      "index": 1,
+      "similarity": 0.933333
+     },
+     {
+      "index": 71,
+      "similarity": 0.826087
+     },
+     {
+      "index": 31,
+      "similarity": 0.808511
+     },
+     {
+      "index": 91,
+      "similarity": 0.808511
+     },
+     {
+      "index": 51,
+      "similarity": 0.8
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "wratio",
     "choices": [
      "Acme Star Trading",
      "Northern Star Trading",
@@ -3737,36 +3781,38 @@
      "Royal Forest Media",
      "United Forest Media"
     ],
+    "cutoff": 0.6,
     "limit": 5,
-    "cutoff": 0.6
+    "metric": "wratio"
    },
    "query": "Acme Hldgs",
-   "matches": [
-    {
-     "index": 0,
-     "similarity": 0.855
-    },
-    {
-     "index": 10,
-     "similarity": 0.855
-    },
-    {
-     "index": 20,
-     "similarity": 0.855
-    },
-    {
-     "index": 30,
-     "similarity": 0.855
-    },
-    {
-     "index": 40,
-     "similarity": 0.855
-    }
-   ]
+   "result": {
+    "matches": [
+     {
+      "index": 0,
+      "similarity": 0.855
+     },
+     {
+      "index": 10,
+      "similarity": 0.855
+     },
+     {
+      "index": 20,
+      "similarity": 0.855
+     },
+     {
+      "index": 30,
+      "similarity": 0.855
+     },
+     {
+      "index": 40,
+      "similarity": 0.855
+     }
+    ]
+   }
   },
   {
    "params": {
-    "metric": "ratio",
     "choices": [
      "Acme Star Trading",
      "Northern Star Trading",
@@ -4769,33 +4815,36 @@
      "Royal Forest Media",
      "United Forest Media"
     ],
-    "limit": 5,
     "cutoff": 0,
+    "limit": 5,
+    "metric": "ratio",
     "preprocess": "default"
    },
    "query": "Acme Hldgs",
-   "matches": [
-    {
-     "index": 100,
-     "similarity": 0.714286
-    },
-    {
-     "index": 150,
-     "similarity": 0.714286
-    },
-    {
-     "index": 180,
-     "similarity": 0.714286
-    },
-    {
-     "index": 110,
-     "similarity": 0.689655
-    },
-    {
-     "index": 160,
-     "similarity": 0.689655
-    }
-   ]
+   "result": {
+    "matches": [
+     {
+      "index": 100,
+      "similarity": 0.714286
+     },
+     {
+      "index": 150,
+      "similarity": 0.714286
+     },
+     {
+      "index": 180,
+      "similarity": 0.714286
+     },
+     {
+      "index": 110,
+      "similarity": 0.689655
+     },
+     {
+      "index": 160,
+      "similarity": 0.689655
+     }
+    ]
+   }
   }
  ]
 }

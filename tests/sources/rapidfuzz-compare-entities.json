@@ -1,0 +1,1027 @@
+{
+ "reference": "RapidFuzz 3.14.7 (CPython 3.14.4): rapidfuzz.distance, and the pure-Python rapidfuzz.fuzz_py scorers divided by 100; similarities rounded to 6 places by Python round; asked for the similarity of the two cores of the case (asked): company and address fuzz_py.token_sort_ratio, person the pairing of words in the contract with JaroWinkler (prefix weight 0.1), words split as the contract splits Han, kana and Hangul",
+ "cases": "compare-entities.json",
+ "not_expressed": {
+  "a": "worked out by hand from the contract and the code lists, with the source the case names; RapidFuzz is asked only for the similarity of the cores",
+  "b": "worked out by hand from the contract and the code lists, with the source the case names; RapidFuzz is asked only for the similarity of the cores",
+  "forms_match": "worked out by hand from the contract and the code lists, with the source the case names; RapidFuzz is asked only for the similarity of the cores",
+  "numbers_match": "worked out by hand from the contract and the code lists, with the source the case names; RapidFuzz is asked only for the similarity of the cores"
+ },
+ "entries": [
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Siemens Aktiengesellschaft",
+   "b_text": "SIEMENS AG",
+   "asked": {
+    "a.core": "siemens",
+    "b.core": "siemens"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Acme Corp.",
+   "b_text": "ACME Corporation",
+   "asked": {
+    "a.core": "acme",
+    "b.core": "acme"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Acme, Inc.",
+   "b_text": "Acme Incorporated",
+   "asked": {
+    "a.core": "acme",
+    "b.core": "acme"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Bank of America Corporation",
+   "b_text": "Bank of America Corp",
+   "asked": {
+    "a.core": "of america",
+    "b.core": "of america"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Foo GmbH",
+   "b_text": "Foo Gesellschaft mit beschränkter Haftung",
+   "asked": {
+    "a.core": "foo",
+    "b.core": "foo"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Foo GmbH",
+   "b_text": "Foo Ltd.",
+   "asked": {
+    "a.core": "foo",
+    "b.core": "foo"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "トヨタ自動車株式会社",
+   "b_text": "株式会社トヨタ自動車",
+   "asked": {
+    "a.core": "トヨタ自動車",
+    "b.core": "トヨタ自動車"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "北京字节跳动科技有限公司",
+   "b_text": "北京字节跳动科技有限责任公司",
+   "asked": {
+    "a.core": "北京字节跳动科技",
+    "b.core": "北京字节跳动科技"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "The Coca-Cola Company",
+   "b_text": "Coca Cola Co",
+   "asked": {
+    "a.core": "the coca cola",
+    "b.core": "coca cola"
+   },
+   "result": {
+    "similarity": 0.818182
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Banco Bilbao Vizcaya Argentaria, S.A.",
+   "b_text": "BBVA SA",
+   "asked": {
+    "a.core": "banco bilbao vizcaya argentaria",
+    "b.core": "bbva"
+   },
+   "result": {
+    "similarity": 0.228571
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "주식회사 삼성전자",
+   "b_text": "삼성전자 주식회사",
+   "asked": {
+    "a.core": "삼성전자",
+    "b.core": "삼성전자"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Nestlé S.A.",
+   "b_text": "Nestle SA",
+   "asked": {
+    "a.core": "nestlé",
+    "b.core": "nestle"
+   },
+   "result": {
+    "similarity": 0.833333
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Foo Co., Ltd.",
+   "b_text": "Foo Company Limited",
+   "asked": {
+    "a.core": "foo",
+    "b.core": "foo"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "ABC Pte. Ltd.",
+   "b_text": "ABC Private Limited",
+   "asked": {
+    "a.core": "abc",
+    "b.core": "abc"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "XYZ LLC",
+   "b_text": "XYZ L.L.C.",
+   "asked": {
+    "a.core": "xyz",
+    "b.core": "xyz"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Inc.",
+   "b_text": "Inc",
+   "asked": {
+    "a.core": "inc",
+    "b.core": "inc"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "",
+   "b_text": "",
+   "asked": {
+    "a.core": "",
+    "b.core": ""
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Müller GmbH & Co. KG",
+   "b_text": "Mueller GmbH & Co KG",
+   "asked": {
+    "a.core": "müller",
+    "b.core": "mueller"
+   },
+   "result": {
+    "similarity": 0.769231
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Apple Inc.",
+   "b_text": "Microsoft Corporation",
+   "asked": {
+    "a.core": "apple",
+    "b.core": "microsoft"
+   },
+   "result": {
+    "similarity": 0.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Tencent Holdings Limited",
+   "b_text": "騰訊控股有限公司",
+   "asked": {
+    "a.core": "tencent holdings",
+    "b.core": "騰訊控股"
+   },
+   "result": {
+    "similarity": 0.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Siemens AG",
+   "b_text": "Siemens",
+   "asked": {
+    "a.core": "siemens",
+    "b.core": "siemens"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "company"
+   },
+   "a_text": "Siemens",
+   "b_text": "Siemens AG",
+   "asked": {
+    "a.core": "siemens",
+    "b.core": "siemens"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Dr. John A. Smith Jr.",
+   "b_text": "Smith, John, Jr.",
+   "asked": {
+    "a.core": "john a smith",
+    "b.core": "john smith"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "J. Smith",
+   "b_text": "John Smith",
+   "asked": {
+    "a.core": "j smith",
+    "b.core": "john smith"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Mr John Smith",
+   "b_text": "Jon Smyth",
+   "asked": {
+    "a.core": "john smith",
+    "b.core": "jon smyth"
+   },
+   "result": {
+    "similarity": 0.913333
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Smith, John",
+   "b_text": "John Smith",
+   "asked": {
+    "a.core": "john smith",
+    "b.core": "john smith"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Prof. Dr. Hans Müller",
+   "b_text": "Hans Mueller",
+   "asked": {
+    "a.core": "hans müller",
+    "b.core": "hans mueller"
+   },
+   "result": {
+    "similarity": 0.902143
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "张伟",
+   "b_text": "张 伟",
+   "asked": {
+    "a.core": "张伟",
+    "b.core": "张伟"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "María José García López",
+   "b_text": "Garcia Lopez, Maria Jose",
+   "asked": {
+    "a.core": "maría josé garcía lópez",
+    "b.core": "maria jose garcia lopez"
+   },
+   "result": {
+    "similarity": 0.900833
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Mrs. Jane Doe-Smith",
+   "b_text": "Jane Doe Smith",
+   "asked": {
+    "a.core": "jane doe smith",
+    "b.core": "jane doe smith"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Ms. Ana Maria Silva, PhD",
+   "b_text": "Silva, Ana Maria",
+   "asked": {
+    "a.core": "ana maria silva",
+    "b.core": "ana maria silva"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Wolfgang Amadeus Mozart",
+   "b_text": "W. A. Mozart",
+   "asked": {
+    "a.core": "wolfgang amadeus mozart",
+    "b.core": "w a mozart"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "John Smith",
+   "b_text": "Jane Smith",
+   "asked": {
+    "a.core": "john smith",
+    "b.core": "jane smith"
+   },
+   "result": {
+    "similarity": 0.833333
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "John Smith",
+   "b_text": "Smith John",
+   "asked": {
+    "a.core": "john smith",
+    "b.core": "smith john"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "",
+   "b_text": "",
+   "asked": {
+    "a.core": "",
+    "b.core": ""
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "李小龙",
+   "b_text": "李 小 龍",
+   "asked": {
+    "a.core": "李小龙",
+    "b.core": "李小龍"
+   },
+   "result": {
+    "similarity": 0.666667
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Sir Elton John",
+   "b_text": "Elton John",
+   "asked": {
+    "a.core": "elton john",
+    "b.core": "elton john"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Junior",
+   "b_text": "Junior",
+   "asked": {
+    "a.core": "junior",
+    "b.core": "junior"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Smith,, John",
+   "b_text": "John Smith",
+   "asked": {
+    "a.core": "john smith",
+    "b.core": "john smith"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "John Smith",
+   "b_text": "K. Smith",
+   "asked": {
+    "a.core": "john smith",
+    "b.core": "k smith"
+   },
+   "result": {
+    "similarity": 0.5
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "",
+   "b_text": "J.",
+   "asked": {
+    "a.core": "",
+    "b.core": "j"
+   },
+   "result": {
+    "similarity": 0.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "Ana Maria Silva",
+   "b_text": "Ana Silva",
+   "asked": {
+    "a.core": "ana maria silva",
+    "b.core": "ana silva"
+   },
+   "result": {
+    "similarity": 0.666667
+   }
+  },
+  {
+   "params": {
+    "kind": "person"
+   },
+   "a_text": "王小明",
+   "b_text": "王明",
+   "asked": {
+    "a.core": "王小明",
+    "b.core": "王明"
+   },
+   "result": {
+    "similarity": 0.666667
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "123 Main Street",
+   "b_text": "123 Main St.",
+   "asked": {
+    "a.core": "123 main street",
+    "b.core": "123 main street"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "123 North Main Street Apt 4",
+   "b_text": "123 N Main St Apartment 4",
+   "asked": {
+    "a.core": "123 north main street apartment 4",
+    "b.core": "123 north main street apartment 4"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Hauptstraße 5",
+   "b_text": "Hauptstr. 5",
+   "asked": {
+    "a.core": "haupt strasse 5",
+    "b.core": "haupt strasse 5"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "12 Elm Terrace",
+   "b_text": "12 Elm Ter",
+   "asked": {
+    "a.core": "12 elm terrace",
+    "b.core": "12 elm terrace"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "12 Elm Trail",
+   "b_text": "12 Elm Tr",
+   "asked": {
+    "a.core": "12 elm trail",
+    "b.core": "12 elm trail"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "12 Main Ave",
+   "b_text": "21 Main Avenue",
+   "asked": {
+    "a.core": "12 main avenue",
+    "b.core": "21 main avenue"
+   },
+   "result": {
+    "similarity": 0.928571
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Avenida de la Constitución 5",
+   "b_text": "Av. de la Constitución 5",
+   "asked": {
+    "a.core": "avenida de la constitución 5",
+    "b.core": "avenida de la constitución 5"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "北京市海淀区中关村大街1号",
+   "b_text": "北京市海淀区中关村大街1号",
+   "asked": {
+    "a.core": "北京市海淀区中关村大街 1 号",
+    "b.core": "北京市海淀区中关村大街 1 号"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Rue de Rivoli 10",
+   "b_text": "10 r. de Rivoli",
+   "asked": {
+    "a.core": "rue de rivoli 10",
+    "b.core": "10 rue de rivoli"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "1600 Pennsylvania Ave NW",
+   "b_text": "1600 Pennsylvania Avenue Northwest",
+   "asked": {
+    "a.core": "1600 pennsylvania avenue northwest",
+    "b.core": "1600 pennsylvania avenue northwest"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Calle Mayor 3",
+   "b_text": "C/ Mayor 3",
+   "asked": {
+    "a.core": "calle mayor 3",
+    "b.core": "calle mayor 3"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Bahnhofstr. 1",
+   "b_text": "Bahnhofstrasse 1",
+   "asked": {
+    "a.core": "bahnhof strasse 1",
+    "b.core": "bahnhof strasse 1"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Suite 200, 55 Water St",
+   "b_text": "55 Water Street Ste 200",
+   "asked": {
+    "a.core": "suite 200 55 water street",
+    "b.core": "55 water street suite 200"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "PO Box 123",
+   "b_text": "P.O. Box 123",
+   "asked": {
+    "a.core": "post office box 123",
+    "b.core": "post office box 123"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "",
+   "b_text": "",
+   "asked": {
+    "a.core": "",
+    "b.core": ""
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "Saint Paul St",
+   "b_text": "St Paul Street",
+   "asked": {
+    "a.core": "saint paul street",
+    "b.core": "st paul street"
+   },
+   "result": {
+    "similarity": 0.903226
+   }
+  },
+  {
+   "params": {
+    "kind": "address"
+   },
+   "a_text": "5 Oak Rd",
+   "b_text": "5 Oak Road Unit 2",
+   "asked": {
+    "a.core": "5 oak road",
+    "b.core": "5 oak road unit 2"
+   },
+   "result": {
+    "similarity": 0.740741
+   }
+  },
+  {
+   "params": {
+    "country": "CN",
+    "kind": "company"
+   },
+   "a_text": "北京字节跳动科技有限公司",
+   "b_text": "北京字节跳动科技有限责任公司",
+   "asked": {
+    "a.core": "北京字节跳动科技",
+    "b.core": "北京字节跳动科技"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "country": "CN",
+    "kind": "company"
+   },
+   "a_text": "中国石油化工股份有限公司",
+   "b_text": "中国石油化工股份公司",
+   "asked": {
+    "a.core": "中国石油化工",
+    "b.core": "中国石油化工"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "country": "CN",
+    "kind": "company"
+   },
+   "a_text": "深圳市某某投资合伙企业（有限合伙）",
+   "b_text": "深圳市某某投资合伙企业",
+   "asked": {
+    "a.core": "深圳市某某投资",
+    "b.core": "深圳市某某投资"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "country": "DE",
+    "kind": "company"
+   },
+   "a_text": "Siemens AG",
+   "b_text": "Siemens Aktiengesellschaft",
+   "asked": {
+    "a.core": "siemens",
+    "b.core": "siemens"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "country": "DE",
+    "kind": "company"
+   },
+   "a_text": "Foo GmbH",
+   "b_text": "Foo Ltd.",
+   "asked": {
+    "a.core": "foo",
+    "b.core": "foo ltd"
+   },
+   "result": {
+    "similarity": 0.6
+   }
+  },
+  {
+   "params": {
+    "country": "US",
+    "kind": "company"
+   },
+   "a_text": "Acme Inc.",
+   "b_text": "Acme Incorporated",
+   "asked": {
+    "a.core": "acme",
+    "b.core": "acme"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address",
+    "languages": [
+     "en"
+    ]
+   },
+   "a_text": "123 Main St",
+   "b_text": "123 Main Street",
+   "asked": {
+    "a.core": "123 main street",
+    "b.core": "123 main street"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "address",
+    "languages": [
+     "en"
+    ]
+   },
+   "a_text": "Saint Paul St",
+   "b_text": "St Paul Street",
+   "asked": {
+    "a.core": "saint paul street",
+    "b.core": "street paul street"
+   },
+   "result": {
+    "similarity": 0.8
+   }
+  },
+  {
+   "params": {
+    "kind": "address",
+    "languages": [
+     "de"
+    ]
+   },
+   "a_text": "Hauptstr. 5",
+   "b_text": "Hauptstraße 5",
+   "asked": {
+    "a.core": "haupt strasse 5",
+    "b.core": "haupt strasse 5"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person",
+    "languages": [
+     "de"
+    ]
+   },
+   "a_text": "Prof. Dr. Hans Müller",
+   "b_text": "Hans Müller",
+   "asked": {
+    "a.core": "hans müller",
+    "b.core": "hans müller"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  },
+  {
+   "params": {
+    "kind": "person",
+    "languages": [
+     "en"
+    ]
+   },
+   "a_text": "Dr. Jane Roe, PhD",
+   "b_text": "Jane Roe",
+   "asked": {
+    "a.core": "jane roe",
+    "b.core": "jane roe"
+   },
+   "result": {
+    "similarity": 1.0
+   }
+  }
+ ]
+}

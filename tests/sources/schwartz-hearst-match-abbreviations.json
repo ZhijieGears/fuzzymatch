@@ -1,0 +1,333 @@
+{
+ "reference": "SH.java (OpenJDK 25.0.4.1+1-1-26.04.4-Ubuntu): findBestLongForm and the checks of extractAbbrPair and isValidShortForm transcribed from Schwartz and Hearst's ExtractAbbrev.java (as in https://github.com/TeamCohen/MinorThird), with the contract's extension that every Han character, kana and Hangul syllable starts a word",
+ "cases": "match-abbreviations.json",
+ "not_expressed": {},
+ "entries": [
+  {
+   "short": "HSF",
+   "long": "heat shock transcription factor",
+   "result": {
+    "match": true,
+    "long_form": "heat shock transcription factor"
+   }
+  },
+  {
+   "short": "HSF",
+   "long": "heat shock factor",
+   "result": {
+    "match": true,
+    "long_form": "heat shock factor"
+   }
+  },
+  {
+   "short": "IBM",
+   "long": "International Business Machines",
+   "result": {
+    "match": true,
+    "long_form": "International Business Machines"
+   }
+  },
+  {
+   "short": "AT&T",
+   "long": "American Telephone and Telegraph",
+   "result": {
+    "match": true,
+    "long_form": "American Telephone and Telegraph"
+   }
+  },
+  {
+   "short": "NASA",
+   "long": "National Aeronautics and Space Administration",
+   "result": {
+    "match": true,
+    "long_form": "National Aeronautics and Space Administration"
+   }
+  },
+  {
+   "short": "WHO",
+   "long": "World Health Organization",
+   "result": {
+    "match": true,
+    "long_form": "World Health Organization"
+   }
+  },
+  {
+   "short": "UNESCO",
+   "long": "United Nations Educational, Scientific and Cultural Organization",
+   "result": {
+    "match": true,
+    "long_form": "United Nations Educational, Scientific and Cultural Organization"
+   }
+  },
+  {
+   "short": "PKU",
+   "long": "Peking University",
+   "result": {
+    "match": true,
+    "long_form": "Peking University"
+   }
+  },
+  {
+   "short": "Inc.",
+   "long": "Incorporated",
+   "result": {
+    "match": true,
+    "long_form": "Incorporated"
+   }
+  },
+  {
+   "short": "Ltd",
+   "long": "Limited",
+   "result": {
+    "match": true,
+    "long_form": "Limited"
+   }
+  },
+  {
+   "short": "Corp.",
+   "long": "Corporation",
+   "result": {
+    "match": true,
+    "long_form": "Corporation"
+   }
+  },
+  {
+   "short": "ONU",
+   "long": "Organización de las Naciones Unidas",
+   "result": {
+    "match": true,
+    "long_form": "Organización de las Naciones Unidas"
+   }
+  },
+  {
+   "short": "UE",
+   "long": "Unión Europea",
+   "result": {
+    "match": true,
+    "long_form": "Unión Europea"
+   }
+  },
+  {
+   "short": "BBVA",
+   "long": "Banco Bilbao Vizcaya Argentaria",
+   "result": {
+    "match": true,
+    "long_form": "Bilbao Vizcaya Argentaria"
+   }
+  },
+  {
+   "short": "GmbH",
+   "long": "Gesellschaft mit beschränkter Haftung",
+   "result": {
+    "match": true,
+    "long_form": "Gesellschaft mit beschränkter Haftung"
+   }
+  },
+  {
+   "short": "S.A.",
+   "long": "Sociedad Anónima",
+   "result": {
+    "match": true,
+    "long_form": "Sociedad Anónima"
+   }
+  },
+  {
+   "short": "5-HT",
+   "long": "5-hydroxytryptamine",
+   "result": {
+    "match": true,
+    "long_form": "5-hydroxytryptamine"
+   }
+  },
+  {
+   "short": "ABC",
+   "long": "Beijing",
+   "result": {
+    "match": false
+   }
+  },
+  {
+   "short": "MIT",
+   "long": "Harvard University",
+   "result": {
+    "match": false
+   }
+  },
+  {
+   "short": "test",
+   "long": "a test case",
+   "result": {
+    "match": false
+   }
+  },
+  {
+   "short": "a",
+   "long": "apple",
+   "result": {
+    "match": false
+   }
+  },
+  {
+   "short": "123",
+   "long": "one two three",
+   "result": {
+    "match": false
+   }
+  },
+  {
+   "short": "HS",
+   "long": "the anti-heat shock",
+   "result": {
+    "match": true,
+    "long_form": "anti-heat shock"
+   }
+  },
+  {
+   "short": "IBM",
+   "long": "International Business",
+   "result": {
+    "match": false
+   }
+  },
+  {
+   "short": "NY",
+   "long": "the city of New York",
+   "result": {
+    "match": true,
+    "long_form": "New York"
+   }
+  },
+  {
+   "short": "UN",
+   "long": "United Nations of the world and its many other peoples",
+   "result": {
+    "match": false
+   }
+  },
+  {
+   "short": "ABCDEFGHIJK",
+   "long": "a b c d e f g h i j k",
+   "result": {
+    "match": false
+   }
+  },
+  {
+   "short": "ca",
+   "long": "cancer",
+   "result": {
+    "match": true,
+    "long_form": "cancer"
+   }
+  },
+  {
+   "short": "USA",
+   "long": "United States of America",
+   "result": {
+    "match": true,
+    "long_form": "United States of America"
+   }
+  },
+  {
+   "short": "Dr",
+   "long": "Doctor",
+   "result": {
+    "match": true,
+    "long_form": "Doctor"
+   }
+  },
+  {
+   "short": "St",
+   "long": "Street",
+   "result": {
+    "match": true,
+    "long_form": "Street"
+   }
+  },
+  {
+   "short": "Ave",
+   "long": "Avenue",
+   "result": {
+    "match": true,
+    "long_form": "Avenue"
+   }
+  },
+  {
+   "short": "北大",
+   "long": "北京大学",
+   "result": {
+    "match": true,
+    "long_form": "北京大学"
+   }
+  },
+  {
+   "short": "中石化",
+   "long": "中国石油化工集团有限公司",
+   "result": {
+    "match": true,
+    "long_form": "中国石油化工集团有限公司"
+   }
+  },
+  {
+   "short": "清华",
+   "long": "清华大学",
+   "result": {
+    "match": true,
+    "long_form": "清华大学"
+   }
+  },
+  {
+   "short": "港大",
+   "long": "香港大学",
+   "result": {
+    "match": true,
+    "long_form": "港大学"
+   }
+  },
+  {
+   "short": "北大",
+   "long": "国立北京大学",
+   "result": {
+    "match": true,
+    "long_form": "北京大学"
+   }
+  },
+  {
+   "short": "서울대",
+   "long": "서울대학교",
+   "result": {
+    "match": true,
+    "long_form": "서울대학교"
+   }
+  },
+  {
+   "short": "東大",
+   "long": "東京大学",
+   "result": {
+    "match": true,
+    "long_form": "東京大学"
+   }
+  },
+  {
+   "short": "北大",
+   "long": "南京大学",
+   "result": {
+    "match": false
+   }
+  },
+  {
+   "short": "工行",
+   "long": "中国工商银行",
+   "result": {
+    "match": true,
+    "long_form": "工商银行"
+   }
+  },
+  {
+   "short": "大学",
+   "long": "北京大学",
+   "result": {
+    "match": false
+   }
+  }
+ ]
+}
