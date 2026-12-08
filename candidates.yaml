@@ -8,7 +8,7 @@ load:
 functions:
   "模糊字符串匹配：编辑距离、读音（转写后比）、简称":
     - part: Levenshtein 距离
-      status: 已发布
+      status: 已选定
       note: "compareStrings 的 levenshtein：字符串不足 65 个符号时用 Myers（1999）的位并行算法（Hyyrö 2001 的写法），更长的用一行动态规划；先去掉共同的前缀与后缀。符号默认是码位，unit: grapheme 时是 UAX #29 的扩展字素簇（rivo/uniseg，Unicode 18.0）。相似度 1 - 距离/较长的长度，六位小数，舍入照 Python 的 round。用例 63 个，取自 jellyfish v1.3.0 的 testdata 与 RapidFuzz 3.14.7 的测试，另加中日韩、希腊、西里尔、组合符号与旗帜；期望值由 RapidFuzz 3.14.7 算出。与 RapidFuzz 在每种度量 100 对随机的串（重复的只留一对）上逐对一致（tests/sources/rapidfuzz-random-pairs.json，reference_test.go）"
       refs: [{title: "V. I. Levenshtein, Binary codes capable of correcting deletions, insertions, and reversals (1966)"}, {title: "H. Hyyrö, Explaining and extending the bit-parallel approximate string matching algorithm of Myers (2001)"}, {title: RapidFuzz 3.14.7（参照实现）, url: https://github.com/rapidfuzz/RapidFuzz/tree/v3.14.7}, {title: jellyfish v1.3.0 testdata, url: https://github.com/jamesturk/jellyfish/tree/v1.3.0/testdata}, {title: "UAX #29 Unicode Text Segmentation", url: https://www.unicode.org/reports/tr29/}]
       strong: 用例全过（63/63），没有硬性缺陷；每个值约 0.2 µs、分配约 0.1 KB，常驻约 23 KB；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
@@ -24,7 +24,7 @@ functions:
         - {name: rapidfuzz-rs, project: https://github.com/rapidfuzz/rapidfuzz-rs, version: v0.5.0, lang: rust, license: MIT, fit: {extras: none, released: "2023-12-01", commits: 1, license_use: project, deploy: Rust crate：经 cgo（主程序要带 C 工具链、按平台构建）或编成 WASM（wazero 运行，模块与运行时常驻约 1.5 MB）, vulns: none}, why: 要 cgo 或 WASM 才能在 Go 进程里调；每个值约 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，一对短字符串的距离也只要几十纳秒，没有跑}
         - {name: strsim（Rust）, project: https://github.com/rapidfuzz/strsim-rs, version: v0.11.1, lang: rust, license: MIT, fit: {extras: Sørensen-Dice, released: "2024-04-02", commits: 0, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: 同 rapidfuzz-rs：要 cgo 或 WASM，跨边界的开销比计算本身大；只给码位上的距离，没有跑}
     - part: Damerau–Levenshtein 与 OSA 距离
-      status: 已发布
+      status: 已选定
       note: "damerau_levenshtein 是不限制的 Damerau–Levenshtein（Lowrance 与 Wagner 1975 的算法，换位后还能再编辑）；osa 是最优字符串对齐（换位的两个符号不再编辑）。都用动态规划。用例 126 个（两种各 63 个），期望值由 RapidFuzz 3.14.7 算出"
       refs: [{title: "R. Lowrance, R. A. Wagner, An extension of the string-to-string correction problem (1975)"}, {title: "F. J. Damerau, A technique for computer detection and correction of spelling errors (1964)"}]
       strong: 用例全过（126/126），没有硬性缺陷；每个值约 1.7 µs、分配约 1.6 KB，常驻约 34 KB；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
@@ -34,7 +34,7 @@ functions:
         - {name: hbollon/go-edlib, project: https://github.com/hbollon/go-edlib, version: v1.8.0, lang: go, license: MIT, roles: [measured], fit: {extras: Q-gram、余弦、Jaccard、Sørensen-Dice 等别的相似度, released: "2026-11-22", commits: 12, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 126/126, ns: [3160, 2966], cpu: [3704, 3424], alloc: [2438, 2438], mem: [33784], note: DamerauLevenshteinDistance 与 OSADamerauLevenshteinDistance, out: slower, why: "用例全过，慢约 75%"}
         - {name: RapidFuzz, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：用例的期望值由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
     - part: Hamming、LCS 与 Indel 距离
-      status: 已发布
+      status: 已选定
       note: "hamming 长度不同时较长的多出的每个符号算一处（RapidFuzz 的 pad）；lcs 的距离是较长的长度减最长公共子序列的长度；indel 只许插入与删除。最长公共子序列用 Hyyrö（2004）的位并行算法，多于 64 个符号时按 64 位一段带进位。用例 189 个，期望值由 RapidFuzz 3.14.7 算出。Go 库的 Hamming 长度不同时都报错"
       refs: [{title: "H. Hyyrö, Bit-parallel LCS-length computation revisited (2004)"}, {title: "R. W. Hamming, Error detecting and error correcting codes (1950)"}]
       strong: 用例全过（189/189），没有硬性缺陷；每个值约 1.1 µs、分配约 0.6 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
@@ -46,7 +46,7 @@ functions:
         - {name: xrash/smetrics, project: https://github.com/xrash/smetrics, version: v0.0.0-20261013231157-39c47d93efba, lang: go, license: MIT, roles: [measured], fit: {extras: Ukkonen 的编辑距离, released: none, commits: 2, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 19/189, ns: [220, 223], cpu: [241, 244], alloc: [80, 80], mem: [5464, 11424], note: 只有 Hamming，长度不同时报错, why: "只有 Hamming，长度不同时报错"}
         - {name: RapidFuzz, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：用例的期望值由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
     - part: Jaro 与 Jaro-Winkler
-      status: 已发布
+      status: 已选定
       note: "Jaro（1989）与 Winkler（1990）：匹配窗口是较长长度的一半减 1，Jaro 高于 0.7 时按至多 4 个符号的共同前缀加权 0.1。两个空串的相似度是 1。用例 126 个，期望值由 RapidFuzz 3.14.7 算出"
       refs: [{title: "M. A. Jaro, Advances in record-linkage methodology as applied to matching the 1985 census of Tampa, Florida (1989)"}, {title: "W. E. Winkler, String comparator metrics and enhanced decision rules in the Fellegi-Sunter model of record linkage (1990)"}]
       strong: 用例全过（126/126），没有硬性缺陷；每个值约 0.9 µs、分配约 0.5 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
@@ -58,7 +58,7 @@ functions:
         - {name: xrash/smetrics, project: https://github.com/xrash/smetrics, version: v0.0.0-20261013231157-39c47d93efba, lang: go, license: MIT, roles: [measured], fit: {extras: Ukkonen 的编辑距离, released: none, commits: 2, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 102/126, ns: [998, 1002], cpu: [1108, 1115], alloc: [452, 452], mem: [5464, 11424], note: "JaroWinkler(a, b, 0.7, 4)；按字节算，非 ASCII 不对", why: "按字节算，非 ASCII 的 24 个用例不对"}
         - {name: RapidFuzz, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：用例的期望值由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
     - part: RapidFuzz 的比率
-      status: 已发布
+      status: 已选定
       note: "ratio、partial_ratio、token_sort_ratio、token_set_ratio、token_ratio、三种 partial_token_ 与 wratio，照 RapidFuzz 3.14.7 的纯 Python 实现（fuzz_py.py）移植，在它的 0–100 尺度上按同样的浮点运算顺序算，再除以 100，六位小数与它一致。两处取 fuzz_py 而不取 C++：词按 Unicode 的空白切分（C++ 不把 U+0085、U+00A0 当空白），partial_ratio 对任何长度都试全部对齐（C++ 在较短的串超过 64 个符号时只试一部分）。用例 567 个；与 RapidFuzz 在每种度量 100 对随机的串（重复的只留一对）上逐对一致（tests/sources/rapidfuzz-random-pairs.json，reference_test.go）。fuzmatch 是 FuzzyWuzzy 的 Go 移植，结果是整数，没有 token_ratio、partial_token_ 与 wratio"
       refs: [{title: RapidFuzz 3.14.7 fuzz_py.py, url: https://github.com/rapidfuzz/RapidFuzz/blob/v3.14.7/src/rapidfuzz/fuzz_py.py}, {title: RapidFuzz tests/test_fuzz.py, url: https://github.com/rapidfuzz/RapidFuzz/blob/v3.14.7/tests/test_fuzz.py}]
       strong: 用例全过（567/567），没有硬性缺陷；每个值约 2.7 µs、分配约 1.0 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
@@ -69,7 +69,7 @@ functions:
         - {name: paul-mannino/go-fuzzywuzzy, project: https://github.com/paul-mannino/go-fuzzywuzzy, version: v0.0.0-20241117160931-a1769aeb6b21, lang: go, license: GPL-3.0, fit: {extras: none, released: none, commits: 0, license_use: none, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, why: GPL，不能用在 Apache-2.0 的 Gear 里，没有比}
         - {name: RapidFuzz, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：照它的 fuzz_py 移植，用例的期望值与随机串的逐对对照（tests/sources/rapidfuzz-random-pairs.json）都由它算出；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
     - part: 按字素簇与预处理后比较
-      status: 已发布
+      status: 已选定
       note: "unit: grapheme 与 preprocess: default 的用例 56 个：字素簇的期望值由 RapidFuzz 在 regex 模块（\\X）切出的字素簇列表上算出（含天城文的连写辅音，Unicode 15.1 起的规则）；预处理照 RapidFuzz 的 utils.default_process（简单的小写映射，非字母与数字变成空格，去掉两端的空格）。Go 库都没有这两种，不比"
       strong: 用例全过（56/56），没有硬性缺陷；每个值约 2.1 µs、分配约 0.8 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
       rewrite: {condition: flawed, why: Go 库都没有按字素簇比较与 default_process，RapidFuzz 要 Python 宿主；自己写的用例全过、纯 Go}
@@ -77,7 +77,7 @@ functions:
         - {own: true, lang: go, cases: 56/56, ns: [2092, 2006], cpu: [2297, 2211], alloc: [823, 823], mem: [62280, 67568], chosen: true}
         - {name: RapidFuzz, project: https://github.com/rapidfuzz/RapidFuzz, version: v3.14.7, lang: python, license: MIT, roles: [reference], fit: {extras: process.cdist 与 cpdist 的矩阵打分、多线程、SIMD 的批量打分、Prefix 与 Postfix 距离, released: "2026-12-01", commits: 72, license_use: project, deploy: Python 包（C++ 扩展的 wheel，核心是 rapidfuzz-cpp）：要 Python 宿主，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身：字素簇的期望值由它在 regex 模块（\\X）切出的字素簇列表上算出，预处理照它的 utils.default_process；要 Python 宿主、另起进程，每次调用多一次进程间往返，比一对字符串的计算（微秒以内）贵得多，没有跑}
     - part: 一对多的匹配
-      status: 已发布
+      status: 已选定
       note: "matchStrings：每个查询对全部候选算相似度，留下不低于 cutoff 的，按相似度从高到低、相同时按候选的次序，取前 limit 个；与 rapidfuzz.process.extract 的次序相同。用例 24 个：5 个查询 × 4 组参数对 11 个候选，2 个查询 × 2 组参数对 1000 个候选（由固定的词表拼成）；照 RapidFuzz 的 cached scorer：每个查询的位向量（Myers 1999、Hyyrö 2004 的位并行算法，超过 64 个符号按 64 位一段）与切好排好的词只建一次，对每个候选重用；token 类的度量把每个候选的词也留给后面的查询；cutoff 由两边的长度就能排除的候选不算（Levenshtein、LCS、Indel、ratio、Hamming、Jaro、Jaro-Winkler）"
       strong: 用例全过（24/24），没有硬性缺陷；每个查询约 88 µs（CPU 约 109 µs）、分配约 67 KB，常驻约 73 KB。改成每个查询只建一次位向量与词之后快了约 3.3 倍（原来 263–313 µs），比 RapidFuzz 的原生形态（约 66 µs）只慢约 1.33 倍：对 1000 个候选每个查询差约 22 µs，对项目没有实际差别；交付 RapidFuzz 要一个 Python 服务或 WASM，跨边界与构建的成本比这点差别大
       search:
@@ -104,7 +104,7 @@ functions:
         - {name: fuzzball（JavaScript）, project: https://github.com/nol13/fuzzball.js, version: v2.2.6, lang: javascript, license: MIT, fit: {extras: 去掉重复的 dedupe、按 Unicode 规范化, released: "2026-04-30", commits: 104, license_use: project, deploy: npm 包：要 Node.js 宿主，作为单独的服务, vulns: none}, why: FuzzyWuzzy 的 JavaScript 移植，结果默认取整、没有 Jaro-Winkler，要 Node.js 宿主另起服务；同一套比率 RapidFuzz 是更快的 C++ 实现}
         - {name: nucleo（Rust）, project: https://github.com/helix-editor/nucleo, version: v0.5.0, lang: rust, license: MPL-2.0, fit: {extras: 并行的增量匹配、命中位置, released: "2024-04-02", commits: 3, license_use: none, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: 编辑器里的子序列模糊查找（fzf 的打分），没有契约的度量，缺核心功能；MPL-2.0}
     - part: Soundex 与 Refined Soundex
-      status: 已发布
+      status: 已选定
       note: "encodePhonetic 的 soundex（美国国家档案馆的规则：H、W 不隔开相同的码，4 位）与 refined_soundex（不限长度），照 Apache Commons Codec 1.23.0 的默认设置。各算法共用的预处理：转成大写、去掉变音符号（NFD），Æ Œ Ø Ł Đ Þ 写成 AE OE O L D TH，别的字母去掉，别的字符隔开词；Commons Codec 遇到 A–Z 以外的字母会抛异常，这里不会。没有字母的值没有码。用例 144 个：Commons Codec 测试里的字符串、jellyfish v1.3.0 的 soundex testdata 与自己写的带变音符号、别的文字的名字，期望值由 Commons Codec 1.23.0 在预处理后的值上算出；在每种算法 200 个随机名字（重复的只留一个）上与它逐个对照，与它不同的只有双 Metaphone 末尾 J 的备选码里的空格和没有可读字母的值（契约不给码），每条写明理由（tests/sources/commons-codec-random-names.json，reference_test.go）。几个 Go 库都不去掉变音符号，dotcypress 与 tilotech 的 H、W 规则与档案馆的不同，smetrics 把连字符后的部分也算进去"
       refs: [{title: "National Archives, The Soundex Indexing System", url: https://www.archives.gov/research/census/soundex}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}, {title: jellyfish v1.3.0 testdata, url: https://github.com/jamesturk/jellyfish/tree/v1.3.0/testdata}]
       strong: 用例全过（144/144），没有硬性缺陷；每个值约 0.35 µs、分配约 0.1 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
@@ -118,7 +118,7 @@ functions:
         - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
         - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, fit: {extras: Beider-Morse 音码, released: "2026-11-26", commits: 31, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: Commons Codec 的 Rust 移植，有 Soundex 与 Refined Soundex；要 cgo 或 WASM 才能在 Go 进程里调，每个值不到 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，没有跑}
     - part: Metaphone 与 Double Metaphone
-      status: 已发布
+      status: 已选定
       note: "metaphone（Philips 1990，至多 4 位）与 double_metaphone（Philips 2000，主码与不同时的副码，各至多 4 位；Ç 保留给它自己的规则），照 Commons Codec 1.23.0。一处不同：词尾的 J，Commons Codec 在副码里加一个空格，这里照 Philips 的原文不加。用例 259 个，期望值由 Commons Codec 算出；每种算法 200 个随机名字（重复的只留一个）逐个对照，与它不同的只有双 Metaphone 末尾 J 的备选码里的空格和没有可读字母的值（契约不给码），每条写明理由。两个 Go 库只有 Metaphone，长度不限、规则与 Commons Codec 不同"
       refs: [{title: "L. Philips, Hanging on the Metaphone, Computer Language 7(12) (1990)"}, {title: "L. Philips, The Double Metaphone Search Algorithm, C/C++ Users Journal (2000)"}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
       strong: 用例全过（259/259），没有硬性缺陷；每个值约 0.5 µs、分配约 0.1 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
@@ -130,7 +130,7 @@ functions:
         - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
         - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, fit: {extras: Beider-Morse 音码, released: "2026-11-26", commits: 31, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: Commons Codec 的 Rust 移植，有 Metaphone 与 Double Metaphone；要 cgo 或 WASM 才能在 Go 进程里调，每个值不到 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，没有跑}
     - part: Kölner Phonetik
-      status: 已发布
+      status: 已选定
       note: "cologne：Postel（1969）的 Kölner Phonetik，照 Commons Codec 1.23.0（Ä Ö Ü 读作 A O U，ß 读作 SS），连字符隔开的词各自编码再连起来。用例 96 个，期望值由 Commons Codec 算出；每种算法 200 个随机名字（重复的只留一个）逐个对照，与它不同的只有双 Metaphone 末尾 J 的备选码里的空格和没有可读字母的值（契约不给码），每条写明理由"
       refs: [{title: "H. J. Postel, Die Kölner Phonetik, IBM-Nachrichten 19 (1969)"}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
       strong: 用例全过（96/96），没有硬性缺陷；每个值约 0.5 µs、分配约 0.1 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
@@ -142,7 +142,7 @@ functions:
         - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
         - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, fit: {extras: Beider-Morse 音码, released: "2026-11-26", commits: 31, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: Commons Codec 的 Rust 移植，有 Kölner Phonetik；要 cgo 或 WASM 才能在 Go 进程里调，每个值不到 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，没有跑}
     - part: NYSIIS、Match Rating 与 Caverphone 2
-      status: 已发布
+      status: 已选定
       note: "nysiis（Taft 1970，至多 6 位）、match_rating（Western Airlines 1977，至多 6 位）、caverphone2（Hood 2004，10 位），照 Commons Codec 1.23.0；Caverphone 2 遇到空值，Commons Codec 给 1111111111，这里没有码。用例 338 个，期望值由 Commons Codec 算出；每种算法 200 个随机名字（重复的只留一个）逐个对照，与它不同的只有双 Metaphone 末尾 J 的备选码里的空格和没有可读字母的值（契约不给码），每条写明理由。Go 里有这三种的只有 GPL 的 matchr"
       refs: [{title: "R. L. Taft, Name Search Techniques, New York State Identification and Intelligence System (1970)"}, {title: "G. B. Moore et al., Accessing Individual Records from Personal Data Files Using Nonunique Identifiers, NBS Special Publication 500-2 (1977)"}, {title: "D. Hood, Caverphone Revisited, Caversham Project (2004)"}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
       strong: 用例全过（338/338），没有硬性缺陷；每个值约 0.9 µs、分配约 0.2 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别
@@ -154,7 +154,7 @@ functions:
         - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
         - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, fit: {extras: Beider-Morse 音码, released: "2026-11-26", commits: 31, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: Commons Codec 的 Rust 移植，有 NYSIIS、Match Rating 与 Caverphone 2；要 cgo 或 WASM 才能在 Go 进程里调，每个值不到 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，没有跑}
     - part: Daitch–Mokotoff Soundex
-      status: 已发布
+      status: 已选定
       note: "daitch_mokotoff：照 Commons Codec 1.23.0，规则文件 dmrules.txt 原样嵌入（Apache-2.0）；给出规则允许的每一种分支的码，各 6 位。它自己读字母：小写、按规则文件去掉变音符号（ü 不在其中，照 Commons Codec 跳过），ą ę ţ ț 有自己的规则。用例 79 个，期望值由 Commons Codec 算出；每种算法 200 个随机名字（重复的只留一个）逐个对照，与它不同的只有双 Metaphone 末尾 J 的备选码里的空格和没有可读字母的值（契约不给码），每条写明理由。Go 里没有别的实现"
       refs: [{title: "G. Mokotoff, Soundexing and Genealogy (Avotaynu)", url: https://www.avotaynu.com/soundex.htm}, {title: Apache Commons Codec 1.23.0（参照实现，org.apache.commons.codec.language）, url: https://github.com/apache/commons-codec/tree/rel/commons-codec-1.23.0}]
       strong: 用例全过（79/79），没有硬性缺陷；每个值约 1.0 µs、分配约 0.4 KB，常驻约 62 KB（整个 ops 包）；一次请求最多 1000 个值，换实现最多差零点几毫秒，对项目没有实际差别；规则表是一个加载单位（gearkit），约 38 KB
@@ -164,7 +164,7 @@ functions:
         - {name: Apache Commons Codec, project: https://github.com/apache/commons-codec, version: 1.23.0, lang: java, license: Apache-2.0, roles: [reference], fit: {extras: Beider-Morse 音码、Base64、摘要等, released: "2026-10-10", commits: 391, license_use: project, deploy: Java 库：要 JVM，作为单独部署的服务经契约调用, vulns: none}, why: 参照实现本身（用例的期望值与随机名字的逐个对照都由它算出）；要 JVM、另起进程，每次调用多一次进程间往返，比编码一个名字（微秒以内）贵得多，没有跑}
         - {name: rphonetic（Rust）, project: https://github.com/Dalvany/rphonetic, version: v4.0.2, lang: rust, license: Apache-2.0, fit: {extras: Beider-Morse 音码, released: "2026-11-26", commits: 31, license_use: project, deploy: Rust crate：经 cgo 或编成 WASM, vulns: none}, why: Commons Codec 的 Rust 移植，有 Daitch–Mokotoff；要 cgo 或 WASM 才能在 Go 进程里调，每个值不到 1 µs，跨边界的开销（每次零点几微秒，gears.md 2.3 节）比计算本身大，没有跑}
     - part: 简称
-      status: 已发布
+      status: 已选定
       note: "matchAbbreviations：Schwartz 与 Hearst（2003）的算法：简称的字母与数字按次序出现在全称里（不分大小写），第一个在词首；带它的限制（简称 2 到 10 个字母与数字、至少一个字母、以字母或数字开头；找到的全称至多 min(2n, n+5) 个词，不短于简称，不含简称这个词）。扩展：汉字、假名与谚文音节都算词首，所以 北大 与 北京大学、港大 与 香港大学 都能对上。给出简称对应的那一段全称。用例 42 个：拉丁字母的 32 对由照它们的 ExtractAbbrev.java 转写的 Java 程序算出，汉字、谚文的 10 对由同一个程序加上契约的扩展算出（tests/sources/schwartz-hearst-match-abbreviations.json）。Go 里没有这个算法的实现"
       refs: [{title: "A. S. Schwartz, M. A. Hearst, A simple algorithm for identifying abbreviation definitions in biomedical text, PSB 8:451-462 (2003)", url: https://psb.stanford.edu/psb-online/proceedings/psb03/schwartz.pdf}, {title: ExtractAbbrev.java（MinorThird 里的副本）, url: https://github.com/TeamCohen/MinorThird/blob/master/src/main/java/edu/cmu/minorthird/text/ExtractAbbrev.java}]
       strong: 用例全过（42/42），没有硬性缺陷；每个值约 1.4 µs、分配约 0.6 KB，常驻约 78 KB；一次请求最多 1000 对，换实现最多差一两毫秒，对项目没有实际差别
@@ -175,7 +175,7 @@ functions:
         - {name: ExtractAbbrev.java, project: https://github.com/TeamCohen/MinorThird/blob/master/src/main/java/edu/cmu/minorthird/text/ExtractAbbrev.java, version: 20120806, lang: java, license: BSD-3-Clause, roles: [reference, blueprint], fit: {extras: 从整段文本里抽取简称与全称, released: none, commits: 0, license_use: project, deploy: Java 源文件：要 JVM, vulns: none}, why: Schwartz 与 Hearst 自己的实现（MinorThird 里的副本）；照它的 findBestLongForm 与检查重写，全部 42 个用例的期望值由照它转写的 Java 程序（加上契约对汉字、假名、谚文的扩展）算出（tests/sources/schwartz-hearst-match-abbreviations.json）；要 JVM，且从整段文本里抽取，没有跑}
   "实体对齐：公司名、地址、人名的不同写法":
     - part: 实体对齐
-      status: 已发布
+      status: 已选定
       data: [legalforms, libpostal]
       note: "compareEntities：大小写折叠后切词（汉字、假名、谚文一字一词），按 kind 去掉或写全数据包里的词再比：公司用 legalforms 里请求的 country 的组织形式，人与地址用 libpostal 里请求的 languages 的词，没给就用包里全部国家或语言合起来的一份；包里没有的国家或语言列在 no_data_for、不加词，包没装报 data_missing。公司：两端的组织形式（GLEIF ISO 20275 代码表的本地名称、转写与缩写，中国另加市场主体登记类型、《公司法》与《合伙企业登记管理办法》的简称；S.A. 与 SA 这类连着的单字母算同一个），核心部分按 token_sort_ratio 比，forms_match 看两边的组织形式是否同一种。人：称谓在前、后缀与学位在后，有逗号时“姓, 名”倒回来；逐词配对按 Jaro-Winkler 从高到低取，首字母与以它开头的词算 1，没配上的首字母不计入分母。地址：libpostal 的街道类型、方位、单元、楼层、邮政信箱写全，连写后缀拆开（Hauptstr. → haupt straße），有几种全称或列为歧义的缩写（St、单字母）对方有某个全称才写全，否则照写，numbers_match 比带数字的词。用例 71 个：英、德、法、西、中、日、韩的写法，其中 11 个指定 country 或 languages，核心部分与去掉的词按契约的规则手算，相似度由 RapidFuzz 3.14.7 在核心部分上算出（tests/sources/rapidfuzz-compare-entities.json）。Go 里没有做这件事的库。两个包整个发布、在包里原地查（各 1 MB 以内，launchpad 的 Gear 规范 3.3 节），按许可拆成两个：legalforms 是 CC0 的 GLEIF 代码表与中国的法规，libpostal 是 MIT 的词表。三个加载单位一起载入约 0.74 ms、堆约 172 KB，其中 legalforms 约 0.2 ms、libpostal 约 0.6 ms（bench/load）"
       refs: [{title: libpostal v1.1.4 dictionaries, url: https://github.com/openvenues/libpostal/tree/v1.1.4/resources/dictionaries}, {title: "GLEIF, ISO 20275 Entity Legal Forms code list v1.6", url: https://www.gleif.org/en/about-lei/code-lists/iso-20275-entity-legal-forms-code-list}, {title: 国家统计局、市场监管总局：关于市场主体统计分类的划分规定（2023）, url: "https://www.stats.gov.cn/sj/tjbz/gjtjbz/202302/P020230213403207998823.doc"}, {title: 中华人民共和国公司法（2023）第七条, url: "https://www.gov.cn/yaowen/liebiao/202312/content_6923395.htm"}, {title: 中华人民共和国合伙企业登记管理办法（2019）第七条, url: "https://www.gov.cn/gongbao/content/2019/content_5468859.htm"}, {title: "A. E. Monge, C. P. Elkan, The field matching problem: algorithms and applications, KDD (1996)"}]
@@ -393,7 +393,7 @@ functions:
 
   "多字段记录去重（阈值）":
     - part: 记录去重
-      status: 已发布
+      status: 已选定
       note: "dedupRecords：每个字段一种 compareStrings 的度量、可选预处理与权重；两条记录的相似度是两边都有值的字段的加权平均（缺值的字段不计，没有共同字段的不比），不低于 threshold 的成对，按传递关系并成簇（并查集）。分块：按字段的完整值、前 length 个码位（都在 default_process 之后）或读音码（encodePhonetic 的算法），共有一个键的才比；不分块时两两都比，n 条比 n(n-1)/2 次，超过时间预算（Gear-Timeout）报 gear.timeout，每比 4096 对查一次。用例 6 组（13 条记录：拼写、顺序、缺值、中文、变音符号），期望值由 RapidFuzz 3.14.7 的打分器与 Apache Commons Codec 1.23.0 的 Soundex 照契约的规则算出（tests/sources/rapidfuzz-dedup-records.json）。还没有：按字段学权重（Fellegi–Sunter 的 m/u 概率）、排序邻域法。Rust 里没有记录去重或记录关联的成熟库：2026-12-05 在 crates.io 查 record linkage、entity resolution、deduplication，结果里没有做这件事的库；打分可用 rapidfuzz-rs，但分块、加权与并簇都要自己写，等于把这个部分用 Rust 重写，所以没有开 try/rust"
       refs: [{title: "I. P. Fellegi, A. B. Sunter, A theory for record linkage, JASA 64 (1969)"}, {title: "P. Christen, A survey of indexing techniques for scalable record linkage and deduplication, IEEE TKDE 24(9) (2012)"}]
       strong: 用例全过（6/6），没有硬性缺陷；每组记录约 59 µs、分配约 25 KB，常驻约 78 KB；比一对记录的成本是各字段度量的成本（那些部分各自已足够强）加并查集，别的实现都是要训练或跑在 SQL 引擎上的批处理，换实现对项目没有实际差别
